@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt-Übersicht</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#003c64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@500;700&display=swap" rel="stylesheet">
+<script>
+(function(){var t;try{t=localStorage.getItem('pu-theme-v2')}catch(e){}
+document.documentElement.dataset.theme=t||'dark';})();
+</script>
+<style>
+/* wwwe-Tokens: Blau #003c64 = Stimme, Grün #cddc14 = einziger Akzent */
+:root{
+  --blau:#003c64; --gruen:#cddc14; --gruen-600:#b3c20f;
+  --bg:#f3f6f8; --card:#fff; --soft:#f6f8f9; --hover:#eef4f8;
+  --ink:#003c64; --ink2:#44515c; --muted:#6b7884; --line:#dfe4e8; --line2:#eef1f3;
+  --track:#d9e6ee; --bar:#0a4f7d; --bar-ok:#4a8a2f;
+  --accent-soft:#f5f8d3; --pos:#3d7a24; --neg:#c0392b; --warn:#a86400; --warn-bg:#fdf1dc;
+  --link:#0a4f7d; --input:#fff; --backdrop:rgba(0,35,56,.5);
+  --shadow:0 2px 6px rgba(0,60,100,.08); --focus:0 0 0 3px rgba(205,220,20,.6);
+  --r:6px;
+  --f-display:"Red Hat Display","Helvetica Neue",Arial,sans-serif;
+  --f-ui:"Red Hat Text","Red Hat Display",Arial,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#001b2e; --card:#00263f; --soft:#002c48; --hover:#063a5c;
+  --ink:#ffffff; --ink2:#d9e6ee; --muted:#8fb0c6; --line:#124a70; --line2:#0b3756;
+  --track:#0b3756; --bar:#cddc14; --bar-ok:#cddc14;
+  --accent-soft:rgba(205,220,20,.12); --pos:#cddc14; --neg:#ff8574; --warn:#f2a83b; --warn-bg:rgba(242,168,59,.13);
+  --link:#e0ea6e; --input:#001f34; --backdrop:rgba(0,10,18,.75);
+  --shadow:0 2px 10px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;font:500 15px/1.5 var(--f-ui);background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:none;box-shadow:var(--focus)}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--f-display);margin:0}
+[hidden]{display:none!important}
+.hint{font-size:13px;color:var(--muted)}
+.pos{color:var(--pos)} .neg{color:var(--neg)} .warn{color:var(--warn)}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:10px 24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;margin-right:6px}
+.brand i{width:13px;height:22px;background:var(--gruen);transform:skewX(-12deg);display:block}
+.brand h1{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.vtabs{display:flex;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.vtab{border:none;background:none;padding:6px 14px;font-weight:700;color:var(--ink)}
+.vtab+.vtab{border-left:2px solid var(--ink)}
+.vtab.active{background:var(--ink);color:var(--card)}
+.spacer{flex:1}
+.btn{border:2px solid var(--ink);background:transparent;border-radius:var(--r);padding:5px 11px;font-weight:700;color:var(--ink);transition:background .12s,color .12s,border-color .12s;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--card)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--gruen);border-color:var(--gruen);color:#003c64}
+.btn.primary:hover{background:var(--gruen-600);border-color:var(--gruen-600);color:#003c64}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.sm{padding:2px 8px;font-size:13px}
+.btn.icon{padding:4px 9px}
+.btn.danger{border-color:var(--neg);color:var(--neg)}
+.btn.danger:hover{background:var(--neg);color:#fff}
+.btn.big{padding:9px 16px;font-size:16px}
+#btnFile{display:flex;align-items:center;gap:7px;max-width:270px}
+#btnFile span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.dot.ok{background:#4a8a2f} :root[data-theme=dark] .dot.ok{background:var(--gruen)} .dot.warn{background:var(--warn)} .dot.err{background:var(--neg)}
+#btnTheme{display:flex;align-items:center;padding:5px 8px}
+kbd{font:700 11px var(--f-ui);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--muted)}
+
+main{padding:20px 24px 56px;max-width:1600px;margin:0 auto}
+body:not(.tab-projects) #viewProjects, body:not(.tab-hours) #viewHours, body:not(.tab-stats) #viewStats{display:none}
+body:not(.tab-projects) .proj-only{display:none!important}
+
+/* ---------- Jahres-Streifen ---------- */
+.yearbar{display:flex;gap:14px;align-items:stretch;margin-bottom:18px}
+.yearnav{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;box-shadow:var(--shadow)}
+.yearnav strong{font-family:var(--f-display);font-weight:900;font-size:20px;line-height:1}
+.yearnav div{display:flex;gap:4px}
+.mstrip{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.qgrp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px;box-shadow:var(--shadow);min-width:0}
+.qhead{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);padding:0 4px 4px;text-transform:uppercase;letter-spacing:.06em}
+.qhead b{color:var(--ink);letter-spacing:0}
+.qcells{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.mcell{border:2px solid transparent;background:var(--soft);border-radius:5px;padding:5px 6px 6px;text-align:left;min-width:0;position:relative}
+.mcell:hover{border-color:var(--line)}
+.mcell.sel{border-color:var(--gruen);background:var(--accent-soft)}
+.mcell .mn{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.mcell .mn small{font-weight:700;color:var(--muted);font-size:11.5px}
+.mcell.cur .mn::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--gruen);position:absolute;top:6px;right:6px}
+.mcell.cur .mn small{margin-right:10px}
+.mcell .mbar{display:block;height:5px;background:var(--track);border-radius:3px;overflow:hidden;margin-top:5px}
+.mcell .mbar i{display:block;height:100%;background:var(--bar);border-radius:3px}
+.mcell .mbar.ok i{background:var(--bar-ok)}
+.mcell .mv{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Hero ---------- */
+.hero{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.card-h h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.card-h .tag{font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:0 6px;color:var(--muted)}
+.big{font-family:var(--f-display);font-weight:900;font-size:34px;line-height:1.05;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.big small{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:4px}
+.time-card{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center}
+.gauge{width:132px;height:132px;display:block}
+.gauge .g-track{fill:none;stroke:var(--track);stroke-width:12}
+.gauge .g-val{fill:none;stroke:var(--bar);stroke-width:12;stroke-linecap:round;transition:stroke-dasharray .4s}
+.gauge.ok .g-val{stroke:var(--bar-ok)}
+.gauge .g-mark{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.gauge .g-pct{font:900 26px var(--f-display);fill:var(--ink);text-anchor:middle}
+.gauge .g-sub{font:700 11px var(--f-ui);fill:var(--muted);text-anchor:middle;letter-spacing:.06em}
+.facts{list-style:none;margin:10px 0 0;padding:0;font-size:14px;color:var(--ink2)}
+.facts li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px solid var(--line2)}
+.facts li b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.facts input{width:90px;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-weight:700;background:var(--input);text-align:right}
+.facts input.unset{border-color:var(--warn);background:var(--warn-bg)}
+.mixmini{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.mixrow{display:grid;grid-template-columns:minmax(0,120px) 1fr 28px;gap:10px;align-items:center;font-size:13.5px}
+.mixrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mixrow b{text-align:right;font-variant-numeric:tabular-nums}
+.mixrow .tbar{height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.mixrow .tbar i{display:block;height:100%;background:var(--bar-ok);border-radius:4px}
+.mixrow.off{color:var(--muted)} .mixrow.off .tbar i{background:var(--muted)}
+.hlcard{background:var(--gruen);border-color:var(--gruen);color:#003c64}
+.hlcard .card-h h2,.hlcard .hint,.hlcard .facts li{color:#003c64}
+.hlcard .facts li{border-color:rgba(0,60,100,.15)}
+.hlcard .facts li b{color:#003c64}
+.hlcard .pos,.hlcard .neg{color:#003c64}
+.draft{font-size:10.5px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:2px;letter-spacing:.04em}
+
+/* ---------- Liste + Seitenleiste ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.panel + .panel{margin-top:14px}
+.panel-h{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.panel-h h2{font-size:18px;font-weight:900}
+.panel-h h3{font-size:15px;font-weight:700}
+.panel-h .cnt{font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:0 7px;margin-left:6px;font-family:var(--f-ui)}
+.seg{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.seg button{border:none;background:none;padding:4px 10px;font-size:13px;font-weight:700;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--ink);color:var(--card)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+.toolbar input[type=search]{flex:1;min-width:160px;border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;background:var(--input)}
+.tchips{display:flex;flex-wrap:wrap;gap:5px}
+.tchip{font-size:12.5px;font-weight:700;border-radius:12px;padding:2px 10px;background:var(--card);border:1px solid var(--line);color:var(--ink2)}
+.tchip b{margin-left:5px;color:var(--muted)}
+.tchip:hover{border-color:var(--ink)}
+.tchip.on{background:var(--gruen);border-color:var(--gruen);color:#003c64}
+.tchip.on b{color:#003c64}
+.qadd{display:grid;grid-template-columns:150px minmax(0,1fr) 72px auto;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.qadd select,.qadd input{border:1px solid var(--line);border-radius:var(--r);padding:7px 9px;background:var(--input);min-width:0}
+.qadd input[name=d]{border-color:var(--ink)}
+
+.entries{list-style:none;margin:0;padding:0}
+.entry{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:4px 12px;padding:9px 16px;border-bottom:1px solid var(--line2);align-items:center}
+.entry:hover{background:var(--hover)}
+.stbtn{width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:#003c64}
+.stbtn:hover{border-color:var(--gruen);background:var(--accent-soft)}
+.entry.done .stbtn{background:var(--gruen);border-color:var(--gruen)}
+.entry.cancelled .stbtn{background:var(--neg);border-color:var(--neg);color:#fff}
+.entry.done .edomain,.entry.done .chips{opacity:.6}
+.entry.cancelled .edomain,.entry.cancelled .edomain a{color:var(--muted);text-decoration:line-through}
+.badge{font-size:12px;font-weight:700;padding:1px 8px;border-radius:4px;background:var(--soft);border:1px solid var(--line);white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis}
+.edomain{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.edomain .note{color:var(--muted);font-size:13px;margin-left:6px}
+.eright{display:flex;align-items:center;gap:6px}
+.esum{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:14px}
+.eact{display:flex;gap:2px;opacity:0;transition:opacity .12s}
+.entry:hover .eact,.entry:focus-within .eact{opacity:1}
+.eact button{border:1px solid transparent;background:none;border-radius:5px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:0}
+.eact button:hover{border-color:var(--line);color:var(--ink);background:var(--card)}
+.eact button.del:hover{color:var(--neg)}
+.chips{grid-column:3/5;display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:12px;padding:0 8px;font-variant-numeric:tabular-nums}
+.chip.off{border-style:dashed;color:var(--muted);text-decoration:line-through}
+.chip.boss{border-color:var(--warn);background:var(--warn-bg);font-weight:700}
+.chip.boss::before{content:"Nachtrag: ";color:var(--warn)}
+.chip .pend{color:var(--warn);font-weight:700;margin-left:3px}
+.entry.hasboss{box-shadow:inset 3px 0 0 var(--warn)}
+.sep{padding:5px 16px;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--soft);border-bottom:1px solid var(--line2);text-transform:uppercase;letter-spacing:.06em}
+.empty{padding:28px 16px;color:var(--muted);text-align:center}
+.addrow{border:none;background:none;width:100%;padding:11px;color:var(--ink);font-weight:700;border-bottom:1px solid var(--line)}
+.addrow:hover{background:var(--accent-soft)}
+
+.slist{list-style:none;margin:0;padding:0;max-height:420px;overflow-y:auto}
+.slist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:8px 16px;border-bottom:1px solid var(--line2);align-items:center}
+.slist li:last-child{border-bottom:none}
+.slist .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;background:none;border:none;padding:0;text-align:left;color:var(--ink)}
+.slist .t:hover{text-decoration:underline}
+.slist .m{grid-column:1;font-size:12.5px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slist .a{grid-row:1/3;grid-column:2;display:flex;gap:4px}
+.slist .old{color:var(--warn);font-weight:700}
+.daychips{display:flex;flex-wrap:wrap;gap:5px;padding:12px 16px}
+.daychips span{font-size:12.5px;font-weight:700;border-radius:4px;padding:1px 7px;border:1px solid var(--line)}
+.daychips .d-urlaub,.daychips .d-halb{background:#ecf3a6;color:#003c64;border-color:#9aa70a}
+.daychips .d-feiertag{background:#d9e6ee;color:#003c64;border-color:#6f9cba}
+.daychips .d-krank{background:#f6e0dc;color:#7a2b1f;border-color:#d79a8e}
+.daychips .d-sonder{background:#efe2f5;color:#57306b;border-color:#b994cc}
+
+/* ---------- Stunden ---------- */
+.today{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;margin-bottom:18px}
+.today .clock{font-family:var(--f-display);font-weight:900;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.today .clock small{display:block;font:700 12px var(--f-ui);color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.today .status{font-size:16px;font-weight:700}
+.today .sub{color:var(--ink2);font-size:14px;margin-top:3px}
+.today .wk{margin-top:8px;max-width:520px}
+.today .wk .bar{height:6px;background:var(--track);border-radius:3px;overflow:hidden;margin-top:4px}
+.today .wk .bar i{display:block;height:100%;background:var(--bar);border-radius:3px}
+.hbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.hbar strong{font-family:var(--f-display);font-size:20px;font-weight:900;min-width:150px;text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;box-shadow:var(--shadow)}
+.kpi label{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.kpi .v{font-family:var(--f-display);font-size:26px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.kpi.hl{background:var(--gruen);border-color:var(--gruen);color:#003c64}
+.kpi.hl label,.kpi.hl small{color:#003c64;opacity:.85}
+.kbar{height:6px;background:var(--track);border-radius:3px;overflow:hidden;margin-top:8px}
+.kbar>i{display:block;height:100%;background:var(--bar);border-radius:3px}
+.kbar.ok>i{background:var(--bar-ok)}
+.htable{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.htable th{font-size:12px;color:var(--muted);font-weight:700;text-align:left;padding:8px;background:var(--soft);border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em}
+.htable td{padding:4px 8px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.htable tr.we td{background:var(--soft);color:var(--muted)}
+.htable tr.curwk td:first-child{box-shadow:inset 3px 0 0 var(--gruen)}
+.htable tr.today td{background:var(--accent-soft)}
+.htable tr.off td:not(:first-child):not(:nth-child(2)){opacity:.55}
+.htable input,.htable select{border:1px solid var(--line);border-radius:5px;padding:3px 6px;background:var(--input);font-size:14px}
+.htable tr.we input,.htable tr.we select{border-color:transparent;background:transparent}
+.htable input[type=time]{width:100px}
+.htable input.pause{width:62px}
+.htable input.manual{width:70px}
+.htable input.note{width:100%;min-width:120px}
+.htable .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.htable td.d{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.htable tfoot td{font-weight:700;background:var(--soft);padding:8px}
+.htable tr.wsum td{background:var(--soft);font-weight:700;font-size:13px;padding:6px 8px;border-bottom:2px solid var(--line)}
+.htable tr.wsum .hint{font-weight:500;margin-left:6px}
+.hsettings .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.hsettings .grid7 input{text-align:center}
+
+/* ---------- Auswertung ---------- */
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.chart{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;height:170px;align-items:end;position:relative;padding-top:8px}
+.chart .col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;position:relative;cursor:default}
+.chart .col .bw{width:100%;max-width:30px;flex:1;display:flex;align-items:flex-end}
+.chart .col .b{width:100%;background:var(--bar);border-radius:4px 4px 0 0;min-height:0;transition:filter .12s}
+.chart .col .b.ok{background:var(--bar-ok)}
+.chart .col .b.z{background:transparent}
+.chart .col:hover .b{filter:brightness(1.15)}
+.chart .col:hover .lbl{color:var(--ink)}
+.chart .col .lbl{font-size:11.5px;font-weight:700;color:var(--muted)}
+.chart .col.cur .lbl{color:var(--ink)}
+.chart .ref{position:absolute;left:0;right:0;border-top:2px dashed var(--muted);opacity:.6;pointer-events:none}
+.chart .ref span{position:absolute;right:0;top:-18px;font-size:11px;font-weight:700;color:var(--muted)}
+.chart .base{position:absolute;left:0;right:0;bottom:21px;border-top:1px solid var(--line)}
+#tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--card);font-size:13px;font-weight:700;padding:5px 9px;border-radius:5px;white-space:nowrap;box-shadow:var(--shadow)}
+.stbl-wrap{overflow-x:auto}
+.stbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+.stbl th,.stbl td{padding:7px 10px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap}
+.stbl th:first-child,.stbl td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+.stbl thead th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:var(--soft)}
+.stbl thead th:first-child{background:var(--soft)}
+.stbl tr.grp td{font-weight:700;background:var(--soft)}
+.stbl tr.grp td:first-child{background:var(--soft)}
+.stbl tr.off td{color:var(--muted)}
+.stbl td.z{color:var(--muted);opacity:.5}
+.stbl td.cur,.stbl th.cur{box-shadow:inset 0 0 0 9999px var(--accent-soft)}
+.stbl .tot{font-weight:900;font-family:var(--f-display)}
+.sumgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
+
+/* ---------- Gate (Speicherdatei verbinden) ---------- */
+#gate{position:fixed;inset:0;z-index:50;background:var(--backdrop);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{background:var(--card);border:1px solid var(--line);border-radius:10px;max-width:480px;width:100%;padding:26px 28px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.gate-card h2{font-size:24px;font-weight:900;margin:12px 0 8px}
+.gate-card .fname{display:inline-flex;align-items:center;gap:6px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:2px 8px;font-size:14px}
+.gate-card p{color:var(--ink2);margin:8px 0}
+.gate-card .stack{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.gate-card .stack .btn{text-align:center}
+.gate-card .brand i{height:28px;width:16px}
+
+/* ---------- Toast ---------- */
+#toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{background:var(--ink);color:var(--card);border-radius:7px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:700;font-size:14px;max-width:min(640px,92vw)}
+.toast button{border:2px solid var(--gruen);background:none;color:inherit;border-radius:5px;padding:2px 10px;font-weight:700}
+.toast button:hover{background:var(--gruen);color:#003c64}
+.toast button.x{border:none;opacity:.7;padding:2px 6px}
+
+/* ---------- Dialoge ---------- */
+dialog{border:none;border-radius:8px;padding:0;width:min(640px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog.wide{width:min(80vw,1200px);max-width:94vw}
+dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.dlg{padding:20px 22px}
+.dlg h3{margin:0 0 14px;font-size:20px;font-weight:900}
+.dlg h4{font-family:var(--f-display);font-size:15px;margin:18px 0 8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:3px;font-weight:700}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:var(--r);padding:7px 9px;background:var(--input)}
+.field textarea{min-height:110px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.field{margin-bottom:10px}
+details.legacybox{border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;margin-top:10px}
+details.legacybox summary{cursor:pointer;font-weight:700;color:var(--muted)}
+.ms-head{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
+.ms-row{display:grid;grid-template-columns:1fr 90px 90px auto auto auto;gap:6px;align-items:center;margin-bottom:6px}
+.ms-row input[type=text]{border:1px solid var(--line);border-radius:var(--r);padding:6px 8px;width:100%;background:var(--input)}
+.ms-row label{font-size:12.5px;color:var(--muted);white-space:nowrap;display:flex;gap:4px;align-items:center}
+.ms-row .msExtra{border-color:var(--warn)!important;background:var(--warn-bg)!important}
+.ms-row:not(.isboss) .msExtra{visibility:hidden}
+.presets{display:flex;gap:4px;flex-wrap:wrap}
+.presets button{border:1px dashed var(--line);background:none;border-radius:5px;padding:2px 8px;font-size:12.5px}
+.dlg-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stack{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.bosslist{list-style:none;margin:0;padding:0;max-height:65vh;overflow-y:auto}
+.bosslist li{display:grid;grid-template-columns:70px auto minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line2)}
+.bosslist .m{color:var(--muted);font-size:13px}
+.bosslist .val{font-variant-numeric:tabular-nums;font-weight:700}
+.bosslist input{width:90px;border:1px solid var(--warn);border-radius:5px;padding:4px 6px;background:var(--warn-bg)}
+
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;user-select:none;margin:6px 0}
+.cal .h{font-size:12px;color:var(--muted);text-align:center;font-weight:700}
+.cal button{border:1px solid var(--line);background:var(--card);border-radius:5px;height:44px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-variant-numeric:tabular-nums}
+.cal button small{font-size:9.5px;font-weight:700;line-height:1}
+.cal button:hover{border-color:var(--gruen)}
+.cal button.we{background:var(--soft);color:var(--muted);cursor:default}
+.cal button.f-urlaub{background:#ecf3a6;border-color:#9aa70a;color:#003c64}
+.cal button.f-halb{background:linear-gradient(135deg,#ecf3a6 50%,var(--card) 50%);border-color:#9aa70a}
+.cal button.f-feiertag{background:#d9e6ee;border-color:#6f9cba;color:#003c64}
+.cal button.f-sonder{background:#efe2f5;border-color:#b994cc;color:#57306b}
+.cal button.f-krank{background:#f6e0dc;border-color:#d79a8e;color:#7a2b1f}
+:root[data-theme=dark] .cal button.f-urlaub{background:#3b4410;border-color:#9aa70a;color:#ecf3a6}
+:root[data-theme=dark] .cal button.f-halb{background:linear-gradient(135deg,#3b4410 50%,var(--card) 50%);color:#ecf3a6}
+:root[data-theme=dark] .cal button.f-feiertag{background:#0a4f7d;border-color:#6f9cba;color:#d9e6ee}
+:root[data-theme=dark] .cal button.f-sonder{background:#36263f;border-color:#77548a;color:#e2c9ee}
+:root[data-theme=dark] .cal button.f-krank{background:#42241f;border-color:#8a4a3f;color:#f2c6bd}
+.cal button.today{outline:2px solid var(--gruen);outline-offset:1px}
+
+@media (max-width:1250px){.hero{grid-template-columns:1fr 1fr}.hero .hlcard{grid-column:1/-1}.split{grid-template-columns:1fr}.mstrip{grid-template-columns:repeat(2,1fr)}.kpis,.sumgrid{grid-template-columns:repeat(3,1fr)}.charts{grid-template-columns:1fr}}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.yearbar{flex-direction:column}.kpis,.sumgrid{grid-template-columns:repeat(2,1fr)}header{padding:10px 14px}main{padding:16px 14px 40px}.qadd{grid-template-columns:1fr 1fr}.today{grid-template-columns:1fr}.time-card{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="tab-projects">
+
+<header>
+  <div class="brand"><i></i><h1>Projekt-Übersicht</h1></div>
+  <div class="vtabs" role="tablist"><button class="vtab active" data-tab="projects">Projekte</button><button class="vtab" data-tab="hours">Stunden</button><button class="vtab" data-tab="stats">Auswertung</button></div>
+  <div class="spacer"></div>
+  <button class="btn ghost" id="btnInstall" hidden title="Als eigenes Fenster installieren – startet ohne Browser-Tab">Als App installieren</button>
+  <button class="btn ghost" id="btnFile" title="Speicherdatei"><span class="dot" id="fileDot"></span><span id="fileLabel">Speicherdatei</span></button>
+  <button class="btn primary proj-only" id="btnAdd" title="Neues Projekt (Taste N)">+ Projekt</button>
+  <button class="btn ghost" id="btnSettings">Einstellungen</button>
+  <button class="btn ghost" id="btnTheme"></button>
+</header>
+
+<main>
+<!-- ================= PROJEKTE ================= -->
+<div id="viewProjects">
+  <div class="yearbar">
+    <div class="yearnav"><strong id="yLabel"></strong><div><button class="btn icon ghost sm" id="yPrev" aria-label="Vorjahr">‹</button><button class="btn icon ghost sm" id="yNext" aria-label="Folgejahr">›</button></div></div>
+    <nav class="mstrip" id="mstrip" aria-label="Monate"></nav>
+  </div>
+  <section class="hero" id="hero"></section>
+  <div class="split">
+    <section class="panel">
+      <div class="panel-h">
+        <h2 id="listTitle"></h2>
+        <div class="seg" id="fStatus"><button data-s="" class="on">Alle</button><button data-s="open">Laufend</button><button data-s="done">Erledigt</button><button data-s="cancelled">Abgebrochen</button></div>
+      </div>
+      <div id="addArea"></div>
+      <div class="toolbar">
+        <input type="search" id="fSearch" placeholder="Suchen …  (Taste /)">
+        <div class="tchips" id="tchips"></div>
+      </div>
+      <ul class="entries" id="entries"></ul>
+    </section>
+    <aside>
+      <section class="panel" id="runPanel"></section>
+      <section class="panel" id="bossPanel"></section>
+      <section class="panel" id="daysPanel"></section>
+    </aside>
+  </div>
+</div>
+
+<!-- ================= STUNDEN ================= -->
+<div id="viewHours">
+  <section class="card today" id="todayCard"></section>
+  <div class="hbar">
+    <button class="btn icon ghost" id="hPrev" aria-label="Vormonat">‹</button><strong id="hLabel"></strong><button class="btn icon ghost" id="hNext" aria-label="Folgemonat">›</button>
+    <button class="btn ghost" id="hToday">Aktueller Monat</button>
+    <div class="spacer"></div>
+    <button class="btn ghost" id="hHol" title="Gesetzliche Feiertage Berlin als freie Tage markieren">Feiertage markieren</button>
+    <button class="btn ghost" id="hSet">Stunden-Einstellungen</button>
+  </div>
+  <section class="kpis" id="hSum"></section>
+  <table class="htable">
+    <thead><tr><th>Tag</th><th>Art</th><th>Beginn</th><th>Ende</th><th>Pause (Min.)</th><th class="num">Stunden</th><th class="num">Soll</th><th class="num">Differenz</th><th>Notiz</th></tr></thead>
+    <tbody id="hBody"></tbody>
+    <tfoot id="hFoot"></tfoot>
+  </table>
+  <p class="hint">Stunden werden aus Beginn, Ende und Pause berechnet; die Mindestpause wird automatisch angerechnet (orange „→ 45“). Stunden kannst du auch direkt eintragen (8:30 oder 8,5). Gesetzliche Feiertage (Berlin) haben automatisch kein Soll. Urlaub, Krank und Feiertag haben kein Soll. „Sonderurlaub (Firma)“: kein Soll, gearbeitete Stunden zählen voll. „Überstundenabbau“: normales Soll ohne Arbeitszeit.</p>
+</div>
+
+<!-- ================= AUSWERTUNG ================= -->
+<div id="viewStats">
+  <div class="hbar">
+    <button class="btn icon ghost" id="sPrev" aria-label="Vorjahr">‹</button><strong id="sLabel" style="min-width:70px"></strong><button class="btn icon ghost" id="sNext" aria-label="Folgejahr">›</button>
+  </div>
+  <section class="sumgrid" id="sSum"></section>
+  <div class="charts">
+    <section class="card"><div class="card-h"><h2>Arbeitszeit-Erfüllung je Monat</h2><span class="hint">Linie = 100 %</span></div><div class="chart" id="chHours"></div></section>
+    <section class="card"><div class="card-h"><h2>Abgeschlossene Projekte je Monat</h2><span class="hint">ohne „zählt nicht“-Typen</span></div><div class="chart" id="chProj"></div></section>
+  </div>
+  <section class="panel">
+    <div class="panel-h"><h3>Monate im Detail</h3><span class="hint">Grau = zählt nicht als Projekt</span></div>
+    <div class="stbl-wrap"><table class="stbl" id="sTable"></table></div>
+  </section>
+</div>
+</main>
+
+<div id="tip" hidden></div>
+<div id="toasts"></div>
+
+<!-- Gate -->
+<div id="gate" hidden><div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="brand"><i></i></div>
+  <h2 id="gateTitle"></h2>
+  <div id="gateText"></div>
+  <div class="stack" id="gateBtns"></div>
+</div></div>
+
+<!-- Eintrag -->
+<dialog id="dlgEntry"><form method="dialog" class="dlg" id="formEntry">
+  <h3 id="entryTitle">Projekt</h3>
+  <div class="grid2">
+    <div class="field"><label for="eMonth">Monat</label><input type="month" id="eMonth" required></div>
+    <div class="field"><label for="eType">Projekt-Typ</label><input id="eType" list="typeList" placeholder="z. B. Mailsicherung"></div>
+  </div>
+  <div class="grid2">
+    <div class="field"><label for="eStatus">Status</label><select id="eStatus"><option value="open">Laufend</option><option value="done">Abgeschlossen</option><option value="cancelled">Abgebrochen</option></select></div>
+    <div class="field"><label for="eEffort">Aufwand (optional, z. B. 1:30 oder 1,5)</label><input id="eEffort" inputmode="decimal" placeholder="h:mm"></div>
+  </div>
+  <div class="field"><label for="eDomain">Domain / Bezeichnung</label><input id="eDomain" placeholder="beispiel.de"></div>
+  <div class="field"><label for="eUrl">Link (leer = aus Domain)</label><input id="eUrl" placeholder="https://…"></div>
+  <div class="field"><label for="eNote">Notiz</label><input id="eNote"></div>
+  <div id="msBlock">
+    <div class="ms-head"><strong>Meilensteine (altes Punkte-System)</strong><div class="presets" id="presetBtns"></div></div>
+    <div id="msRows"></div>
+    <button type="button" class="btn ghost" id="msAdd">+ Meilenstein</button>
+    <p class="hint">Nur für Monate vor der Umstellung. „Nachtrag“ = Grundwert zählt, der orange Wert erst nach dem Nachtragen. „zählt“ abwählen = Wert wird angezeigt, aber nicht summiert.</p>
+  </div>
+  <div class="dlg-foot">
+    <span class="total" id="msTotal"></span>
+    <div><button type="button" class="btn ghost" id="eCancel">Abbrechen</button> <button class="btn primary" value="save">Speichern</button></div>
+  </div>
+</form></dialog>
+
+<!-- Freie Tage -->
+<dialog id="dlgDays"><div class="dlg">
+  <h3 id="daysTitle">Feier-/Urlaubstage</h3>
+  <div class="field"><label for="dayType">Art für neue Markierungen</label>
+    <select id="dayType"><option value="urlaub">Urlaub</option><option value="halb">Urlaub ½ Tag</option><option value="feiertag">Feiertag / frei</option><option value="sonder">Sonderurlaub (Firma)</option><option value="krank">Krank</option></select></div>
+  <div class="cal" id="dayCal"></div>
+  <p class="hint">Tage anklicken oder mit gedrückter Maustaste über mehrere Tage ziehen. Erneut klicken entfernt die Markierung.</p>
+  <div class="field"><label>Oder Zeitraum (nur Mo–Fr, auch über Monatsgrenzen)</label>
+    <div class="row"><input type="date" id="rangeFrom" class="btn ghost"> bis <input type="date" id="rangeTo" class="btn ghost"><button class="btn ghost" id="rangeAdd">Eintragen</button><button class="btn ghost" id="rangeDel">Entfernen</button></div></div>
+  <div class="dlg-foot"><span class="hint">Wird automatisch in die Stunden übernommen.</span><button class="btn primary" id="daysClose">Fertig</button></div>
+</div></dialog>
+
+<!-- Einstellungen -->
+<dialog id="dlgSettings"><div class="dlg">
+  <h3>Einstellungen</h3>
+  <div class="grid2">
+    <div class="field"><label for="sSwitch">Neues System ab Monat</label><input type="month" id="sSwitch"></div>
+    <div class="field"><label for="sExclude">Typen, die nicht als Projekt zählen</label><input id="sExclude" placeholder="z. B. Meeting"></div>
+  </div>
+  <div class="field"><label for="sTypes">Projekt-Typen (kommagetrennt, Reihenfolge = Auswahlliste)</label><input id="sTypes"></div>
+
+  <h4>Prämie (Entwurf – Modell steht noch nicht fest)</h4>
+  <div class="field"><label for="sBMode">Berechnung</label>
+    <select id="sBMode">
+      <option value="off">Keine Prämie anzeigen</option>
+      <option value="count">Staffel nach Anzahl abgeschlossener Projekte pro Monat</option>
+      <option value="kinds">Staffel nach Anzahl verschiedener Projekt-Typen pro Monat</option>
+      <option value="rate">Betrag pro abgeschlossenem Projekt je Typ</option>
+    </select></div>
+  <div class="grid2">
+    <div class="field"><label for="sBTiers">Staffel (ab Anzahl : €)</label><textarea id="sBTiers" placeholder="10 : 50&#10;15 : 100"></textarea></div>
+    <div class="field"><label for="sBRates">Betrag je Typ (Typ : €)</label><textarea id="sBRates" placeholder="Mailsicherung : 5&#10;Domaintransfer : 5"></textarea></div>
+  </div>
+  <p class="hint">Ab dem Umstellungsmonat zählt für die Erfüllung nur die Arbeitszeit: 100 % = Monats-Soll aus den Stunden-Einstellungen erreicht.</p>
+
+  <h4>Daten</h4>
+  <div class="row"><button class="btn ghost" id="btnExport">Export (JSON herunterladen)</button><button class="btn ghost" id="btnImport">Import</button><input type="file" id="fileImport" accept=".json,application/json" hidden></div>
+
+  <details class="legacybox"><summary>Altes Punkte-System (Monate vor der Umstellung)</summary>
+    <div class="field" style="margin-top:10px"><label for="sDefMs">Standard-Meilensteine (kommagetrennt)</label><input id="sDefMs"></div>
+    <div class="field"><label for="sPresets">Schnellauswahl-Knöpfe (kommagetrennt)</label><input id="sPresets"></div>
+    <div class="field"><label for="sDefTarget">Standard-Soll pro Monat (Punkte)</label><input id="sDefTarget" inputmode="decimal"></div>
+    <div class="grid2">
+      <div class="field"><label for="sBonusM">Prämie Monat (ab % : €)</label><textarea id="sBonusM"></textarea></div>
+      <div class="field"><label for="sBonusQ">Prämie Quartal (ab % : €)</label><textarea id="sBonusQ"></textarea></div>
+    </div>
+  </details>
+  <div class="dlg-foot">
+    <button class="btn danger" id="sReset">Alle Daten löschen</button>
+    <div><button class="btn ghost" id="sCancel">Abbrechen</button> <button class="btn primary" id="sSave">Speichern</button></div>
+  </div>
+</div></dialog>
+
+<!-- Stunden-Einstellungen -->
+<dialog id="dlgHSet"><div class="dlg hsettings">
+  <h3>Stunden-Einstellungen</h3>
+  <div class="field"><label>Soll-Stunden pro Wochentag (Mo – So)</label>
+    <div class="grid7" id="hsDays"></div></div>
+  <div class="grid2">
+    <div class="field"><label for="hsStart">Erfassung ab (ab diesem Tag zählt das Soll)</label><input type="date" id="hsStart"></div>
+    <div class="field"><label for="hsBal">Überstunden-Startsaldo (h, z. B. 12,5 oder -3)</label><input id="hsBal" inputmode="decimal"></div>
+    <div class="field"><label for="hsVac">Urlaubsanspruch pro Jahr (Tage)</label><input id="hsVac" inputmode="decimal"></div>
+    <div class="field"><label for="hsPause">Standard-Pause bei „Gehen“ (Min.)</label><input id="hsPause" inputmode="numeric"></div>
+  </div>
+  <div class="field"><label for="hsRules">Mindestpause (ab Arbeitsstunden : Minuten, kommagetrennt, z. B. „6:30, 9:45“)</label><input id="hsRules"></div>
+  <div class="dlg-foot"><span class="hint">Das Soll zählt für vergangene Tage. Heute und zukünftige Tage zählen im Saldo erst, wenn du dort etwas einträgst.</span>
+    <div><button class="btn ghost" id="hsCancel">Abbrechen</button> <button class="btn primary" id="hsSave">Speichern</button></div></div>
+</div></dialog>
+
+<!-- Nachträge -->
+<dialog id="dlgBoss" class="wide"><div class="dlg">
+  <h3>Offene Nachträge</h3>
+  <ul class="bosslist" id="bossList"></ul>
+  <div class="dlg-foot"><span class="hint">Altes Punkte-System. „Nachgetragen“ addiert den Wert und entfernt die Markierung.</span><button class="btn ghost" id="bossClose">Schließen</button></div>
+</div></dialog>
+
+<!-- Speicherdatei -->
+<dialog id="dlgFile"><div class="dlg">
+  <h3>Speicherdatei (JSON)</h3>
+  <p id="fileInfo" class="hint"></p>
+  <p class="hint">Jede Änderung wird automatisch in diese Datei geschrieben. Liegt sie in OneDrive, ist sie auf allen Geräten verfügbar. Beim Zurückwechseln ins Fenster und alle 30 Sekunden prüft die App, ob die Datei auf einem anderen Gerät geändert wurde, und lädt sie neu.</p>
+  <div class="stack">
+    <button class="btn primary" id="fNew">Neue Speicherdatei anlegen (aktuelle Daten hineinschreiben)</button>
+    <button class="btn ghost" id="fOpen">Vorhandene Speicherdatei öffnen (Daten aus Datei laden)</button>
+    <button class="btn danger" id="fDisconnect">Verbindung trennen</button>
+  </div>
+  <div class="dlg-foot"><span class="hint">Funktioniert in Chrome und Edge.</span><button class="btn ghost" id="fClose">Schließen</button></div>
+</div></dialog>
+
+<datalist id="typeList"></datalist>
+
+<script>
+const KEY = 'projekt-uebersicht-v1';
+const MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const fmt = n => (Math.round(n*100)/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt0 = n => (Math.round(n*10)/10).toLocaleString('de-DE',{maximumFractionDigits:1});
+const num = v => { const n = parseFloat(String(v ?? '').replace(/\s/g,'').replace(',','.')); return isFinite(n) ? n : 0; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2,10);
+const pad = n => String(n).padStart(2,'0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const $ = s => document.querySelector(s);
+const parseH = v => { v = String(v ?? '').trim(); if (!v) return 0; if (v.includes(':')){ const [h,m] = v.split(':'); return num(h) + num(m)/60; } return num(v); };
+const eur = n => n.toLocaleString('de-DE') + ' €';
+const dt = d => d.slice(8,10)+'.'+d.slice(5,7)+'.';
+
+let data = load();
+const now = new Date();
+let view = { year: now.getFullYear(), month: now.getMonth()+1 };
+let filt = { type:'', status:'', q:'' };
+let sYear = now.getFullYear();
+
+/* ---------- Daten ---------- */
+function defaults(){
+  return { version:2,
+    settings:{ types:['Projekt','ZT','KL','Korrektur','Mailsicherung','Domaintransfer','Customer Care','SEO','RD','SCP','Meeting'],
+      presets:['Layout','Umsetzung','Befüllung','Selfcheck'], defaultMs:['Layout','Umsetzung','Befüllung','Selfcheck'], defaultTarget:0,
+      bonusMonth:[[100,50],[106,100],[111,150],[116,200],[121,250],[131,300],[141,350]],
+      bonusQuarter:[[100,100],[106,200],[111,300],[116,400],[121,500],[131,600],[141,700]],
+      switchMonth:'2027-01', exclude:['Meeting'],
+      bonus2:{ mode:'off', tiers:[], rates:{} } },
+    months:{}, quarters:{}, entries:[], hours:{},
+    hset:{ week:[8,8,8,8,7,0,0], start:'', balance:0, vacation:30, pause:30, pauseRules:[[9,45]] } };
+}
+function normalize(d){
+  const r = Object.assign(defaults(), d);
+  r.settings = Object.assign(defaults().settings, d.settings);
+  r.settings.bonus2 = Object.assign(defaults().settings.bonus2, d.settings?.bonus2);
+  r.hset = Object.assign(defaults().hset, d.hset);
+  r.hours = d.hours || {};
+  r.months = d.months || {};
+  r.entries = d.entries || [];
+  if (!r.settings.v2init){
+    ['Mailsicherung','Domaintransfer','Customer Care'].forEach(t=>{ if (!r.settings.types.includes(t)) r.settings.types.push(t); });
+    r.settings.v2init = true;
+  }
+  r.version = 2;
+  return r;
+}
+function load(){
+  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.entries) return normalize(d); } catch(e){}
+  return normalize({});
+}
+function cacheLocal(){ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){} }
+function save(){ data.savedAt = Date.now(); cacheLocal(); scheduleWrite(); }
+
+function monthKey(y,m){ return `${y}-${pad(m)}`; }
+function monthCfg(key){
+  if (!data.months[key]) data.months[key] = { target: data.settings.defaultTarget || 0, freeDays: [] };
+  return data.months[key];
+}
+const selKey = () => monthKey(view.year, view.month);
+const curKey = () => monthKey(now.getFullYear(), now.getMonth()+1);
+const isLegacy = key => key < (data.settings.switchMonth || '2027-01');
+const isOpen = e => !e.status || e.status==='open';
+const isExcluded = t => (data.settings.exclude||[]).map(x=>x.toLowerCase()).includes(String(t||'').toLowerCase());
+const typeName = e => e.type || 'Ohne Typ';
+const pendingSum = e => (e.milestones||[]).reduce((s,m)=> s + (m.boss ? num(m.extra) : 0), 0);
+function entrySum(e){ return (e.milestones||[]).reduce((s,m)=> s + (m.counted===false ? 0 : num(m.value)), 0); }
+function typesAll(){ return [...new Set([...data.settings.types, ...data.entries.map(e=>e.type).filter(Boolean)])]; }
+const monthShort = key => MONTHS[+key.slice(5)-1].slice(0,3) + ' ' + key.slice(2,4);
+
+function workdays(key, fromDate){
+  const [y,m] = key.split('-').map(Number);
+  const free = new Set(monthCfg(key).freeDays);
+  let n = 0;
+  const last = new Date(y, m, 0).getDate();
+  for (let d=1; d<=last; d++){
+    const x = new Date(y, m-1, d);
+    if (fromDate && x < fromDate) continue;
+    const wd = x.getDay();
+    if (wd===0 || wd===6 || free.has(iso(x))) continue;
+    n += (data.hours[iso(x)]?.type==='halb') ? 0.5 : 1;
+  }
+  return n;
+}
+function bonusFor(val, tiers){
+  const p = Math.floor(Math.round(val*100)/100);
+  let b = 0;
+  for (const [min,v] of (tiers||[]).slice().sort((a,b)=>a[0]-b[0])) if (p >= min) b = v;
+  return b;
+}
+
+/* ---------- Altes Punkte-System ---------- */
+function monthStats(key){
+  const cfg = monthCfg(key);
+  const list = data.entries.filter(e=>e.month===key);
+  const ist = list.reduce((s,e)=>s+entrySum(e),0);
+  const pending = list.reduce((s,e)=>s+pendingSum(e),0);
+  const days = workdays(key);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const remaining = workdays(key, today);
+  const target = num(cfg.target);
+  return { target, ist, pending, diff: ist-target, pct: target ? ist/target*100 : 0, days,
+           perDay: days ? target/days : 0, remaining, needPerDay: remaining ? Math.max(0,target-ist)/remaining : 0,
+           bonus: target ? bonusFor(ist/target*100, data.settings.bonusMonth) : 0 };
+}
+function quarterStats(y,q){
+  let target=0, ist=0, monthBonus=0;
+  for (let i=0;i<3;i++){ const s = monthStats(monthKey(y,(q-1)*3+1+i)); target+=s.target; ist+=s.ist; monthBonus+=s.bonus; }
+  const pct = target ? ist/target*100 : 0;
+  const qBonus = target ? bonusFor(pct, data.settings.bonusQuarter) : 0;
+  return { target, ist, diff: ist-target, pct, monthBonus, qBonus, payout: monthBonus+qBonus };
+}
+
+/* ---------- Neues System ---------- */
+function monthHours(key){
+  const [y,m] = key.split('-').map(Number), last = new Date(y,m,0).getDate();
+  const start = hStart(), t = todayIso();
+  let ist=0, soll=0, sollToDate=0, remDays=0;
+  for (let i=1;i<=last;i++){
+    const d = `${key}-${pad(i)}`;
+    if (d < start) continue;
+    const s = hSollRaw(d), h = hIst(d);
+    soll += s; ist += h;
+    if (d < t || (d===t && h>0)) sollToDate += s;
+    else if (s>0) remDays += (hType(d)==='halb' ? .5 : 1);
+  }
+  const rest = Math.max(0, soll-ist);
+  return { ist, soll, sollToDate, pct: soll ? ist/soll*100 : 0, rest, remDays, needPerDay: remDays ? rest/remDays : 0, pace: ist - sollToDate };
+}
+function projStats(list){
+  const valid = list.filter(e=>!isExcluded(e.type));
+  const done = valid.filter(e=>e.status==='done');
+  const byType = {}, byTypeAll = {};
+  done.forEach(e=>{ byType[typeName(e)] = (byType[typeName(e)]||0)+1; });
+  list.filter(e=>e.status==='done').forEach(e=>{ byTypeAll[typeName(e)] = (byTypeAll[typeName(e)]||0)+1; });
+  return { done: done.length, open: valid.filter(isOpen).length, cancelled: valid.filter(e=>e.status==='cancelled').length,
+           byType, byTypeAll, kinds: Object.keys(byType).length, effort: list.reduce((s,e)=>s+num(e.effort),0) };
+}
+function bonus2(ps){
+  const b = data.settings.bonus2;
+  if (b.mode==='count') return bonusFor(ps.done, b.tiers);
+  if (b.mode==='kinds') return bonusFor(ps.kinds, b.tiers);
+  if (b.mode==='rate') return Object.entries(ps.byType).reduce((s,[t,n])=> s + n*num(b.rates[t] ?? b.rates[t.toLowerCase()]), 0);
+  return null;
+}
+
+/* ---------- Bausteine ---------- */
+function gauge(pct, marker, label){
+  const r = 54, c = 2*Math.PI*r, v = Math.max(0,Math.min(pct,100))/100;
+  let mk = '';
+  if (marker!=null && marker>0 && marker<1){
+    const a = (marker*360 - 90) * Math.PI/180;
+    const x1 = 66 + Math.cos(a)*(r-10), y1 = 66 + Math.sin(a)*(r-10), x2 = 66 + Math.cos(a)*(r+10), y2 = 66 + Math.sin(a)*(r+10);
+    mk = `<line class="g-mark" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"><title>Soll bis heute</title></line>`;
+  }
+  return `<svg class="gauge ${pct>=100?'ok':''}" viewBox="0 0 132 132" role="img" aria-label="${fmt0(pct)} % ${label}">
+    <circle class="g-track" cx="66" cy="66" r="${r}"/>
+    <circle class="g-val" cx="66" cy="66" r="${r}" stroke-dasharray="${(c*v).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 66 66)"/>
+    ${mk}<text class="g-pct" x="66" y="70">${fmt0(pct)}%</text><text class="g-sub" x="66" y="90">${esc(label.toUpperCase())}</text></svg>`;
+}
+function mixRows(byTypeAll, max=6){
+  const rows = Object.entries(byTypeAll).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0]));
+  if (!rows.length) return '<div class="hint">Noch keine abgeschlossenen Projekte.</div>';
+  const top = Math.max(...rows.map(r=>r[1]));
+  const shown = rows.slice(0,max), rest = rows.slice(max);
+  return shown.map(([t,n])=>{
+    const off = isExcluded(t==='Ohne Typ'?'':t);
+    return `<div class="mixrow ${off?'off':''}" ${off?'title="zählt nicht als Projekt"':''}><span>${esc(t)}</span><div class="tbar"><i style="width:${n/top*100}%"></i></div><b>${n}</b></div>`;
+  }).join('') + (rest.length ? `<div class="hint">+ ${rest.length} weitere Typen (${rest.reduce((s,r)=>s+r[1],0)})</div>` : '');
+}
+const ICO = {
+  check:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  x:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  edit:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  next:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M10 16h4M13 13l2 3-2 3"/></svg>',
+  ban:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg>',
+  undo:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg>',
+  trash:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>',
+  arrow:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+};
+
+/* ---------- Toast ---------- */
+function toast(msg, actions=[], ms=7000){
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span>${msg}</span>`;
+  const close = ()=> el.remove();
+  actions.forEach(a=>{ const b = document.createElement('button'); b.textContent = a.label; b.onclick = ()=>{ close(); a.fn(); }; el.appendChild(b); });
+  const x = document.createElement('button'); x.className = 'x'; x.innerHTML = ICO.x; x.setAttribute('aria-label','Schließen'); x.onclick = close; el.appendChild(x);
+  $('#toasts').appendChild(el);
+  if (ms) setTimeout(close, ms);
+  return close;
+}
+
+/* ---------- Render: Projekte ---------- */
+function render(){
+  renderStrip(); renderHero(); renderList(); renderSide();
+  $('#typeList').innerHTML = typesAll().map(t=>`<option value="${esc(t)}">`).join('');
+  if (document.body.classList.contains('tab-hours')) renderHours();
+  if (document.body.classList.contains('tab-stats')) renderStats();
+}
+
+function renderStrip(){
+  $('#yLabel').textContent = view.year;
+  let html = '';
+  for (let q=1;q<=4;q++){
+    const k1 = monthKey(view.year,(q-1)*3+1);
+    let qlabel;
+    if (isLegacy(k1)){ const s = quarterStats(view.year,q); qlabel = s.target ? `${fmt0(s.pct)} % Pkt.` : ''; }
+    else { let ist=0,soll=0; for (let i=0;i<3;i++){ const h = monthHours(monthKey(view.year,(q-1)*3+1+i)); ist+=h.ist; soll+=h.soll; } qlabel = soll ? `${fmt0(ist/soll*100)} % Zeit` : ''; }
+    let cells = '';
+    for (let i=0;i<3;i++){
+      const m = (q-1)*3+1+i, key = monthKey(view.year,m);
+      const n = data.entries.filter(e=>e.month===key && e.status==='done' && !isExcluded(e.type)).length;
+      let pct, sub;
+      if (isLegacy(key)){ const s = monthStats(key); pct = s.pct; sub = s.target ? `${fmt0(pct)} % Pkt.` : '—'; }
+      else { const h = monthHours(key); pct = h.pct; sub = h.soll ? (key>curKey() ? `${Math.round(h.soll)} h Soll` : `${fmt0(pct)} %`) : '—'; }
+      cells += `<button class="mcell ${m===view.month?'sel':''} ${key===curKey()?'cur':''}" data-m="${m}" title="${MONTHS[m-1]} ${view.year}">
+        <span class="mn">${MONTHS[m-1].slice(0,3)}<small>${n?n+' P':''}</small></span>
+        <span class="mbar ${pct>=100?'ok':''}"><i style="width:${Math.min(100,pct||0)}%"></i></span>
+        <span class="mv">${sub}</span></button>`;
+    }
+    html += `<div class="qgrp"><div class="qhead">Q${q}<b>${qlabel}</b></div><div class="qcells">${cells}</div></div>`;
+  }
+  $('#mstrip').innerHTML = html;
+}
+
+function renderHero(){
+  const key = selKey(), m = view.month, q = Math.ceil(m/3);
+  const qKeys = [0,1,2].map(i=>monthKey(view.year,(q-1)*3+1+i));
+  const list = data.entries.filter(e=>e.month===key);
+  const ps = projStats(list);
+  let a, b, c;
+
+  if (isLegacy(key)){
+    const s = monthStats(key), qs = quarterStats(view.year, q);
+    a = `<section class="card"><div class="card-h"><h2>Punkte ${MONTHS[m-1]}</h2><span class="tag">altes System</span></div>
+      <div class="time-card">${gauge(s.pct, null, 'Erfüllung')}
+        <div><div class="big">${fmt(s.ist)}<small>von ${s.target?fmt(s.target):'?'}</small></div>
+        <ul class="facts">
+          <li>Soll (Punkte) <input data-target="${key}" value="${s.target?fmt(s.target):''}" placeholder="Soll?" class="${s.target?'':'unset'}" inputmode="decimal"></li>
+          <li>Differenz <b class="${s.diff>=0?'pos':'neg'}">${s.diff>=0?'+':''}${fmt(s.diff)}</b></li>
+          <li>Arbeitstage <b>${String(s.days).replace('.',',')} · ${fmt(s.perDay)}/Tag</b></li>
+          ${s.pending?`<li>Nachträge offen <b class="warn">+${fmt(s.pending)}</b></li>`:''}
+        </ul></div></div></section>`;
+    c = `<section class="card hlcard"><div class="card-h"><h2>Q${q} ${view.year} · Auszahlung</h2></div>
+      <div class="big">${eur(qs.payout)}</div>
+      <ul class="facts"><li>Quartal erfüllt <b>${fmt0(qs.pct)} %</b></li><li>Monatsprämien <b>${eur(qs.monthBonus)}</b></li><li>Quartalsprämie <b>${eur(qs.qBonus)}</b></li><li>Prämie ${MONTHS[m-1]} <b>${eur(s.bonus)}</b></li></ul></section>`;
+  } else {
+    const h = monthHours(key), past = key < curKey(), future = key > curKey();
+    let facts;
+    if (!h.soll) facts = `<li>Kein Soll – „Erfassung ab“ in den Stunden-Einstellungen prüfen</li>`;
+    else if (past) facts = `<li>Ergebnis <b class="${h.ist>=h.soll?'pos':'neg'}">${hm(h.ist-h.soll,true)} h</b></li><li>Soll <b>${hm(h.soll)} h</b></li>`;
+    else if (future) facts = `<li>Soll <b>${hm(h.soll)} h</b></li><li>Arbeitstage <b>${fmt0(h.remDays)}</b></li>`;
+    else facts = `<li>Noch bis 100 % <b>${hm(h.rest)} h</b></li>
+      <li>Verbleibende Tage <b>${fmt0(h.remDays)}${h.remDays?` · ${hm(h.needPerDay)}/Tag`:''}</b></li>
+      <li>Stand zum Soll bis heute <b class="${h.pace>=0?'pos':'neg'}">${hm(h.pace,true)} h</b></li>`;
+    a = `<section class="card"><div class="card-h"><h2>Arbeitszeit ${MONTHS[m-1]}</h2>${!past&&!future&&h.soll?'<span class="hint">Strich = Soll bis heute</span>':''}</div>
+      <div class="time-card">${gauge(h.pct, (!past&&!future&&h.soll)?h.sollToDate/h.soll:null, 'erfüllt')}
+        <div><div class="big">${hm(h.ist)}<small>/ ${hm(h.soll)} h</small></div><ul class="facts">${facts}</ul></div></div></section>`;
+
+    let qi=0, qs=0, qb=0, qbOn=false;
+    qKeys.forEach(k=>{ const hh = monthHours(k); qi+=hh.ist; qs+=hh.soll; const bb = bonus2(projStats(data.entries.filter(e=>e.month===k))); if (bb!=null){ qb+=bb; qbOn=true; } });
+    const qps = projStats(data.entries.filter(e=>qKeys.includes(e.month)));
+    const bal = hTotalBalance();
+    const mb = bonus2(ps);
+    c = `<section class="card hlcard"><div class="card-h"><h2>Q${q} ${view.year}</h2>${qbOn?'<span class="draft">PRÄMIE ENTWURF</span>':''}</div>
+      <div class="big">${qbOn ? eur(qb) : (qs ? fmt0(qi/qs*100)+' %' : '–')}</div>
+      <div class="hint">${qbOn ? 'Prämie im Quartal (vorläufiges Modell)' : 'Arbeitszeit im Quartal erfüllt'}</div>
+      <ul class="facts">
+        ${qbOn?`<li>Arbeitszeit Quartal <b>${qs?fmt0(qi/qs*100)+' %':'–'}</b></li><li>Prämie ${MONTHS[m-1]} <b>${eur(mb||0)}</b></li>`:''}
+        <li>Projekte im Quartal <b>${qps.done}</b></li>
+        <li>Überstunden gesamt <b>${hm(bal,true)} h</b></li>
+        ${!qbOn?'<li>Prämie <b>Modell offen</b></li>':''}
+      </ul></section>`;
+  }
+
+  b = `<section class="card"><div class="card-h"><h2>Projekte ${MONTHS[m-1]}</h2>${ps.effort?`<span class="hint">${hm(ps.effort)} h Aufwand</span>`:''}</div>
+    <div class="big">${ps.done}<small>erledigt${ps.open?` · ${ps.open} laufend`:''}</small></div>
+    <div class="hint">${ps.kinds} ${ps.kinds===1?'Typ':'verschiedene Typen'}${ps.cancelled?` · ${ps.cancelled} abgebrochen`:''}</div>
+    <div class="mixmini">${mixRows(ps.byTypeAll, 5)}</div></section>`;
+
+  $('#hero').innerHTML = a + b + c;
+}
+
+function renderList(){
+  const key = selKey(), legacy = isLegacy(key), types = typesAll();
+  $('#listTitle').innerHTML = `${MONTHS[view.month-1]} ${view.year}${key===curKey()?' <span class="cnt">aktuell</span>':''}`;
+  document.querySelectorAll('#fStatus button').forEach(b=>b.classList.toggle('on', b.dataset.s===filt.status));
+
+  if (legacy) $('#addArea').innerHTML = `<button class="addrow" id="addLegacy">+ Projekt in ${MONTHS[view.month-1]}</button>`;
+  else {
+    let last = ''; try { last = localStorage.getItem('pu-last-type') || ''; } catch(e){}
+    const cur = document.activeElement?.closest?.('#qadd') ? null : 1;
+    if (cur || !$('#qadd')) $('#addArea').innerHTML = `<form class="qadd" id="qadd" autocomplete="off">
+      <select name="t" aria-label="Typ">${types.map(t=>`<option ${t===last?'selected':''}>${esc(t)}</option>`).join('')}</select>
+      <input name="d" placeholder="Neues Projekt: Domain / Bezeichnung + Enter" aria-label="Domain">
+      <input name="h" placeholder="h:mm" inputmode="decimal" aria-label="Aufwand (optional)" title="Aufwand optional">
+      <button class="btn primary">Anlegen</button></form>`;
+  }
+
+  const all = data.entries.filter(e=>e.month===key);
+  const counts = {};
+  all.forEach(e=>{ counts[typeName(e)] = (counts[typeName(e)]||0)+1; });
+  if (filt.type && !counts[filt.type]) filt.type = '';
+  $('#tchips').innerHTML = Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<button class="tchip ${filt.type===t?'on':''}" data-t="${esc(t)}">${esc(t)}<b>${n}</b></button>`).join('');
+
+  let list = all;
+  if (filt.type) list = list.filter(e=>typeName(e)===filt.type);
+  if (filt.status) list = list.filter(e=>(e.status||'open')===filt.status);
+  if (filt.q) list = list.filter(e=>(e.domain+' '+(e.note||'')+' '+(e.type||'')).toLowerCase().includes(filt.q));
+
+  const open = list.filter(isOpen), done = list.filter(e=>e.status==='done'), canc = list.filter(e=>e.status==='cancelled');
+  const f = e => entryHTML(e, legacy);
+  $('#entries').innerHTML = !list.length
+    ? `<li class="empty">${all.length ? 'Keine Treffer für diesen Filter.' : (legacy ? 'Keine Projekte in diesem Monat.' : 'Noch keine Projekte – oben einfach Domain eintippen und Enter drücken.')}</li>`
+    : open.map(f).join('')
+      + (done.length ? `<li class="sep">Erledigt · ${done.length}</li>` + done.map(f).join('') : '')
+      + (canc.length ? `<li class="sep">Abgebrochen · ${canc.length}</li>` + canc.map(f).join('') : '');
+}
+function entryHTML(e, legacy){
+  const url = e.url || (e.domain && /\.[a-z]{2,}/i.test(e.domain) && !/\s/.test(e.domain) ? 'https://'+e.domain.replace(/^https?:\/\//,'') : '');
+  const name = url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(e.domain||url)}</a>` : esc(e.domain||'(ohne Bezeichnung)');
+  const done = e.status==='done', canc = e.status==='cancelled';
+  const ms = e.milestones || [];
+  const right = legacy ? fmt(entrySum(e)) : (e.effort ? hm(num(e.effort))+' h' : '');
+  return `<li class="entry ${legacy && ms.some(m=>m.boss)?'hasboss':''} ${done?'done':''} ${canc?'cancelled':''}">
+    <button class="stbtn" data-toggle="${e.id}" title="${done||canc?'Wieder auf laufend setzen':'Erledigt'}" aria-label="${done||canc?'Wieder auf laufend setzen':'Als erledigt abhaken'}">${canc?ICO.x:''}${done?ICO.check:''}</button>
+    <span class="badge" title="${esc(e.type||'')}">${esc(e.type||'–')}</span>
+    <span class="edomain" title="${esc(e.domain)}${e.note?' – '+esc(e.note):''}">${name}${e.note?`<span class="note">${esc(e.note)}</span>`:''}</span>
+    <span class="eright"><span class="eact">
+      <button data-edit="${e.id}" title="Bearbeiten" aria-label="Bearbeiten">${ICO.edit}</button>
+      <button data-copy="${e.id}" title="In Folgemonat kopieren" aria-label="In Folgemonat kopieren">${ICO.next}</button>
+      <button data-cancel="${e.id}" title="${canc?'Fortsetzen':'Abbrechen'}" aria-label="${canc?'Fortsetzen':'Abbrechen'}">${canc?ICO.undo:ICO.ban}</button>
+      <button class="del" data-del="${e.id}" title="Löschen" aria-label="Löschen">${ICO.trash}</button>
+    </span><span class="esum">${right}</span></span>
+    ${legacy && ms.length ? `<div class="chips">${ms.map(m=>`<span class="chip ${m.counted===false?'off':''} ${m.boss?'boss':''}">${esc(m.name)}: ${fmt(num(m.value))}${m.boss?`<span class="pend">+${m.extra?fmt(num(m.extra)):'?'}</span>`:''}</span>`).join('')}</div>` : ''}
+  </li>`;
+}
+
+function renderSide(){
+  const run = data.entries.filter(isOpen).sort((a,b)=>a.month.localeCompare(b.month) || (a.domain||'').localeCompare(b.domain||''));
+  const ck = curKey();
+  $('#runPanel').innerHTML = `<div class="panel-h"><h3>Laufend<span class="cnt">${run.length}</span></h3><span class="hint">alle Monate</span></div>
+    ${run.length ? `<ul class="slist">${run.map(e=>`<li>
+      <button class="t" data-edit="${e.id}" title="Bearbeiten">${esc(e.domain||'(ohne Bezeichnung)')}</button>
+      <span class="m">${esc(e.type||'–')} · <span class="${e.month<ck?'old':''}">${monthShort(e.month)}</span>${e.note?' · '+esc(e.note):''}</span>
+      <span class="a">${e.month<ck?`<button class="btn icon ghost sm" data-move="${e.id}" title="In ${MONTHS[now.getMonth()]} verschieben" aria-label="In aktuellen Monat verschieben">${ICO.arrow}</button>`:''}<button class="btn icon primary sm" data-toggle="${e.id}" title="Erledigt" aria-label="Als erledigt abhaken">${ICO.check}</button></span>
+    </li>`).join('')}</ul>` : '<div class="empty">Nichts offen.</div>'}`;
+
+  const boss = bossItems();
+  $('#bossPanel').hidden = !boss.length;
+  if (boss.length) $('#bossPanel').innerHTML = `<div class="panel-h"><h3>Nachträge<span class="cnt">${boss.length}</span></h3><button class="btn ghost sm" id="btnBoss">Bearbeiten</button></div>
+    <ul class="slist">${boss.slice(0,5).map(({e,m})=>`<li><button class="t" data-edit="${e.id}">${esc(e.domain||'–')}</button><span class="m">${esc(m.name)} · ${monthShort(e.month)}</span><span class="a"><b class="warn tnum">+${m.extra?fmt(num(m.extra)):'?'}</b></span></li>`).join('')}</ul>
+    ${boss.length>5?`<div class="hint" style="padding:6px 16px 10px">+ ${boss.length-5} weitere</div>`:''}`;
+
+  const key = selKey(), cfg = monthCfg(key);
+  const days = cfg.freeDays.slice();
+  Object.keys(data.hours).forEach(d=>{ if (d.startsWith(key) && data.hours[d].type==='halb') days.push(d); });
+  const [y,m] = key.split('-').map(Number), last = new Date(y,m,0).getDate();
+  const hol = []; for (let i=1;i<=last;i++){ const d = `${key}-${pad(i)}`; if (!isWeekend(d) && isHoliday(d) && !days.includes(d)) hol.push(d); }
+  const all = [...days.map(d=>[d, freeTypeOf(d)||'feiertag']), ...hol.map(d=>[d,'feiertag'])].sort((a,b)=>a[0].localeCompare(b[0]));
+  $('#daysPanel').innerHTML = `<div class="panel-h"><h3>Freie Tage ${MONTHS[m-1]}</h3><button class="btn ghost sm" data-days="${key}">Bearbeiten</button></div>
+    <div class="daychips">${all.length ? all.map(([d,t])=>`<span class="d-${t}" title="${FREE_SHORT[t]}">${dt(d)} ${FREE_SHORT[t]}</span>`).join('') : '<span class="hint" style="border:none;padding:0">Keine eingetragen.</span>'}</div>`;
+}
+
+function bossItems(){
+  const out = [];
+  data.entries.forEach(e=> (e.milestones||[]).forEach(m=>{ if (m.boss) out.push({e,m}); }));
+  return out.sort((a,b)=> a.e.month.localeCompare(b.e.month) || (a.e.domain||'').localeCompare(b.e.domain||''));
+}
+function renderBoss(){
+  const items = bossItems();
+  $('#bossList').innerHTML = items.length ? items.map(({e,m})=>`<li><span class="m">${monthShort(e.month)}</span><span class="badge">${esc(e.type||'–')}</span>
+      <span>${esc(e.domain||'(ohne Bezeichnung)')} · <b>${esc(m.name||'Meilenstein')}</b></span>
+      <span class="val" title="Grundwert (zählt bereits)">${fmt(num(m.value))}</span>
+      <span>+ <input inputmode="decimal" id="bx-${m.id}" placeholder="Nachtrag" value="${m.extra?fmt(num(m.extra)):''}"></span>
+      <span><button class="btn icon ghost sm" data-bedit="${e.id}">Öffnen</button> <button class="btn icon primary sm" data-bdone="${e.id}|${m.id}">Nachgetragen</button></span></li>`).join('')
+    : '<li class="empty" style="display:block">Nichts offen.</li>';
+}
+
+/* ---------- Aktionen ---------- */
+const findE = id => data.entries.find(x=>x.id===id);
+function toggleStatus(id){ const e = findE(id); if (!e) return; e.status = isOpen(e) ? 'done' : 'open'; save(); render(); }
+function deleteEntry(id){
+  const i = data.entries.findIndex(x=>x.id===id); if (i<0) return;
+  const [e] = data.entries.splice(i,1); save(); render();
+  toast(`„${esc(e.domain||e.type||'Projekt')}“ gelöscht.`, [{label:'Rückgängig', fn:()=>{ data.entries.splice(i,0,e); save(); render(); }}]);
+}
+function cancelEntry(id){
+  const e = findE(id); if (!e) return;
+  const prev = e.status; e.status = e.status==='cancelled' ? 'open' : 'cancelled'; save(); render();
+  if (e.status==='cancelled') toast(`„${esc(e.domain||e.type)}“ abgebrochen.`, [{label:'Rückgängig', fn:()=>{ e.status = prev; save(); render(); }}]);
+}
+function copyNext(id){
+  const e = findE(id); if (!e) return;
+  const [y,m] = e.month.split('-').map(Number);
+  const next = m===12 ? monthKey(y+1,1) : monthKey(y,m+1);
+  data.entries.push({...e, id:uid(), month:next, status:'open', effort:0,
+    milestones: isLegacy(next) ? (e.milestones||[]).map(x=>({...x, id:uid(), value:0, extra:0, boss:false})) : []});
+  save(); render();
+  toast(`In ${MONTHS[+next.slice(5)-1]} kopiert.`, [{label:'Anzeigen', fn:()=>{ view.year = +next.slice(0,4); view.month = +next.slice(5); render(); }}], 4000);
+}
+function sideOrListClick(ev){
+  const b = ev.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.toggle) toggleStatus(d.toggle);
+  else if (d.edit) openEntry(findE(d.edit));
+  else if (d.del) deleteEntry(d.del);
+  else if (d.cancel) cancelEntry(d.cancel);
+  else if (d.copy) copyNext(d.copy);
+  else if (d.move){ const e = findE(d.move); e.month = curKey(); save(); render(); }
+  else if (d.days) openDays(d.days);
+  else if (b.id==='btnBoss'){ renderBoss(); $('#dlgBoss').showModal(); }
+  else if (b.id==='addLegacy') openEntry(null, selKey());
+  else if (d.t!==undefined){ filt.type = filt.type===d.t ? '' : d.t; renderList(); }
+}
+$('#entries').addEventListener('click', sideOrListClick);
+document.querySelector('aside').addEventListener('click', sideOrListClick);
+$('#addArea').addEventListener('click', sideOrListClick);
+$('#tchips').addEventListener('click', sideOrListClick);
+$('#fStatus').addEventListener('click', ev=>{ const b = ev.target.closest('[data-s]'); if (b){ filt.status = b.dataset.s; renderList(); } });
+$('#fSearch').addEventListener('input', ev=>{ filt.q = ev.target.value.trim().toLowerCase(); renderList(); });
+$('#addArea').addEventListener('submit', ev=>{
+  ev.preventDefault();
+  const f = ev.target, type = f.t.value, domain = f.d.value.trim();
+  if (!domain){ f.d.focus(); return; }
+  data.entries.push({ id:uid(), month:selKey(), type, domain, url:'', note:'', status:'open', effort: parseH(f.h.value) || 0, milestones:[] });
+  try { localStorage.setItem('pu-last-type', type); } catch(e){}
+  f.d.value = ''; f.h.value = '';
+  save(); render();
+  $('#qadd input[name=d]')?.focus();
+});
+$('#hero').addEventListener('change', ev=>{ const k = ev.target.dataset.target; if (k){ monthCfg(k).target = num(ev.target.value); save(); render(); } });
+$('#hero').addEventListener('keydown', ev=>{ if (ev.key==='Enter' && ev.target.dataset.target) ev.target.blur(); });
+$('#mstrip').addEventListener('click', ev=>{ const b = ev.target.closest('[data-m]'); if (b){ view.month = +b.dataset.m; render(); } });
+$('#yPrev').onclick = ()=>{ view.year--; render(); };
+$('#yNext').onclick = ()=>{ view.year++; render(); };
+$('#btnAdd').onclick = ()=> openEntry(null, selKey());
+$('#bossClose').onclick = ()=> $('#dlgBoss').close();
+$('#bossList').onclick = ev=>{
+  const d = ev.target.dataset;
+  if (d.bdone){
+    const [eid, mid] = d.bdone.split('|');
+    const m = findE(eid)?.milestones.find(x=>x.id===mid);
+    if (m){
+      const add = num(document.getElementById('bx-'+mid).value);
+      if (!confirm(add ? `${fmt(add)} zum Grundwert ${fmt(num(m.value))} addieren (neu: ${fmt(num(m.value)+add)})?` : 'Ohne Zusatzwert als nachgetragen markieren?')) return;
+      m.value = num(m.value) + add; m.extra = 0; m.boss = false; save(); render(); renderBoss();
+    }
+  } else if (d.bedit){ $('#dlgBoss').close(); openEntry(findE(d.bedit)); }
+};
+document.addEventListener('keydown', ev=>{
+  if (ev.target.closest('input,select,textarea,dialog') || ev.ctrlKey || ev.metaKey || ev.altKey || !$('#gate').hidden) return;
+  if (!document.body.classList.contains('tab-projects')) return;
+  if (ev.key==='n' || ev.key==='N'){ ev.preventDefault(); ($('#qadd input[name=d]') || $('#btnAdd')).focus(); if (!$('#qadd')) openEntry(null, selKey()); }
+  else if (ev.key==='/'){ ev.preventDefault(); $('#fSearch').focus(); }
+  else if (ev.key==='ArrowLeft' || ev.key==='ArrowRight'){
+    let m = view.month + (ev.key==='ArrowLeft'?-1:1);
+    if (m<1){ m=12; view.year--; } if (m>12){ m=1; view.year++; }
+    view.month = m; render();
+  }
+});
+
+/* ---------- Eintrag-Dialog ---------- */
+let editing = null, editingOrig = null;
+function syncMsBlock(){ $('#msBlock').style.display = isLegacy($('#eMonth').value || curKey()) ? '' : 'none'; updTotal(); }
+function openEntry(e, month){
+  if (!e && month===undefined) return;
+  editing = e ? e.id : null; editingOrig = e || null;
+  $('#entryTitle').textContent = e ? 'Projekt bearbeiten' : 'Neues Projekt';
+  $('#eMonth').value = e ? e.month : month;
+  $('#eType').value = e?.type || '';
+  $('#eDomain').value = e?.domain || '';
+  $('#eUrl').value = e?.url || '';
+  $('#eNote').value = e?.note || '';
+  $('#eStatus').value = e?.status || 'open';
+  $('#eEffort').value = e?.effort ? hm(num(e.effort)) : '';
+  $('#msRows').innerHTML = '';
+  (e ? (e.milestones||[]) : []).forEach(addMsRow);
+  if (!e && isLegacy(month)) (data.settings.defaultMs||[]).forEach(n=>addMsRow({name:n,value:'',counted:true}));
+  $('#presetBtns').innerHTML = data.settings.presets.map(p=>`<button type="button" data-p="${esc(p)}">+ ${esc(p)}</button>`).join('');
+  syncMsBlock();
+  $('#dlgEntry').showModal();
+  (e ? $('#eDomain') : $('#eType')).focus();
+}
+$('#eMonth').addEventListener('input', syncMsBlock);
+function addMsRow(m){
+  const row = document.createElement('div');
+  row.className = 'ms-row';
+  row.innerHTML = `<input type="text" class="msName" placeholder="Meilenstein" value="${esc(m.name)}">
+    <input type="text" class="msVal" inputmode="decimal" placeholder="0,00" value="${m.value===''||m.value==null?'':fmt(num(m.value))}">
+    <input type="text" class="msExtra" inputmode="decimal" placeholder="+ Nachtrag" value="${m.extra?fmt(num(m.extra)):''}">
+    <label><input type="checkbox" class="msBoss" ${m.boss?'checked':''}> Nachtrag</label>
+    <label><input type="checkbox" class="msCnt" ${m.counted===false?'':'checked'}> zählt</label>
+    <button type="button" class="btn icon ghost msDel" title="Entfernen">×</button>`;
+  row.classList.toggle('isboss', !!m.boss);
+  $('#msRows').appendChild(row);
+  return row;
+}
+function readMs(){
+  return [...document.querySelectorAll('#msRows .ms-row')].filter(r=> r.querySelector('.msVal').value.trim()!=='' || r.querySelector('.msBoss').checked).map(r=>({
+    id: uid(), name: r.querySelector('.msName').value.trim(),
+    value: num(r.querySelector('.msVal').value), counted: r.querySelector('.msCnt').checked, boss: r.querySelector('.msBoss').checked,
+    extra: r.querySelector('.msBoss').checked ? num(r.querySelector('.msExtra').value) : 0
+  }));
+}
+function updTotal(){
+  if ($('#msBlock').style.display==='none'){ $('#msTotal').textContent = ''; return; }
+  const ms = readMs(), pend = ms.reduce((s,m)=>s+(m.boss?m.extra:0),0);
+  $('#msTotal').textContent = 'Summe: ' + fmt(ms.reduce((s,m)=>s+(m.counted?m.value:0),0)) + (pend ? ` (+${fmt(pend)} Nachtrag offen)` : '');
+}
+$('#msRows').addEventListener('input', updTotal);
+$('#msRows').addEventListener('change', ev=>{ if (ev.target.classList.contains('msBoss')) ev.target.closest('.ms-row').classList.toggle('isboss', ev.target.checked); updTotal(); });
+$('#msRows').addEventListener('click', ev=>{ if (ev.target.classList.contains('msDel')){ ev.target.closest('.ms-row').remove(); updTotal(); } });
+$('#msAdd').onclick = ()=>{ addMsRow({name:'',value:'',counted:true}).querySelector('.msName').focus(); };
+$('#presetBtns').onclick = ev=>{
+  const p = ev.target.dataset.p; if (!p) return;
+  const empty = [...document.querySelectorAll('#msRows .ms-row')].find(r=>!r.querySelector('.msName').value && !r.querySelector('.msVal').value);
+  const row = empty || addMsRow({name:'',value:'',counted:true});
+  row.querySelector('.msName').value = p; row.querySelector('.msVal').focus();
+};
+$('#eCancel').onclick = ()=> $('#dlgEntry').close();
+$('#formEntry').onsubmit = ev=>{
+  const month = $('#eMonth').value;
+  if (!month){ ev.preventDefault(); return; }
+  const entry = { ...(editingOrig||{}), id: editing || uid(), month, type: $('#eType').value.trim(),
+    domain: $('#eDomain').value.trim(), url: $('#eUrl').value.trim(), note: $('#eNote').value.trim(), status: $('#eStatus').value,
+    effort: parseH($('#eEffort').value), milestones: isLegacy(month) ? readMs() : (editingOrig?.milestones || []) };
+  if (editing) data.entries = data.entries.map(x=>x.id===editing?entry:x); else data.entries.push(entry);
+  if (entry.type && !data.settings.types.includes(entry.type)) data.settings.types.push(entry.type);
+  view.year = +month.slice(0,4); view.month = +month.slice(5);
+  save(); render();
+};
+
+/* ---------- Freie Tage ---------- */
+const FREE_TYPES = ['urlaub','feiertag','sonder','krank'];
+const MARK_TYPES = [...FREE_TYPES, 'halb'];
+const FREE_SHORT = { halb:'½ Urlaub', urlaub:'Urlaub', feiertag:'Feiertag', sonder:'Sonder', krank:'Krank' };
+let daysKey = null, paint = null;
+function isWeekend(d){ const w = new Date(d+'T12:00:00').getDay(); return w===0 || w===6; }
+function freeTypeOf(d){
+  if (data.hours[d]?.type==='halb') return 'halb';
+  const cfg = monthCfg(d.slice(0,7));
+  if (!cfg.freeDays.includes(d)) return null;
+  const t = data.hours[d]?.type;
+  return FREE_TYPES.includes(t) ? t : 'feiertag';
+}
+function setFree(d, type){
+  if (isWeekend(d)) return;
+  const cfg = monthCfg(d.slice(0,7));
+  if (type==='halb') cfg.freeDays = cfg.freeDays.filter(x=>x!==d);
+  else if (!cfg.freeDays.includes(d)) cfg.freeDays.push(d);
+  data.hours[d] = Object.assign({}, data.hours[d], { type });
+}
+function clearFree(d){
+  const cfg = monthCfg(d.slice(0,7));
+  cfg.freeDays = cfg.freeDays.filter(x=>x!==d);
+  const r = data.hours[d];
+  if (r && MARK_TYPES.includes(r.type)){ delete r.type; if (!Object.values(r).some(x=>x!==undefined && x!=='')) delete data.hours[d]; }
+}
+function openDays(key){
+  daysKey = key;
+  const [y,m] = key.split('-').map(Number);
+  $('#daysTitle').textContent = `Freie Tage ${MONTHS[m-1]} ${y}`;
+  $('#rangeFrom').value = `${key}-01`; $('#rangeTo').value = `${key}-01`;
+  renderDays(); $('#dlgDays').showModal();
+}
+function renderDays(){
+  const [y,m] = daysKey.split('-').map(Number), last = new Date(y,m,0).getDate();
+  const lead = (new Date(y,m-1,1).getDay()+6)%7;
+  let h = ['Mo','Di','Mi','Do','Fr','Sa','So'].map(n=>`<div class="h">${n}</div>`).join('') + '<div></div>'.repeat(lead);
+  for (let i=1;i<=last;i++){
+    const d = `${daysKey}-${pad(i)}`, we = isWeekend(d), t = freeTypeOf(d) || (!we && isHoliday(d) && !data.hours[d]?.type ? 'feiertag' : null);
+    h += `<button type="button" data-cd="${d}" class="${we?'we':''} ${t?'f-'+t:''} ${d===todayIso()?'today':''}">${i}${t?`<small>${FREE_SHORT[t]}</small>`:''}</button>`;
+  }
+  $('#dayCal').innerHTML = h;
+}
+function paintCell(d){ if (!d || isWeekend(d)) return; if (paint==='add') setFree(d, $('#dayType').value); else clearFree(d); renderDays(); }
+$('#dayCal').addEventListener('mousedown', ev=>{
+  const b = ev.target.closest('[data-cd]'); if (!b || isWeekend(b.dataset.cd)) return;
+  ev.preventDefault();
+  const d = b.dataset.cd, t = freeTypeOf(d);
+  paint = (!t || t!==$('#dayType').value) ? 'add' : 'remove';
+  paintCell(d);
+});
+$('#dayCal').addEventListener('mouseover', ev=>{ if (!paint) return; const b = ev.target.closest('[data-cd]'); if (b) paintCell(b.dataset.cd); });
+document.addEventListener('mouseup', ()=>{ if (paint){ paint = null; save(); } });
+function rangeDo(fn){
+  let a = $('#rangeFrom').value, b = $('#rangeTo').value;
+  if (!a || !b) return;
+  if (a > b) [a,b] = [b,a];
+  eachDay(a, b, d=>{ if (!isWeekend(d)) fn(d); });
+  save(); renderDays();
+}
+$('#rangeAdd').onclick = ()=> rangeDo(d=> setFree(d, $('#dayType').value));
+$('#rangeDel').onclick = ()=> rangeDo(clearFree);
+$('#daysClose').onclick = ()=> $('#dlgDays').close();
+$('#dlgDays').addEventListener('close', render);
+
+function easter(y){
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+  h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
+  mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+  return new Date(y,mo-1,da);
+}
+function holidaysBerlin(y){
+  const e = easter(y), off = n => iso(new Date(e.getFullYear(), e.getMonth(), e.getDate()+n));
+  return [`${y}-01-01`,`${y}-03-08`,off(-2),off(1),`${y}-05-01`,off(39),off(50),`${y}-10-03`,`${y}-12-25`,`${y}-12-26`];
+}
+const _hol = {};
+function isHoliday(d){ const y = +d.slice(0,4); return (_hol[y] ||= new Set(holidaysBerlin(y))).has(d); }
+
+/* ---------- Einstellungen ---------- */
+const tiersTxt = t => (t||[]).map(([a,b])=>`${a} : ${b}`).join('\n');
+const parseTiers = v => v.split('\n').map(l=>l.split(/[:;=\t]/)).filter(x=>x.length>=2 && x[0].trim()).map(([a,b])=>[num(a),num(b)]);
+$('#btnSettings').onclick = ()=>{
+  const s = data.settings;
+  $('#sSwitch').value = s.switchMonth || '2027-01';
+  $('#sExclude').value = (s.exclude||[]).join(', ');
+  $('#sTypes').value = s.types.join(', ');
+  $('#sBMode').value = s.bonus2.mode;
+  $('#sBTiers').value = tiersTxt(s.bonus2.tiers);
+  $('#sBRates').value = Object.entries(s.bonus2.rates||{}).map(([t,v])=>`${t} : ${v}`).join('\n');
+  $('#sPresets').value = s.presets.join(', ');
+  $('#sDefMs').value = (s.defaultMs||[]).join(', ');
+  $('#sDefTarget').value = fmt(s.defaultTarget||0);
+  $('#sBonusM').value = tiersTxt(s.bonusMonth);
+  $('#sBonusQ').value = tiersTxt(s.bonusQuarter);
+  $('#dlgSettings').showModal();
+};
+$('#sCancel').onclick = ()=> $('#dlgSettings').close();
+$('#sSave').onclick = ()=>{
+  const split = v => v.split(',').map(s=>s.trim()).filter(Boolean);
+  const s = data.settings;
+  s.switchMonth = $('#sSwitch').value || '2027-01';
+  s.exclude = split($('#sExclude').value);
+  s.types = split($('#sTypes').value);
+  s.bonus2.mode = $('#sBMode').value;
+  s.bonus2.tiers = parseTiers($('#sBTiers').value);
+  s.bonus2.rates = Object.fromEntries($('#sBRates').value.split('\n').map(l=>l.split(':')).filter(x=>x.length>=2 && x[0].trim()).map(([t,v])=>[t.trim(), num(v)]));
+  s.presets = split($('#sPresets').value);
+  s.defaultMs = split($('#sDefMs').value);
+  s.defaultTarget = num($('#sDefTarget').value);
+  s.bonusMonth = parseTiers($('#sBonusM').value);
+  s.bonusQuarter = parseTiers($('#sBonusQ').value);
+  save(); $('#dlgSettings').close(); render();
+};
+$('#sReset').onclick = ()=>{
+  if (confirm('Wirklich ALLE Daten löschen? Vorher exportieren!')){ data = normalize({}); save(); $('#dlgSettings').close(); render(); }
+};
+$('#btnExport').onclick = ()=>{
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `projekt-uebersicht_${iso(new Date())}.json`;
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('#btnImport').onclick = ()=> $('#fileImport').click();
+$('#fileImport').onchange = async ev=>{
+  const f = ev.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (!Array.isArray(d.entries)) throw new Error('Keine gültige Export-Datei');
+    if (confirm('Aktuelle Daten durch Import ersetzen?')){ data = normalize(d); save(); render(); $('#dlgSettings').close(); }
+  } catch(e){ alert('Import fehlgeschlagen: '+e.message); }
+  ev.target.value = '';
+};
+
+/* ---------- Theme ---------- */
+const ICON_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+const ICON_MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+function syncThemeBtn(){
+  const dark = document.documentElement.dataset.theme==='dark', b = $('#btnTheme');
+  b.innerHTML = dark ? ICON_SUN : ICON_MOON;
+  b.title = dark ? 'Hellen Modus aktivieren' : 'Dunklen Modus aktivieren';
+  b.setAttribute('aria-label', b.title);
+}
+$('#btnTheme').onclick = ()=>{
+  const t = document.documentElement.dataset.theme==='dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('pu-theme-v2', t); } catch(e){}
+  syncThemeBtn();
+};
+syncThemeBtn();
+
+/* ---------- Speicherdatei ---------- */
+const FS_OK = 'showOpenFilePicker' in window;
+const JSON_TYPES = [{ description:'JSON', accept:{'application/json':['.json']} }];
+let fileHandle = null, fileState = 'none', fileSavedAt = 0, writeTimer = null, writing = false;
+
+function idb(){ return new Promise((res,rej)=>{ const r = indexedDB.open('projekt-uebersicht',1);
+  r.onupgradeneeded = ()=> r.result.createObjectStore('kv'); r.onsuccess = ()=> res(r.result); r.onerror = ()=> rej(r.error); }); }
+async function kv(key, val, del){
+  const db = await idb();
+  return new Promise((res,rej)=>{
+    const st = db.transaction('kv', val===undefined && !del ? 'readonly' : 'readwrite').objectStore('kv');
+    const rq = del ? st.delete(key) : val===undefined ? st.get(key) : st.put(val, key);
+    rq.onsuccess = ()=> res(rq.result); rq.onerror = ()=> rej(rq.error);
+  });
+}
+function setStatus(state, msg){
+  fileState = state;
+  const name = fileHandle ? fileHandle.name : '';
+  const map = {
+    ok:['ok', name, 'Automatisch gespeichert in „'+name+'“'],
+    saving:['ok', name+' …', 'Speichert …'],
+    needperm:['warn', 'Datei verbinden', 'Klicken, um „'+name+'“ wieder zu verbinden'],
+    conflict:['warn', 'Konflikt – bitte wählen', 'Die Datei wurde auf einem anderen Gerät geändert'],
+    error:['err', 'Speicherfehler', msg || 'Fehler beim Schreiben'],
+    none:['err', 'Nur im Browser', 'Keine Speicherdatei verbunden. Klicken zum Verbinden.'],
+    unsupported:['', 'Nur Browser-Speicher', 'Dieser Browser unterstützt keine Speicherdatei. Export/Import nutzen.']
+  }[state];
+  $('#fileDot').className = 'dot ' + map[0];
+  $('#fileLabel').textContent = map[1];
+  $('#btnFile').title = map[2];
+}
+const fileOk = () => fileHandle && (fileState==='ok' || fileState==='saving' || fileState==='error');
+function scheduleWrite(){
+  if (!fileOk()) return;
+  clearTimeout(writeTimer);
+  writeTimer = setTimeout(writeFile, 500);
+}
+async function readFileData(){
+  const f = await fileHandle.getFile();
+  const txt = await f.text();
+  if (!txt.trim()) return null;
+  const d = JSON.parse(txt);
+  if (!Array.isArray(d.entries)) throw new Error('Keine gültige Projekt-Übersicht-Datei');
+  return d;
+}
+async function writeFile(force){
+  clearTimeout(writeTimer); writeTimer = null;
+  if (writing){ writeTimer = setTimeout(writeFile, 300); return; }
+  writing = true;
+  try {
+    if (!force){   // Wurde die Datei inzwischen auf einem anderen Gerät geändert?
+      const d = await readFileData().catch(()=>null);
+      if (d && (d.savedAt||0) > fileSavedAt && (d.savedAt||0) !== data.savedAt){ writing = false; return conflict(d); }
+    }
+    setStatus('saving');
+    const w = await fileHandle.createWritable();
+    await w.write(JSON.stringify(data, null, 2));
+    await w.close();
+    fileSavedAt = data.savedAt || 0;
+    setStatus('ok');
+  } catch(e){ setStatus('error', e.message); }
+  writing = false;
+}
+function conflict(fileData){
+  setStatus('conflict');
+  const when = fileData.savedAt ? new Date(fileData.savedAt).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}) : 'unbekannt';
+  toast(`Die Speicherdatei wurde auf einem anderen Gerät geändert (${when}).`, [
+    {label:'Datei laden', fn:()=>{ applyFile(fileData); toast('Stand aus der Datei geladen. Deine letzte Änderung hier bitte ggf. wiederholen.', [], 6000); }},
+    {label:'Meine Version speichern', fn:()=>{ setStatus('ok'); writeFile(true); }}
+  ], 0);
+}
+function applyFile(d){
+  data = normalize(d); fileSavedAt = data.savedAt || 0; cacheLocal(); setStatus('ok'); render();
+}
+async function connectAndLoad(){
+  const d = await readFileData();
+  if (!d){ setStatus('ok'); await writeFile(true); return; }
+  const localNewer = (data.savedAt||0) > (d.savedAt||0) && JSON.stringify({...data,savedAt:0}) !== JSON.stringify({...normalize(d),savedAt:0});
+  if (localNewer && data.entries.length){
+    const lw = new Date(data.savedAt).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});
+    const fw = d.savedAt ? new Date(d.savedAt).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}) : 'älter';
+    if (confirm(`Hier im Browser gibt es neuere Änderungen (${lw}) als in der Datei (${fw}).\n\nOK = Browser-Stand in die Datei schreiben\nAbbrechen = Stand aus der Datei laden`)){
+      fileSavedAt = d.savedAt || 0; setStatus('ok'); await writeFile(true); return;
+    }
+  }
+  applyFile(d);
+}
+async function requestAndLoad(){
+  try {
+    if (await fileHandle.requestPermission({mode:'readwrite'}) === 'granted'){ hideGate(); await connectAndLoad(); }
+  } catch(e){ setStatus('error', e.message); }
+}
+async function initFile(){
+  if (!FS_OK){ setStatus('unsupported'); return; }
+  try {
+    fileHandle = await kv('handle');
+    if (!fileHandle){ setStatus('none'); let skip; try { skip = localStorage.getItem('pu-nofile'); } catch(e){} if (!skip) showGate('none'); return; }
+    const perm = await fileHandle.queryPermission({mode:'readwrite'});
+    if (perm === 'granted') await connectAndLoad();
+    else { setStatus('needperm'); showGate('needperm'); }
+  } catch(e){ setStatus('error', e.message); }
+}
+async function checkExternal(){
+  if (fileState!=='ok' || !fileHandle || document.hidden || writing || writeTimer) return;
+  try {
+    const d = await readFileData();
+    if (d && (d.savedAt||0) > fileSavedAt) applyFile(d);
+  } catch(e){}
+}
+window.addEventListener('focus', checkExternal);
+document.addEventListener('visibilitychange', ()=>{
+  if (document.hidden){ if (writeTimer && fileOk()) writeFile(); }   // beim Wegwechseln sofort speichern
+  else checkExternal();
+});
+setInterval(checkExternal, 30000);
+
+/* Gate: Verbinden-Dialog beim Start */
+function showGate(kind){
+  const name = fileHandle?.name || 'projekt-uebersicht.json';
+  if (kind==='needperm'){
+    $('#gateTitle').textContent = 'Speicherdatei verbinden';
+    $('#gateText').innerHTML = `<p>Chrome braucht nach einem Neustart einmal deine Erlaubnis für <span class="fname">${esc(name)}</span>. Danach lädt die Übersicht den aktuellen Stand aus OneDrive.</p>
+      <p class="hint">Bietet Chrome „Bei jedem Besuch zulassen“ an, wähle das – dann entfällt dieser Schritt künftig.</p>`;
+    $('#gateBtns').innerHTML = `<button class="btn primary big" id="gConnect">Verbinden</button>
+      <button class="btn ghost" id="gOther">Andere Datei öffnen</button>
+      <button class="btn ghost" id="gSkip">Erst mal ohne Datei ansehen</button>`;
+  } else {
+    $('#gateTitle').textContent = 'Keine Speicherdatei verbunden';
+    $('#gateText').innerHTML = `<p>Auf diesem Gerät ist noch keine Datei verknüpft. Öffne die JSON aus deinem OneDrive-Ordner, damit Home- und Office-PC denselben Stand haben.</p>`;
+    $('#gateBtns').innerHTML = `<button class="btn primary big" id="gOther">Vorhandene Datei öffnen</button>
+      <button class="btn ghost" id="gNew">Neue Datei anlegen</button>
+      <button class="btn ghost" id="gNever">Nur im Browser speichern</button>`;
+  }
+  $('#gate').hidden = false;
+  setTimeout(()=> $('#gateBtns .btn')?.focus(), 30);
+}
+function hideGate(){ $('#gate').hidden = true; }
+$('#gateBtns').addEventListener('click', ev=>{
+  const id = ev.target.closest('button')?.id;
+  if (id==='gConnect') requestAndLoad();
+  else if (id==='gOther') $('#fOpen').click();
+  else if (id==='gNew') $('#fNew').click();
+  else if (id==='gSkip'){ hideGate(); toast('Ohne Datei: Änderungen werden nicht in OneDrive gespeichert.', [{label:'Jetzt verbinden', fn:requestAndLoad}], 0); }
+  else if (id==='gNever'){ try { localStorage.setItem('pu-nofile','1'); } catch(e){} hideGate(); }
+});
+
+$('#btnFile').onclick = async ()=>{
+  if (fileState==='unsupported'){ alert('Speicherdateien gehen nur in Chrome oder Edge. Bitte Export/Import nutzen.'); return; }
+  if (fileState==='needperm'){ requestAndLoad(); return; }
+  if (fileState==='conflict'){ const d = await readFileData().catch(()=>null); if (d) conflict(d); return; }
+  $('#fileInfo').textContent = fileHandle ? 'Verbunden mit: ' + fileHandle.name : 'Aktuell ist keine Datei verbunden. Die Daten liegen nur im Browser.';
+  $('#fDisconnect').style.display = fileHandle ? '' : 'none';
+  $('#dlgFile').showModal();
+};
+$('#fClose').onclick = ()=> $('#dlgFile').close();
+$('#fNew').onclick = async ()=>{
+  try {
+    const h = await showSaveFilePicker({ suggestedName:'projekt-uebersicht.json', types:JSON_TYPES });
+    fileHandle = h; await kv('handle', h);
+    setStatus('ok'); await writeFile(true);
+    $('#dlgFile').close(); hideGate();
+  } catch(e){ if (e.name!=='AbortError') alert('Fehler: '+e.message); }
+};
+$('#fOpen').onclick = async ()=>{
+  try {
+    const [h] = await showOpenFilePicker({ types:JSON_TYPES });
+    const prev = fileHandle; fileHandle = h;
+    try { await readFileData(); } catch(e){ fileHandle = prev; alert('Datei kann nicht gelesen werden: '+e.message); return; }
+    await kv('handle', h);
+    $('#dlgFile').close(); hideGate();
+    await connectAndLoad();
+  } catch(e){ if (e.name!=='AbortError') alert('Fehler: '+e.message); }
+};
+$('#fDisconnect').onclick = async ()=>{
+  if (!confirm('Verbindung zur Datei trennen? Die Datei bleibt erhalten, Änderungen werden aber nicht mehr hineingeschrieben.')) return;
+  fileHandle = null; try { await kv('handle', undefined, true); } catch(e){}
+  setStatus('none'); $('#dlgFile').close();
+};
+
+/* ---------- Stunden ---------- */
+const HTYPES = { work:'Arbeit', abbau:'Überstundenabbau', halb:'Urlaub ½', urlaub:'Urlaub', sonder:'Sonderurlaub (Firma)', krank:'Krank', feiertag:'Feiertag / frei' };
+const WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+let hView = monthKey(now.getFullYear(), now.getMonth()+1);
+function todayIso(){ return iso(new Date()); }
+function hm(h, sign){
+  const neg = h < 0, a = Math.round(Math.abs(h)*60);
+  const str = Math.floor(a/60) + ':' + pad(a%60);
+  return (neg ? '−' : (sign && a ? '+' : '')) + str;
+}
+function toMin(t){ if (!t) return null; const [a,b] = t.split(':').map(Number); return a*60+b; }
+const minHM = m => pad(Math.floor(m/60)%24)+':'+pad(Math.round(m%60));
+function hRec(d){ return data.hours[d] || {}; }
+function hType(d){
+  const r = hRec(d); if (r.type) return r.type;
+  const wd = new Date(d+'T12:00:00').getDay();
+  return (wd===0 || wd===6 || monthCfg(d.slice(0,7)).freeDays.includes(d) || isHoliday(d)) ? 'feiertag' : 'work';
+}
+function rulePause(netH, base){
+  let p = base;
+  for (const [h,min] of (data.hset.pauseRules||[]).slice().sort((x,y)=>x[0]-y[0])) if (netH >= h) p = Math.max(p, min);
+  return p;
+}
+function effPause(r){
+  const a = toMin(r.start), b = toMin(r.end), p = num(r.pause);
+  if (a==null || b==null || b<=a) return p;
+  return rulePause((b-a-p)/60, p);
+}
+function hIst(d){
+  const r = hRec(d), t = hType(d);
+  if (t==='urlaub' || t==='krank' || t==='feiertag') return 0;
+  const a = toMin(r.start), b = toMin(r.end);
+  if (a!=null && b!=null && b>a) return Math.max(0, (b-a-effPause(r))/60);
+  return num(r.manual);
+}
+function hSollRaw(d){
+  const x = new Date(d+'T12:00:00'), base = num(data.hset.week[(x.getDay()+6)%7]);
+  const t = hType(d);
+  if (t==='urlaub' || t==='krank' || t==='feiertag' || t==='sonder') return 0;
+  if (t==='halb') return base/2;
+  return base;
+}
+function hStart(){
+  if (data.hset.start) return data.hset.start;
+  const keys = Object.keys(data.hours).filter(k=>{ const r = data.hours[k]; return r.start||r.end||r.manual||r.type; }).sort();
+  return keys[0] || todayIso();
+}
+function hCounts(d){
+  if (d < hStart()) return false;
+  const r = hRec(d);
+  return d < todayIso() || !!(r.start || r.end || r.manual || (r.type && r.type!=='work'));
+}
+function hDay(d){ const ist = hIst(d), soll = hSollRaw(d), c = hCounts(d); return { ist, soll, c, diff: c ? ist - soll : 0 }; }
+function eachDay(from, to, fn){ const a = new Date(from+'T12:00:00'), b = new Date(to+'T12:00:00'); for (let x=a; x<=b; x.setDate(x.getDate()+1)) fn(iso(x)); }
+function hTotalBalance(upto){
+  let bal = num(data.hset.balance);
+  const start = hStart();
+  const keys = Object.keys(data.hours).sort();
+  let end = [todayIso(), keys[keys.length-1]||''].sort().pop();
+  if (upto && upto < end) end = upto;
+  if (start <= end) eachDay(start, end, d=>{ bal += hDay(d).diff; });
+  return bal;
+}
+function syncFreeDay(d){
+  const cfg = monthCfg(d.slice(0,7)), t = data.hours[d]?.type;
+  const isFree = t==='urlaub' || t==='krank' || t==='feiertag' || t==='sonder';
+  if (t && isFree && !cfg.freeDays.includes(d)) cfg.freeDays.push(d);
+  if (t && !isFree) cfg.freeDays = cfg.freeDays.filter(x=>x!==d);
+}
+function kw(x){ const t = new Date(Date.UTC(x.getFullYear(), x.getMonth(), x.getDate())); const n = t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-n); const y0 = new Date(Date.UTC(t.getUTCFullYear(),0,1)); return Math.ceil(((t-y0)/864e5+1)/7); }
+function weekBounds(d){
+  const x = new Date(d+'T12:00:00'), back = (x.getDay()+6)%7;
+  const mon = new Date(x); mon.setDate(x.getDate()-back);
+  const sun = new Date(mon); sun.setDate(mon.getDate()+6);
+  return [mon, sun];
+}
+function weekRow(d){
+  const x = new Date(d+'T12:00:00'), [mon, sun] = weekBounds(d);
+  let ist=0, soll=0, diff=0;
+  eachDay(iso(mon), iso(sun), y=>{ const h = hDay(y); if (h.c){ ist+=h.ist; soll+=h.soll; diff+=h.diff; } });
+  const f = y => pad(y.getDate())+'.'+pad(y.getMonth()+1)+'.';
+  const partial = sun.getMonth()!==x.getMonth() ? ' · Woche läuft im Folgemonat weiter' : (mon.getMonth()!==x.getMonth() ? ' · inkl. Vormonat' : '');
+  return `<tr class="wsum"><td colspan="5">KW ${kw(mon)} (${f(mon)} – ${f(sun)})<span class="hint">${partial}</span></td>
+    <td class="num">${hm(ist)}</td><td class="num">${hm(soll)}</td><td class="num ${diff>0?'pos':diff<0?'neg':''}">${hm(diff,true)}</td><td></td></tr>`;
+}
+
+function renderToday(){
+  const d = todayIso(), r = hRec(d), t = hType(d), soll = hSollRaw(d);
+  const n = new Date(), nowMin = n.getHours()*60 + n.getMinutes();
+  const a = toMin(r.start), b = toMin(r.end);
+  let clock, status, sub = '', btn = '';
+  const offType = t==='urlaub'||t==='krank'||t==='feiertag';
+  if (offType && !r.start){
+    clock = '–'; status = `Heute: ${HTYPES[t]}`; sub = 'Kein Soll für heute.';
+  } else if (a!=null && b==null){
+    const gross = Math.max(0, nowMin - a), p = rulePause((gross - num(r.pause))/60, num(r.pause));
+    const worked = Math.max(0, (gross - p)/60);
+    const needPause = rulePause(soll, Math.max(num(r.pause), num(data.hset.pause)));
+    const endMin = a + soll*60 + needPause;
+    clock = hm(worked);
+    status = `Da seit ${r.start}`;
+    sub = soll ? (worked >= soll ? `Soll von ${hm(soll)} h erreicht · ${hm(worked-soll,true)} h` : `Soll ${hm(soll)} h erreicht um <b>${minHM(endMin)}</b> (mit ${needPause} Min. Pause)`) : 'Heute kein Soll.';
+    btn = `<button class="btn primary big" id="hOut">Gehen (jetzt)</button>`;
+  } else if (a!=null && b!=null){
+    const ist = hIst(d);
+    clock = hm(ist); status = `${r.start} – ${r.end} · Feierabend`;
+    sub = soll ? `Soll ${hm(soll)} h · <b class="${ist>=soll?'pos':'neg'}">${hm(ist-soll,true)} h</b>` : '';
+    btn = `<button class="btn ghost" id="hIn">Neu kommen</button>`;
+  } else {
+    clock = r.manual ? hm(num(r.manual)) : '0:00';
+    status = r.manual ? 'Stunden direkt eingetragen' : 'Noch nicht eingestempelt';
+    sub = soll ? `Soll heute ${hm(soll)} h` : 'Heute kein Soll.';
+    btn = `<button class="btn primary big" id="hIn">Kommen (jetzt)</button>`;
+  }
+  const [mon, sun] = weekBounds(d);
+  let wi=0, ws=0; eachDay(iso(mon), iso(sun), x=>{ ws += hSollRaw(x); wi += (x===d && a!=null && b==null) ? 0 : hIst(x); });
+  if (a!=null && b==null) wi += parseH(clock);
+  const wp = ws ? wi/ws*100 : 0;
+  $('#todayCard').innerHTML = `<div class="clock"><small>${WD[n.getDay()]} ${dt(d)} · heute</small>${clock}</div>
+    <div><div class="status">${status}</div><div class="sub">${sub}</div>
+      <div class="wk hint">Woche KW ${kw(mon)}: <b style="color:var(--ink)">${hm(wi)} / ${hm(ws)} h</b>
+        <div class="bar"><i style="width:${Math.min(100,wp)}%"></i></div></div></div>
+    <div>${btn}</div>`;
+}
+
+function renderHours(){
+  renderToday();
+  const [y,m] = hView.split('-').map(Number);
+  $('#hLabel').textContent = `${MONTHS[m-1]} ${y}`;
+  const last = new Date(y, m, 0).getDate();
+  const [cwMon, cwSun] = weekBounds(todayIso()).map(iso);
+  let rows = '', sIst=0, sSoll=0, sDiff=0;
+  for (let i=1;i<=last;i++){
+    const d = `${hView}-${pad(i)}`, x = new Date(d+'T12:00:00'), wd = x.getDay();
+    const r = hRec(d), t = hType(d), day = hDay(d);
+    const we = (wd===0||wd===6) && !hSollRaw(d) && !day.ist;
+    const off = t==='urlaub'||t==='krank'||t==='feiertag';
+    const hasTimes = toMin(r.start)!=null && toMin(r.end)!=null;
+    if (day.c){ sIst+=day.ist; sSoll+=day.soll; sDiff+=day.diff; }
+    rows += `<tr class="${we?'we':''} ${d===todayIso()?'today':''} ${off?'off':''} ${d>=cwMon&&d<=cwSun?'curwk':''}">
+      <td class="d">${WD[wd]} ${pad(i)}.${pad(m)}.</td>
+      <td><select data-d="${d}" data-f="type" aria-label="Art">${Object.entries(HTYPES).map(([k,v])=>`<option value="${k}" ${k===t?'selected':''}>${v}${k==='feiertag'&&!r.type&&isHoliday(d)?' (gesetzl.)':''}</option>`).join('')}</select></td>
+      <td><input type="time" data-d="${d}" data-f="start" value="${esc(r.start||'')}" ${off?'disabled':''} aria-label="Beginn"></td>
+      <td><input type="time" data-d="${d}" data-f="end" value="${esc(r.end||'')}" ${off?'disabled':''} aria-label="Ende"></td>
+      <td style="white-space:nowrap"><input class="pause" inputmode="numeric" data-d="${d}" data-f="pause" value="${r.pause??''}" ${off?'disabled':''} aria-label="Pause">${!off && hasTimes && effPause(r)>num(r.pause) ? ` <span class="hint" style="color:var(--warn)" title="Mindestpause angewendet">→ ${effPause(r)}</span>`:''}</td>
+      <td class="num">${off ? '–' : `<input class="manual" inputmode="decimal" data-d="${d}" data-f="manual" placeholder="h:mm" aria-label="Stunden" value="${hasTimes ? hm(day.ist) : (r.manual!=null ? hm(num(r.manual)) : '')}">`}</td>
+      <td class="num">${day.soll?hm(day.soll):'–'}</td>
+      <td class="num ${day.diff>0?'pos':day.diff<0?'neg':''}">${day.c && (day.soll||day.ist) ? hm(day.diff,true) : ''}</td>
+      <td><input class="note" data-d="${d}" data-f="note" value="${esc(r.note||'')}" aria-label="Notiz"></td>
+    </tr>`;
+    if (wd===0 || i===last) rows += weekRow(d);
+  }
+  $('#hBody').innerHTML = rows;
+  $('#hFoot').innerHTML = `<tr><td colspan="5">Summe ${MONTHS[m-1]} (bis heute bzw. eingetragene Tage)</td><td class="num">${hm(sIst)}</td><td class="num">${hm(sSoll)}</td><td class="num ${sDiff>=0?'pos':'neg'}">${hm(sDiff,true)}</td><td></td></tr>`;
+
+  let vac=0, sick=0;
+  Object.keys(data.hours).forEach(d=>{ if (d.startsWith(y+'-')){ const t = data.hours[d].type; if (t==='urlaub') vac+=1; if (t==='halb') vac+=.5; if (t==='krank') sick+=1; } });
+  const total = hTotalBalance(`${hView}-${pad(last)}`);
+  const mh = monthHours(hView);
+  $('#hSum').innerHTML = `
+    <div class="kpi"><label>Erfüllung ${MONTHS[m-1]}</label><div class="v ${mh.pct>=100?'pos':''}">${fmt0(mh.pct)} %</div><div class="kbar ${mh.pct>=100?'ok':''}"><i style="width:${Math.min(100,mh.pct)}%"></i></div><small>${hm(mh.ist)} von ${hm(mh.soll)} h</small></div>
+    <div class="kpi"><label>Saldo ${MONTHS[m-1]}</label><div class="v ${sDiff>=0?'pos':'neg'}">${hm(sDiff,true)} h</div><small>bis heute</small></div>
+    <div class="kpi hl"><label>Überstunden gesamt</label><div class="v">${hm(total,true)} h</div><small>Stand Ende ${MONTHS[m-1]} · ab ${hStart().split('-').reverse().join('.')}</small></div>
+    <div class="kpi"><label>Urlaub ${y}</label><div class="v">${fmt0(vac)} / ${fmt0(num(data.hset.vacation))}</div><small>Rest ${fmt0(num(data.hset.vacation)-vac)} Tage (inkl. geplant)</small></div>
+    <div class="kpi"><label>Krankheitstage ${y}</label><div class="v">${sick}</div></div>`;
+}
+function hSetField(d, f, v){
+  const r = data.hours[d] = Object.assign({}, data.hours[d]);
+  const times = () => { const a = toMin(r.start), b = toMin(r.end); return (a!=null && b!=null && b>a) ? b-a : null; };
+  if (f==='pause') r.pause = v==='' ? undefined : num(v);
+  else if (f==='manual'){
+    if (v===''){ r.manual = undefined; }
+    else { const h = parseH(v), pres = times(); if (pres!=null){ r.pause = Math.max(0, Math.round(pres - h*60)); r.manual = undefined; } else r.manual = h; }
+  } else {
+    r[f] = v || undefined;
+    if ((f==='start' || f==='end') && r.manual!=null && times()!=null){ r.pause = Math.max(0, Math.round(times() - num(r.manual)*60)); r.manual = undefined; }
+  }
+  if (f==='type') syncFreeDay(d);
+  if (!Object.values(r).some(x=>x!==undefined && x!=='')) delete data.hours[d];
+  save();
+}
+$('#viewHours').addEventListener('change', ev=>{
+  const el = ev.target, d = el.dataset.d, f = el.dataset.f;
+  if (!d) return;
+  hSetField(d, f, el.value.trim());
+  setTimeout(()=>{
+    const a = document.activeElement, ad = a?.dataset?.d, af = a?.dataset?.f;
+    render(); renderHours();
+    if (ad){ const n = document.querySelector(`#viewHours [data-d="${ad}"][data-f="${af}"]`); if (n) n.focus(); }
+  }, 0);
+});
+function nowHM(){ const n = new Date(); return pad(n.getHours())+':'+pad(n.getMinutes()); }
+$('#todayCard').addEventListener('click', ev=>{
+  const id = ev.target.closest('button')?.id, d = todayIso();
+  if (id==='hIn'){
+    const r = hRec(d);
+    if (r.end){ if (!confirm('Heute ist schon ein Ende eingetragen. Neuen Beginn setzen und Ende löschen?')) return; hSetField(d,'end',''); }
+    hSetField(d,'start',nowHM()); hView = d.slice(0,7); renderHours();
+  } else if (id==='hOut'){
+    hSetField(d,'end',nowHM());
+    if (hRec(d).pause==null && num(data.hset.pause)) hSetField(d,'pause',String(data.hset.pause));
+    hView = d.slice(0,7); render(); renderHours();
+  }
+});
+$('#hHol').onclick = ()=>{
+  const y = +hView.slice(0,4);
+  const list = holidaysBerlin(y).filter(d=>!isWeekend(d) && !data.hours[d]?.type);
+  if (!list.length){ toast(`Alle Feiertage ${y} sind schon markiert.`, [], 3000); return; }
+  list.forEach(d=>setFree(d,'feiertag')); save(); render(); renderHours();
+  toast(`${list.length} Feiertage ${y} als frei markiert.`, [], 3000);
+};
+function hShift(n){ let [y,m] = hView.split('-').map(Number); m+=n; if (m<1){m=12;y--;} if (m>12){m=1;y++;} hView = monthKey(y,m); renderHours(); }
+$('#hPrev').onclick = ()=> hShift(-1);
+$('#hNext').onclick = ()=> hShift(1);
+$('#hToday').onclick = ()=>{ hView = todayIso().slice(0,7); renderHours(); };
+$('#hSet').onclick = ()=>{
+  $('#hsDays').innerHTML = ['Mo','Di','Mi','Do','Fr','Sa','So'].map((n,i)=>`<div><div class="hint" style="text-align:center">${n}</div><input class="btn ghost" style="width:100%" inputmode="decimal" data-wd="${i}" value="${fmt(num(data.hset.week[i])).replace(',00','')}"></div>`).join('');
+  $('#hsStart').value = data.hset.start || '';
+  $('#hsBal').value = fmt(num(data.hset.balance));
+  $('#hsVac').value = fmt(num(data.hset.vacation)).replace(',00','');
+  $('#hsPause').value = data.hset.pause ?? '';
+  $('#hsRules').value = (data.hset.pauseRules||[]).map(([h,m])=>`${fmt(h).replace(',00','')}:${m}`).join(', ');
+  $('#dlgHSet').showModal();
+};
+$('#hsCancel').onclick = ()=> $('#dlgHSet').close();
+$('#hsSave').onclick = ()=>{
+  data.hset.week = [...document.querySelectorAll('#hsDays [data-wd]')].map(i=>num(i.value));
+  data.hset.start = $('#hsStart').value;
+  data.hset.balance = num($('#hsBal').value);
+  data.hset.vacation = num($('#hsVac').value);
+  data.hset.pause = num($('#hsPause').value);
+  data.hset.pauseRules = $('#hsRules').value.split(',').map(x=>x.split(':')).filter(x=>x.length===2 && x[0].trim()).map(([h,m])=>[num(h),num(m)]);
+  save(); $('#dlgHSet').close(); render();
+};
+setInterval(()=>{ if (document.body.classList.contains('tab-hours') && !document.hidden) renderToday(); }, 30000);
+
+/* ---------- Auswertung ---------- */
+function colChart(vals, { max, ref, fmtTip, ok, cur, keys }){
+  const top = Math.max(max || 0, ...vals.map(v=>v||0), ref || 0) || 1;
+  const cols = vals.map((v,i)=>{
+    const h = v ? Math.max(2, v/top*100) : 0;
+    return `<div class="col ${keys[i]===cur?'cur':''}" data-tip="${esc(fmtTip(v,i))}"><div class="bw"><div class="b ${ok&&ok(v)?'ok':''} ${!v?'z':''}" style="height:${h}%"></div></div><span class="lbl">${MONTHS[i].slice(0,3)}</span></div>`;
+  }).join('');
+  const refLine = ref ? `<div class="ref" style="bottom:calc(21px + (100% - 29px) * ${ref/top})"><span>${fmt0(ref)} %</span></div>` : '';
+  return cols + `<div class="base"></div>` + refLine;
+}
+function renderStats(){
+  const y = sYear;
+  $('#sLabel').textContent = y;
+  const keys = Array.from({length:12},(_,i)=>monthKey(y,i+1));
+  const cur = curKey();
+  const H = keys.map(monthHours);
+  const P = keys.map(k=>projStats(data.entries.filter(e=>e.month===k)));
+  const PY = projStats(data.entries.filter(e=>e.month.startsWith(y+'-')));
+  const ist = H.reduce((s,h)=>s+h.ist,0), soll = H.reduce((s,h)=>s+h.soll,0), sollTD = H.reduce((s,h)=>s+h.sollToDate,0);
+  const activeMonths = keys.filter((k,i)=>k<=cur && P[i].done).length || 1;
+  const bonuses = keys.map((k,i)=> isLegacy(k) ? null : bonus2(P[i]));
+  const bonusOn = bonuses.some(b=>b!=null), bSum = bonuses.reduce((s,b)=>s+(b||0),0);
+  const pct = soll ? ist/soll*100 : 0;
+  const bestType = Object.entries(PY.byType).sort((a,b)=>b[1]-a[1])[0];
+  $('#sSum').innerHTML = `
+    <div class="kpi"><label>Arbeitszeit ${y}</label><div class="v">${hm(ist)} h</div><small>von ${hm(soll)} h Soll</small></div>
+    <div class="kpi"><label>${sollTD && sollTD<soll ? 'Im Soll bis heute' : 'Erfüllung Jahr'}</label><div class="v">${fmt0(sollTD && sollTD<soll ? ist/sollTD*100 : pct)} %</div><small>${sollTD && sollTD<soll ? 'vom ganzen Jahr: '+fmt0(pct)+' %' : 'vom Jahres-Soll'}</small></div>
+    <div class="kpi"><label>Projekte erledigt</label><div class="v">${PY.done}</div><small>Ø ${fmt0(PY.done/activeMonths)} pro Monat · ${PY.open} laufend</small></div>
+    <div class="kpi"><label>Häufigster Typ</label><div class="v" style="font-size:20px;padding:4px 0">${bestType ? esc(bestType[0]) : '–'}</div><small>${bestType ? bestType[1]+' × · '+PY.kinds+' Typen gesamt' : ''}</small></div>
+    <div class="kpi hl"><label>Prämie${bonusOn?' · Entwurf':''}</label><div class="v">${bonusOn?eur(bSum):'–'}</div><small>${bonusOn?'ab Umstellung, vorläufig':'Modell steht noch nicht fest'}</small></div>`;
+
+  $('#chHours').innerHTML = colChart(H.map((h,i)=> keys[i]<=cur && h.soll ? h.pct : 0), {
+    ref:100, keys, cur, ok:v=>v>=100,
+    fmtTip:(v,i)=> H[i].soll ? `${MONTHS[i]}: ${keys[i]<=cur ? fmt0(H[i].pct)+' % · ' : ''}${hm(H[i].ist)} / ${hm(H[i].soll)} h` : `${MONTHS[i]}: kein Soll` });
+  $('#chProj').innerHTML = colChart(P.map(p=>p.done), {
+    keys, cur, fmtTip:(v,i)=> `${MONTHS[i]}: ${v} Projekte, ${P[i].kinds} Typen` });
+
+  const types = Object.keys(PY.byTypeAll).sort((a,b)=>PY.byTypeAll[b]-PY.byTypeAll[a] || a.localeCompare(b));
+  const th = keys.map((k,i)=>`<th class="${k===cur?'cur':''}">${MONTHS[i].slice(0,3)}</th>`).join('');
+  const cell = (v,k,f=x=>x) => `<td class="${!v?'z':''} ${k===cur?'cur':''}">${v?f(v):'–'}</td>`;
+  let rows = '';
+  rows += `<tr><td>Arbeitszeit (h)</td>${H.map((h,i)=>cell(h.ist,keys[i],hm)).join('')}<td class="tot">${hm(ist)}</td></tr>`;
+  rows += `<tr><td>Soll (h)</td>${H.map((h,i)=>cell(h.soll,keys[i],hm)).join('')}<td class="tot">${hm(soll)}</td></tr>`;
+  rows += `<tr><td>Erfüllung</td>${H.map((h,i)=>`<td class="${!h.soll||keys[i]>cur?'z':(h.pct>=100?'pos':'')} ${keys[i]===cur?'cur':''}">${h.soll&&keys[i]<=cur?fmt0(h.pct)+' %':'–'}</td>`).join('')}<td class="tot">${soll?fmt0(pct)+' %':'–'}</td></tr>`;
+  if (bonusOn) rows += `<tr><td>Prämie (Entwurf)</td>${bonuses.map((b,i)=>cell(b,keys[i],eur)).join('')}<td class="tot">${eur(bSum)}</td></tr>`;
+  rows += `<tr class="grp"><td>Projekte erledigt</td>${P.map((p,i)=>cell(p.done,keys[i])).join('')}<td class="tot">${PY.done}</td></tr>`;
+  rows += `<tr><td>Verschiedene Typen</td>${P.map((p,i)=>cell(p.kinds,keys[i])).join('')}<td class="tot">${PY.kinds}</td></tr>`;
+  types.forEach(t=>{
+    const off = isExcluded(t==='Ohne Typ'?'':t);
+    rows += `<tr class="${off?'off':''}"><td>${esc(t)}</td>${P.map((p,i)=>cell(p.byTypeAll[t]||0,keys[i])).join('')}<td class="tot">${PY.byTypeAll[t]}</td></tr>`;
+  });
+  $('#sTable').innerHTML = `<thead><tr><th></th>${th}<th>Σ</th></tr></thead><tbody>${rows}</tbody>`;
+}
+$('#sPrev').onclick = ()=>{ sYear--; renderStats(); };
+$('#sNext').onclick = ()=>{ sYear++; renderStats(); };
+document.addEventListener('mouseover', ev=>{
+  const c = ev.target.closest('[data-tip]'), tip = $('#tip');
+  if (!c){ tip.hidden = true; return; }
+  tip.textContent = c.dataset.tip; tip.hidden = false;
+  const r = c.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, r.left + r.width/2 - tip.offsetWidth/2)) + 'px';
+  tip.style.top = Math.max(8, r.top - tip.offsetHeight - 6) + 'px';
+});
+
+/* ---------- Tabs & Start ---------- */
+function setTab(t){
+  ['projects','hours','stats'].forEach(x=>document.body.classList.toggle('tab-'+x, x===t));
+  document.querySelectorAll('.vtab').forEach(b=>b.classList.toggle('active', b.dataset.tab===t));
+  try { localStorage.setItem('projekt-uebersicht-tab', t); } catch(e){}
+  if (t==='hours') renderHours();
+  if (t==='stats') renderStats();
+}
+document.querySelectorAll('.vtab').forEach(b=> b.onclick = ()=> setTab(b.dataset.tab));
+
+render();
+let startTab = 'projects'; try { startTab = localStorage.getItem('projekt-uebersicht-tab') || 'projects'; } catch(e){}
+setTab(['projects','hours','stats'].includes(startTab) ? startTab : 'projects');
+initFile();
+
+/* ---------- App (PWA) ---------- */
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); installEvt = e; $('#btnInstall').hidden = false; });
+$('#btnInstall').onclick = async ()=>{ if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('#btnInstall').hidden = true; };
+window.addEventListener('appinstalled', ()=>{ $('#btnInstall').hidden = true; toast('Installiert – die Übersicht startet jetzt auch als eigenes Fenster.', [], 5000); });
+if ('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+  const hadCtrl = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange', ()=>{ if (hadCtrl) toast('Neue Version verfügbar.', [{label:'Neu laden', fn:()=>location.reload()}], 0); });
+}
+</script>
+</body>
+</html>
