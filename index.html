@@ -8,6 +8,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#003c64">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@500;700&display=swap" rel="stylesheet">
@@ -284,6 +285,45 @@ body:not(.tab-projects) .proj-only{display:none!important}
 .stbl .tot{font-weight:900;font-family:var(--f-display)}
 .sumgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
 
+/* ---------- v4: Historie, Wartet, Checklisten ---------- */
+.dom{border:none;background:none;padding:0;font:inherit;color:var(--link);cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.dom:hover{text-decoration:underline}
+.entry.done .dom{text-decoration:line-through}
+.ext{display:inline-flex;vertical-align:-2px;margin-left:4px;color:var(--muted)}
+.ext:hover{color:var(--ink)}
+.ipsi{font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;color:var(--muted);vertical-align:1px}
+.ipsi:hover{border-color:var(--ink);color:var(--ink);text-decoration:none}
+.wait{font-size:11.5px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:6px;background:var(--soft);border:1px dashed var(--muted);color:var(--ink2);vertical-align:1px}
+.wait.due{border:1px solid var(--warn);background:var(--warn-bg);color:var(--warn)}
+.entry.waiting .stbtn{border-style:dashed}
+.ck{border:1px solid var(--line);background:none;border-radius:10px;padding:0 7px;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.ck:hover{border-color:var(--ink);color:var(--ink)}
+.ck.all{background:var(--accent-soft);border-color:transparent;color:var(--ink)}
+.cklist{grid-column:3/5;list-style:none;margin:2px 0 4px;padding:6px 10px;background:var(--soft);border-radius:var(--r);display:flex;flex-direction:column;gap:2px}
+.cklist label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.cklist input{accent-color:#9aa70a;width:16px;height:16px}
+.cklist .d{color:var(--muted);text-decoration:line-through}
+.ck-row{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-bottom:4px}
+.ck-row input[type=text]{border:1px solid var(--line);border-radius:var(--r);padding:5px 8px;background:var(--input);width:100%}
+.ck-row input[type=checkbox]{width:17px;height:17px;accent-color:#9aa70a}
+#ckNew{border:1px dashed var(--line);border-radius:var(--r);padding:5px 8px;background:var(--input);width:100%}
+.hist{list-style:none;margin:0;padding:0;max-height:60vh;overflow-y:auto}
+.hist li{display:grid;grid-template-columns:62px auto auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line2);font-size:14px}
+.hist .m{color:var(--muted);font-weight:700;font-size:13px}
+.st{font-size:11.5px;font-weight:700;border-radius:4px;padding:0 6px;border:1px solid var(--line);white-space:nowrap}
+.st.done{background:var(--accent-soft);border-color:transparent}
+.st.cancelled{color:var(--neg);border-color:var(--neg)}
+.st.wait{border-style:dashed}
+.histsum{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px;font-size:14px;color:var(--ink2)}
+.histsum b{color:var(--ink)}
+.bm{display:inline-flex;align-items:center;gap:6px;border:2px dashed var(--gruen);border-radius:var(--r);padding:6px 12px;font-weight:700;color:var(--ink);cursor:grab;text-decoration:none}
+.bm:hover{text-decoration:none;background:var(--accent-soft)}
+.snaps{list-style:none;margin:6px 0 0;padding:0;max-height:200px;overflow-y:auto;border:1px solid var(--line);border-radius:var(--r)}
+.snaps li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 10px;border-bottom:1px solid var(--line2);font-size:14px}
+.snaps li:last-child{border-bottom:none}
+.miss{margin-top:6px;font-size:13.5px;font-weight:700;color:var(--warn)}
+.miss button{border:none;background:none;color:inherit;text-decoration:underline;font-weight:700;padding:0}
+
 /* ---------- Gate (Speicherdatei verbinden) ---------- */
 #gate{position:fixed;inset:0;z-index:50;background:var(--backdrop);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
 .gate-card{background:var(--card);border:1px solid var(--line);border-radius:10px;max-width:480px;width:100%;padding:26px 28px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -379,7 +419,7 @@ details.legacybox summary{cursor:pointer;font-weight:700;color:var(--muted)}
     <section class="panel">
       <div class="panel-h">
         <h2 id="listTitle"></h2>
-        <div class="seg" id="fStatus"><button data-s="" class="on">Alle</button><button data-s="open">Laufend</button><button data-s="done">Erledigt</button><button data-s="cancelled">Abgebrochen</button></div>
+        <div class="seg" id="fStatus"><button data-s="" class="on">Alle</button><button data-s="open">Laufend</button><button data-s="wait">Wartet</button><button data-s="done">Erledigt</button><button data-s="cancelled">Abgebrochen</button></div>
       </div>
       <div id="addArea"></div>
       <div class="toolbar">
@@ -451,12 +491,18 @@ details.legacybox summary{cursor:pointer;font-weight:700;color:var(--muted)}
     <div class="field"><label for="eType">Projekt-Typ</label><input id="eType" list="typeList" placeholder="z. B. Mailsicherung"></div>
   </div>
   <div class="grid2">
-    <div class="field"><label for="eStatus">Status</label><select id="eStatus"><option value="open">Laufend</option><option value="done">Abgeschlossen</option><option value="cancelled">Abgebrochen</option></select></div>
+    <div class="field"><label for="eStatus">Status</label><select id="eStatus"><option value="open">Laufend</option><option value="wait">Wartet auf Kunde</option><option value="done">Abgeschlossen</option><option value="cancelled">Abgebrochen</option></select></div>
     <div class="field"><label for="eEffort">Aufwand (optional, z. B. 1:30 oder 1,5)</label><input id="eEffort" inputmode="decimal" placeholder="h:mm"></div>
   </div>
+  <div class="field" id="dueWrap"><label for="eDue">Wiedervorlage am (dann taucht es unter „Laufend“ als fällig auf)</label><input type="date" id="eDue"></div>
   <div class="field"><label for="eDomain">Domain / Bezeichnung</label><input id="eDomain" placeholder="beispiel.de"></div>
-  <div class="field"><label for="eUrl">Link (leer = aus Domain)</label><input id="eUrl" placeholder="https://…"></div>
+  <div class="field"><label for="eUrl">IPSI-/Projekt-Link</label><input id="eUrl" placeholder="https://ipsi…/project/detailed/…"></div>
   <div class="field"><label for="eNote">Notiz</label><input id="eNote"></div>
+  <div id="ckBlock">
+    <div class="ms-head"><strong>Checkliste</strong><button type="button" class="btn ghost sm" id="ckTpl">Vorlage des Typs laden</button></div>
+    <div id="ckRows"></div>
+    <input id="ckNew" placeholder="Punkt hinzufügen + Enter">
+  </div>
   <div id="msBlock">
     <div class="ms-head"><strong>Meilensteine (altes Punkte-System)</strong><div class="presets" id="presetBtns"></div></div>
     <div id="msRows"></div>
@@ -468,6 +514,14 @@ details.legacybox summary{cursor:pointer;font-weight:700;color:var(--muted)}
     <div><button type="button" class="btn ghost" id="eCancel">Abbrechen</button> <button class="btn primary" value="save">Speichern</button></div>
   </div>
 </form></dialog>
+
+<!-- Kundenhistorie -->
+<dialog id="dlgHist" class="wide"><div class="dlg">
+  <h3 id="histTitle"></h3>
+  <div class="histsum" id="histSum"></div>
+  <ul class="hist" id="histList"></ul>
+  <div class="dlg-foot"><button class="btn primary" id="histNew">+ Neues Projekt für diese Domain</button><button class="btn ghost" id="histClose">Schließen</button></div>
+</div></dialog>
 
 <!-- Freie Tage -->
 <dialog id="dlgDays"><div class="dlg">
@@ -503,6 +557,18 @@ details.legacybox summary{cursor:pointer;font-weight:700;color:var(--muted)}
     <div class="field"><label for="sBRates">Betrag je Typ (Typ : €)</label><textarea id="sBRates" placeholder="Mailsicherung : 5&#10;Domaintransfer : 5"></textarea></div>
   </div>
   <p class="hint">Ab dem Umstellungsmonat zählt für die Erfüllung nur die Arbeitszeit: 100 % = Monats-Soll aus den Stunden-Einstellungen erreicht.</p>
+
+  <h4>Checklisten-Vorlagen je Typ</h4>
+  <div class="field"><label for="sTpl">Eine Zeile pro Typ: „Typ: Punkt; Punkt; …“ – wird beim Anlegen eines Projekts dieses Typs übernommen</label><textarea id="sTpl" style="min-height:130px"></textarea></div>
+
+  <h4>IPSI-Brücke</h4>
+  <p class="hint" style="margin-top:0">Den Knopf unten in die Lesezeichenleiste ziehen. Auf einer IPSI-Projektseite anklicken: Die Übersicht öffnet „Neues Projekt“ mit Link, Domain und – wenn erkennbar – Typ. Tipp: Vorher die Domain auf der Seite markieren, dann wird genau die übernommen. Funktioniert mit der GitHub-Adresse, nicht mit der lokalen Datei.</p>
+  <a class="bm" id="bmLink" href="#" onclick="return false">+ In Projekt-Übersicht</a>
+
+  <h4>Sicherungen</h4>
+  <p class="hint" style="margin-top:0">Einmal täglich wird automatisch ein Stand im Browser gesichert (die letzten 30 Tage), zusätzlich vor jedem Laden eines fremden Stands. Optional landet eine Kopie pro Tag in einem Ordner, z. B. „OneDrive/Projekt-Übersicht/Sicherungen“.</p>
+  <div class="row"><button class="btn ghost" id="bDir">Sicherungsordner wählen</button><span class="hint" id="bDirInfo"></span></div>
+  <ul class="snaps" id="snapList"></ul>
 
   <h4>Daten</h4>
   <div class="row"><button class="btn ghost" id="btnExport">Export (JSON herunterladen)</button><button class="btn ghost" id="btnImport">Import</button><input type="file" id="fileImport" accept=".json,application/json" hidden></div>
@@ -589,7 +655,13 @@ function defaults(){
       bonusMonth:[[100,50],[106,100],[111,150],[116,200],[121,250],[131,300],[141,350]],
       bonusQuarter:[[100,100],[106,200],[111,300],[116,400],[121,500],[131,600],[141,700]],
       switchMonth:'2027-01', exclude:['Meeting'],
-      bonus2:{ mode:'off', tiers:[], rates:{} } },
+      bonus2:{ mode:'off', tiers:[], rates:{} },
+      templates:{
+        'Mailsicherung':['Zugangsdaten alter Provider','MX-/DNS-Einträge geprüft','Postfächer gesichert','Delta-Lauf','Kunde informiert'],
+        'Domaintransfer':['AuthCode erhalten','Transfer beantragt','DNS/MX geprüft','Transfer abgeschlossen','Kunde informiert'],
+        'Customer Care':['Anliegen geklärt','Umgesetzt','Kunde informiert'],
+        'Korrektur':['Korrekturen umgesetzt','Selfcheck','Kunde informiert'],
+        'Projekt':['Layout','Umsetzung','Befüllung','Selfcheck'] } },
     months:{}, quarters:{}, entries:[], hours:{},
     hset:{ week:[8,8,8,8,7,0,0], start:'', balance:0, vacation:30, pause:30, pauseRules:[[9,45]] } };
 }
@@ -597,6 +669,7 @@ function normalize(d){
   const r = Object.assign(defaults(), d);
   r.settings = Object.assign(defaults().settings, d.settings);
   r.settings.bonus2 = Object.assign(defaults().settings.bonus2, d.settings?.bonus2);
+  if (!r.settings.templates) r.settings.templates = defaults().settings.templates;
   r.hset = Object.assign(defaults().hset, d.hset);
   r.hours = d.hours || {};
   r.months = d.months || {};
@@ -613,7 +686,7 @@ function load(){
   return normalize({});
 }
 function cacheLocal(){ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){} }
-function save(){ data.savedAt = Date.now(); cacheLocal(); scheduleWrite(); }
+function save(){ data.savedAt = Date.now(); cacheLocal(); scheduleWrite(); snapshot(); }
 
 function monthKey(y,m){ return `${y}-${pad(m)}`; }
 function monthCfg(key){
@@ -623,7 +696,22 @@ function monthCfg(key){
 const selKey = () => monthKey(view.year, view.month);
 const curKey = () => monthKey(now.getFullYear(), now.getMonth()+1);
 const isLegacy = key => key < (data.settings.switchMonth || '2027-01');
-const isOpen = e => !e.status || e.status==='open';
+const isOpen = e => !e.status || e.status==='open' || e.status==='wait';
+const isWait = e => e.status==='wait';
+const isDue = e => isWait(e) && e.due && e.due <= todayIso();
+const STATUS = { open:'Laufend', wait:'Wartet', done:'Erledigt', cancelled:'Abgebrochen' };
+const domKey = s => String(s||'').toLowerCase().trim().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\s,\/]+/)[0];
+const domKeys = s => String(s||'').split(/[,;]+|\s+/).map(domKey).filter(Boolean);
+const ipsiId = u => (String(u||'').match(/project\/detailed\/(\d+)/)||[])[1];
+const isIpsi = u => /securewebsystems|ipsi/i.test(String(u||''));
+const webUrl = d => (d && /\.[a-z]{2,}/i.test(d) && !/\s/.test(d.trim())) ? 'https://'+d.trim().replace(/^https?:\/\//,'') : '';
+function addWorkdays(n){ const d = new Date(); while (n>0){ d.setDate(d.getDate()+1); if (d.getDay()%6) n--; } return iso(d); }
+function tplFor(type){
+  const t = data.settings.templates || {}, k = Object.keys(t).find(x=>x.toLowerCase()===String(type||'').toLowerCase());
+  return k ? t[k].map(x=>({t:x, d:false})) : [];
+}
+function parseLinkInput(v){ const m = String(v||'').match(/https?:\/\/\S+/); return m ? { text: v.replace(m[0],'').trim(), url: m[0] } : { text: String(v||'').trim(), url:'' }; }
+let expanded = new Set();
 const isExcluded = t => (data.settings.exclude||[]).map(x=>x.toLowerCase()).includes(String(t||'').toLowerCase());
 const typeName = e => e.type || 'Ohne Typ';
 const pendingSum = e => (e.milestones||[]).reduce((s,m)=> s + (m.boss ? num(m.extra) : 0), 0);
@@ -739,6 +827,10 @@ const ICO = {
   ban:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg>',
   undo:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg>',
   trash:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>',
+  clock:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  play:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14l11-7z"/></svg>',
+  ext:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  link:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
   arrow:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 };
 
@@ -857,7 +949,7 @@ function renderList(){
     const cur = document.activeElement?.closest?.('#qadd') ? null : 1;
     if (cur || !$('#qadd')) $('#addArea').innerHTML = `<form class="qadd" id="qadd" autocomplete="off">
       <select name="t" aria-label="Typ">${types.map(t=>`<option ${t===last?'selected':''}>${esc(t)}</option>`).join('')}</select>
-      <input name="d" placeholder="Neues Projekt: Domain / Bezeichnung + Enter" aria-label="Domain">
+      <input name="d" placeholder="Neues Projekt: Domain (oder IPSI-Link dazu einfügen) + Enter" aria-label="Domain">
       <input name="h" placeholder="h:mm" inputmode="decimal" aria-label="Aufwand (optional)" title="Aufwand optional">
       <button class="btn primary">Anlegen</button></form>`;
   }
@@ -882,32 +974,35 @@ function renderList(){
       + (canc.length ? `<li class="sep">Abgebrochen · ${canc.length}</li>` + canc.map(f).join('') : '');
 }
 function entryHTML(e, legacy){
-  const url = e.url || (e.domain && /\.[a-z]{2,}/i.test(e.domain) && !/\s/.test(e.domain) ? 'https://'+e.domain.replace(/^https?:\/\//,'') : '');
-  const name = url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(e.domain||url)}</a>` : esc(e.domain||'(ohne Bezeichnung)');
-  const done = e.status==='done', canc = e.status==='cancelled';
-  const ms = e.milestones || [];
+  const site = webUrl(e.domain), ip = isIpsi(e.url) ? e.url : '', other = e.url && !ip ? e.url : '';
+  const done = e.status==='done', canc = e.status==='cancelled', wait = isWait(e);
+  const ms = e.milestones || [], ck = e.checks || [], nck = ck.filter(c=>c.d).length;
   const right = legacy ? fmt(entrySum(e)) : (e.effort ? hm(num(e.effort))+' h' : '');
-  return `<li class="entry ${legacy && ms.some(m=>m.boss)?'hasboss':''} ${done?'done':''} ${canc?'cancelled':''}">
+  const key = domKey(e.domain);
+  return `<li class="entry ${legacy && ms.some(m=>m.boss)?'hasboss':''} ${done?'done':''} ${canc?'cancelled':''} ${wait?'waiting':''}">
     <button class="stbtn" data-toggle="${e.id}" title="${done||canc?'Wieder auf laufend setzen':'Erledigt'}" aria-label="${done||canc?'Wieder auf laufend setzen':'Als erledigt abhaken'}">${canc?ICO.x:''}${done?ICO.check:''}</button>
     <span class="badge" title="${esc(e.type||'')}">${esc(e.type||'–')}</span>
-    <span class="edomain" title="${esc(e.domain)}${e.note?' – '+esc(e.note):''}">${name}${e.note?`<span class="note">${esc(e.note)}</span>`:''}</span>
+    <span class="edomain">${key?`<button class="dom" data-hist="${esc(key)}" title="Kundenhistorie anzeigen">${esc(e.domain)}</button>`:`<span>${esc(e.domain||'(ohne Bezeichnung)')}</span>`}${site?`<a class="ext" href="${esc(site)}" target="_blank" rel="noopener" title="Website öffnen" aria-label="Website öffnen">${ICO.ext}</a>`:''}${ip?`<a class="ipsi" href="${esc(ip)}" target="_blank" rel="noopener" title="In IPSI öffnen">IPSI${ipsiId(ip)?' '+ipsiId(ip):''}</a>`:''}${other?`<a class="ext" href="${esc(other)}" target="_blank" rel="noopener" title="${esc(other)}">${ICO.link}</a>`:''}${wait?`<span class="wait ${isDue(e)?'due':''}">${isDue(e)?'fällig':'wartet'}${e.due?' · '+dt(e.due):''}</span>`:''}${e.note?`<span class="note" title="${esc(e.note)}">${esc(e.note)}</span>`:''}</span>
     <span class="eright"><span class="eact">
       <button data-edit="${e.id}" title="Bearbeiten" aria-label="Bearbeiten">${ICO.edit}</button>
+      ${isOpen(e)?`<button data-wait="${e.id}" title="${wait?'Nicht mehr warten (laufend)':'Wartet auf Kunde'}" aria-label="${wait?'Nicht mehr warten':'Wartet auf Kunde'}">${wait?ICO.play:ICO.clock}</button>`:''}
       <button data-copy="${e.id}" title="In Folgemonat kopieren" aria-label="In Folgemonat kopieren">${ICO.next}</button>
       <button data-cancel="${e.id}" title="${canc?'Fortsetzen':'Abbrechen'}" aria-label="${canc?'Fortsetzen':'Abbrechen'}">${canc?ICO.undo:ICO.ban}</button>
       <button class="del" data-del="${e.id}" title="Löschen" aria-label="Löschen">${ICO.trash}</button>
-    </span><span class="esum">${right}</span></span>
+    </span>${ck.length?`<button class="ck ${nck===ck.length?'all':''}" data-checks="${e.id}" title="Checkliste" aria-expanded="${expanded.has(e.id)}">${nck}/${ck.length}</button>`:''}<span class="esum">${right}</span></span>
+    ${expanded.has(e.id) && ck.length ? `<ul class="cklist">${ck.map((c,i)=>`<li><label><input type="checkbox" data-ck="${e.id}|${i}" ${c.d?'checked':''}><span class="${c.d?'d':''}">${esc(c.t)}</span></label></li>`).join('')}</ul>` : ''}
     ${legacy && ms.length ? `<div class="chips">${ms.map(m=>`<span class="chip ${m.counted===false?'off':''} ${m.boss?'boss':''}">${esc(m.name)}: ${fmt(num(m.value))}${m.boss?`<span class="pend">+${m.extra?fmt(num(m.extra)):'?'}</span>`:''}</span>`).join('')}</div>` : ''}
   </li>`;
 }
 
 function renderSide(){
-  const run = data.entries.filter(isOpen).sort((a,b)=>a.month.localeCompare(b.month) || (a.domain||'').localeCompare(b.domain||''));
-  const ck = curKey();
-  $('#runPanel').innerHTML = `<div class="panel-h"><h3>Laufend<span class="cnt">${run.length}</span></h3><span class="hint">alle Monate</span></div>
+  const rank = e => isDue(e) ? 0 : isWait(e) ? 2 : 1;
+  const run = data.entries.filter(isOpen).sort((a,b)=> rank(a)-rank(b) || (isWait(a)&&isWait(b) ? (a.due||'').localeCompare(b.due||'') : 0) || a.month.localeCompare(b.month) || (a.domain||'').localeCompare(b.domain||''));
+  const ck = curKey(), nDue = run.filter(isDue).length;
+  $('#runPanel').innerHTML = `<div class="panel-h"><h3>Laufend<span class="cnt">${run.length}</span></h3><span class="hint">${nDue?`<b class="warn">${nDue} fällig</b> · `:''}alle Monate</span></div>
     ${run.length ? `<ul class="slist">${run.map(e=>`<li>
       <button class="t" data-edit="${e.id}" title="Bearbeiten">${esc(e.domain||'(ohne Bezeichnung)')}</button>
-      <span class="m">${esc(e.type||'–')} · <span class="${e.month<ck?'old':''}">${monthShort(e.month)}</span>${e.note?' · '+esc(e.note):''}</span>
+      <span class="m">${esc(e.type||'–')} · ${isWait(e) ? `<span class="${isDue(e)?'old':''}">${isDue(e)?'fällig':'wartet'}${e.due?' '+dt(e.due):''}</span>` : `<span class="${e.month<ck?'old':''}">${monthShort(e.month)}</span>`}${e.note?' · '+esc(e.note):''}</span>
       <span class="a">${e.month<ck?`<button class="btn icon ghost sm" data-move="${e.id}" title="In ${MONTHS[now.getMonth()]} verschieben" aria-label="In aktuellen Monat verschieben">${ICO.arrow}</button>`:''}<button class="btn icon primary sm" data-toggle="${e.id}" title="Erledigt" aria-label="Als erledigt abhaken">${ICO.check}</button></span>
     </li>`).join('')}</ul>` : '<div class="empty">Nichts offen.</div>'}`;
 
@@ -964,10 +1059,43 @@ function copyNext(id){
   save(); render();
   toast(`In ${MONTHS[+next.slice(5)-1]} kopiert.`, [{label:'Anzeigen', fn:()=>{ view.year = +next.slice(0,4); view.month = +next.slice(5); render(); }}], 4000);
 }
+function setWait(id){
+  const e = findE(id); if (!e) return;
+  if (isWait(e)){ e.status = 'open'; save(); render(); return; }
+  e.status = 'wait'; e.due = e.due && e.due > todayIso() ? e.due : addWorkdays(3); save(); render();
+  toast(`Wartet auf Kunde – Wiedervorlage am ${dt(e.due)}`, [{label:'Datum ändern', fn:()=>{ openEntry(e); setTimeout(()=>$('#eDue').focus(), 50); }}], 5000);
+}
+let histKey = '';
+function openHistory(key){
+  histKey = key;
+  const list = data.entries.filter(e=>domKeys(e.domain).includes(key)).sort((a,b)=>b.month.localeCompare(a.month));
+  const types = {}; list.forEach(e=>{ types[typeName(e)] = (types[typeName(e)]||0)+1; });
+  const eff = list.reduce((s,e)=>s+num(e.effort),0), open = list.filter(isOpen).length;
+  const first = list[list.length-1]?.month;
+  $('#histTitle').innerHTML = `${esc(key)} ${webUrl(key)?`<a class="ext" href="${esc(webUrl(key))}" target="_blank" rel="noopener" title="Website öffnen">${ICO.ext}</a>`:''}`;
+  $('#histSum').innerHTML = list.length ? `<span><b>${list.length}</b> ${list.length===1?'Eintrag':'Einträge'}${first?` seit ${monthShort(first)}`:''}</span>
+    <span>${Object.entries(types).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`${esc(t)} <b>${n}</b>`).join(' · ')}</span>
+    ${eff?`<span>Aufwand <b>${hm(eff)} h</b></span>`:''}${open?`<span><b class="warn">${open}</b> offen</span>`:''}` : 'Keine Einträge.';
+  $('#histList').innerHTML = list.map(e=>{
+    const st = e.status||'open';
+    return `<li><span class="m">${monthShort(e.month)}</span><span class="badge">${esc(e.type||'–')}</span><span class="st ${st}">${STATUS[st]}${isWait(e)&&e.due?' '+dt(e.due):''}</span>
+      <span class="hint" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(e.note)}">${esc(e.note||'')}${(e.checks||[]).length?` · Checkliste ${(e.checks||[]).filter(c=>c.d).length}/${e.checks.length}`:''}</span>
+      <span class="tnum">${isLegacy(e.month) ? fmt(entrySum(e))+' P' : (e.effort ? hm(num(e.effort))+' h' : '')}${isIpsi(e.url)?` <a class="ipsi" href="${esc(e.url)}" target="_blank" rel="noopener">IPSI</a>`:''}</span>
+      <button class="btn ghost sm" data-hedit="${e.id}">Öffnen</button></li>`;
+  }).join('');
+  $('#dlgHist').showModal();
+}
+$('#histClose').onclick = ()=> $('#dlgHist').close();
+$('#histList').onclick = ev=>{ const id = ev.target.closest('[data-hedit]')?.dataset.hedit; if (id){ $('#dlgHist').close(); openEntry(findE(id)); } };
+$('#histNew').onclick = ()=>{ $('#dlgHist').close(); openEntry(null, curKey(), { domain: histKey }); };
+
 function sideOrListClick(ev){
   const b = ev.target.closest('button'); if (!b) return;
   const d = b.dataset;
-  if (d.toggle) toggleStatus(d.toggle);
+  if (d.hist!==undefined) openHistory(d.hist);
+  else if (d.checks){ expanded.has(d.checks) ? expanded.delete(d.checks) : expanded.add(d.checks); renderList(); }
+  else if (d.wait) setWait(d.wait);
+  else if (d.toggle) toggleStatus(d.toggle);
   else if (d.edit) openEntry(findE(d.edit));
   else if (d.del) deleteEntry(d.del);
   else if (d.cancel) cancelEntry(d.cancel);
@@ -979,6 +1107,12 @@ function sideOrListClick(ev){
   else if (d.t!==undefined){ filt.type = filt.type===d.t ? '' : d.t; renderList(); }
 }
 $('#entries').addEventListener('click', sideOrListClick);
+$('#entries').addEventListener('change', ev=>{
+  const v = ev.target.dataset.ck; if (!v) return;
+  const [id, i] = v.split('|'), e = findE(id); if (!e) return;
+  e.checks[+i].d = ev.target.checked; save(); render();
+  if (e.checks.every(c=>c.d) && isOpen(e)) toast(`Alle Punkte bei „${esc(e.domain||e.type)}“ erledigt.`, [{label:'Projekt abhaken', fn:()=>{ e.status='done'; save(); render(); }}], 6000);
+});
 document.querySelector('aside').addEventListener('click', sideOrListClick);
 $('#addArea').addEventListener('click', sideOrListClick);
 $('#tchips').addEventListener('click', sideOrListClick);
@@ -986,9 +1120,11 @@ $('#fStatus').addEventListener('click', ev=>{ const b = ev.target.closest('[data
 $('#fSearch').addEventListener('input', ev=>{ filt.q = ev.target.value.trim().toLowerCase(); renderList(); });
 $('#addArea').addEventListener('submit', ev=>{
   ev.preventDefault();
-  const f = ev.target, type = f.t.value, domain = f.d.value.trim();
-  if (!domain){ f.d.focus(); return; }
-  data.entries.push({ id:uid(), month:selKey(), type, domain, url:'', note:'', status:'open', effort: parseH(f.h.value) || 0, milestones:[] });
+  const f = ev.target, type = f.t.value, { text, url } = parseLinkInput(f.d.value);
+  if (!text && !url){ f.d.focus(); return; }
+  if (!text){ f.d.value = ''; openEntry(null, selKey(), { url, type }); return; }
+  if (url && data.entries.some(e=>e.url===url)) toast('Hinweis: Dieser Link ist schon bei einem anderen Eintrag hinterlegt.', [], 5000);
+  data.entries.push({ id:uid(), month:selKey(), type, domain:text, url, note:'', status:'open', effort: parseH(f.h.value) || 0, milestones:[], checks: tplFor(type) });
   try { localStorage.setItem('pu-last-type', type); } catch(e){}
   f.d.value = ''; f.h.value = '';
   save(); render();
@@ -1028,16 +1164,37 @@ document.addEventListener('keydown', ev=>{
 /* ---------- Eintrag-Dialog ---------- */
 let editing = null, editingOrig = null;
 function syncMsBlock(){ $('#msBlock').style.display = isLegacy($('#eMonth').value || curKey()) ? '' : 'none'; updTotal(); }
-function openEntry(e, month){
+function syncDue(){ $('#dueWrap').style.display = $('#eStatus').value==='wait' ? '' : 'none'; if ($('#eStatus').value==='wait' && !$('#eDue').value) $('#eDue').value = addWorkdays(3); }
+function addCkRow(c){
+  const row = document.createElement('div'); row.className = 'ck-row';
+  row.innerHTML = `<input type="checkbox" class="ckD" ${c.d?'checked':''} aria-label="erledigt"><input type="text" class="ckT" value="${esc(c.t)}"><button type="button" class="btn icon ghost sm ckDel" title="Entfernen" aria-label="Entfernen">×</button>`;
+  $('#ckRows').appendChild(row);
+}
+const readChecks = () => [...document.querySelectorAll('#ckRows .ck-row')].map(r=>({ t: r.querySelector('.ckT').value.trim(), d: r.querySelector('.ckD').checked })).filter(c=>c.t);
+$('#ckRows').addEventListener('click', ev=>{ if (ev.target.classList.contains('ckDel')) ev.target.closest('.ck-row').remove(); });
+$('#ckNew').addEventListener('keydown', ev=>{ if (ev.key==='Enter'){ ev.preventDefault(); const v = ev.target.value.trim(); if (v){ addCkRow({t:v,d:false}); ev.target.value=''; } } });
+$('#ckTpl').onclick = ()=>{
+  const tpl = tplFor($('#eType').value); if (!tpl.length){ toast(`Für „${esc($('#eType').value||'–')}“ gibt es keine Vorlage (Einstellungen).`, [], 4000); return; }
+  const have = readChecks().map(c=>c.t.toLowerCase()); tpl.filter(c=>!have.includes(c.t.toLowerCase())).forEach(addCkRow);
+};
+$('#eType').addEventListener('change', ()=>{ if (!editing && !readChecks().length) tplFor($('#eType').value).forEach(addCkRow); });
+$('#eStatus').addEventListener('change', syncDue);
+$('#eUrl').addEventListener('change', ev=>{ const { text, url } = parseLinkInput(ev.target.value); if (url){ ev.target.value = url; if (text && !$('#eDomain').value) $('#eDomain').value = text; } });
+$('#eDomain').addEventListener('change', ev=>{ const { text, url } = parseLinkInput(ev.target.value); if (url){ ev.target.value = text; if (!$('#eUrl').value) $('#eUrl').value = url; } });
+function openEntry(e, month, pre={}){
   if (!e && month===undefined) return;
   editing = e ? e.id : null; editingOrig = e || null;
   $('#entryTitle').textContent = e ? 'Projekt bearbeiten' : 'Neues Projekt';
   $('#eMonth').value = e ? e.month : month;
-  $('#eType').value = e?.type || '';
-  $('#eDomain').value = e?.domain || '';
-  $('#eUrl').value = e?.url || '';
-  $('#eNote').value = e?.note || '';
+  $('#eType').value = e?.type || pre.type || '';
+  $('#eDomain').value = e?.domain || pre.domain || '';
+  $('#eUrl').value = e?.url || pre.url || '';
+  $('#eNote').value = e?.note || pre.note || '';
   $('#eStatus').value = e?.status || 'open';
+  $('#eDue').value = e?.due || '';
+  $('#ckRows').innerHTML = ''; $('#ckNew').value = '';
+  (e ? (e.checks||[]) : tplFor(pre.type)).forEach(addCkRow);
+  syncDue();
   $('#eEffort').value = e?.effort ? hm(num(e.effort)) : '';
   $('#msRows').innerHTML = '';
   (e ? (e.milestones||[]) : []).forEach(addMsRow);
@@ -1045,7 +1202,7 @@ function openEntry(e, month){
   $('#presetBtns').innerHTML = data.settings.presets.map(p=>`<button type="button" data-p="${esc(p)}">+ ${esc(p)}</button>`).join('');
   syncMsBlock();
   $('#dlgEntry').showModal();
-  (e ? $('#eDomain') : $('#eType')).focus();
+  (e ? $('#eDomain') : (pre.type ? (pre.domain ? $('#eNote') : $('#eDomain')) : $('#eType'))).focus();
 }
 $('#eMonth').addEventListener('input', syncMsBlock);
 function addMsRow(m){
@@ -1089,7 +1246,9 @@ $('#formEntry').onsubmit = ev=>{
   if (!month){ ev.preventDefault(); return; }
   const entry = { ...(editingOrig||{}), id: editing || uid(), month, type: $('#eType').value.trim(),
     domain: $('#eDomain').value.trim(), url: $('#eUrl').value.trim(), note: $('#eNote').value.trim(), status: $('#eStatus').value,
-    effort: parseH($('#eEffort').value), milestones: isLegacy(month) ? readMs() : (editingOrig?.milestones || []) };
+    effort: parseH($('#eEffort').value), milestones: isLegacy(month) ? readMs() : (editingOrig?.milestones || []),
+    checks: readChecks(), due: $('#eStatus').value==='wait' ? ($('#eDue').value || addWorkdays(3)) : undefined };
+  if (!entry.due) delete entry.due;
   if (editing) data.entries = data.entries.map(x=>x.id===editing?entry:x); else data.entries.push(entry);
   if (entry.type && !data.settings.types.includes(entry.type)) data.settings.types.push(entry.type);
   view.year = +month.slice(0,4); view.month = +month.slice(5);
@@ -1190,6 +1349,9 @@ $('#btnSettings').onclick = ()=>{
   $('#sDefTarget').value = fmt(s.defaultTarget||0);
   $('#sBonusM').value = tiersTxt(s.bonusMonth);
   $('#sBonusQ').value = tiersTxt(s.bonusQuarter);
+  $('#sTpl').value = Object.entries(s.templates||{}).map(([t,items])=>`${t}: ${items.join('; ')}`).join('\n');
+  $('#bmLink').href = bookmarklet();
+  renderSnaps(); renderBDir();
   $('#dlgSettings').showModal();
 };
 $('#sCancel').onclick = ()=> $('#dlgSettings').close();
@@ -1207,6 +1369,7 @@ $('#sSave').onclick = ()=>{
   s.defaultTarget = num($('#sDefTarget').value);
   s.bonusMonth = parseTiers($('#sBonusM').value);
   s.bonusQuarter = parseTiers($('#sBonusQ').value);
+  s.templates = Object.fromEntries($('#sTpl').value.split('\n').map(l=>{ const i = l.indexOf(':'); return i>0 ? [l.slice(0,i).trim(), l.slice(i+1).split(';').map(x=>x.trim()).filter(Boolean)] : null; }).filter(x=>x && x[0] && x[1].length));
   save(); $('#dlgSettings').close(); render();
 };
 $('#sReset').onclick = ()=>{
@@ -1229,6 +1392,99 @@ $('#fileImport').onchange = async ev=>{
   } catch(e){ alert('Import fehlgeschlagen: '+e.message); }
   ev.target.value = '';
 };
+
+/* ---------- Sicherungen ---------- */
+let snapDay = '';
+async function kvKeys(){ const db = await idb(); return new Promise((res,rej)=>{ const rq = db.transaction('kv','readonly').objectStore('kv').getAllKeys(); rq.onsuccess = ()=>res(rq.result); rq.onerror = ()=>rej(rq.error); }); }
+async function snapshot(reason){
+  try {
+    const d = todayIso();
+    if (!reason){ if (snapDay===d) return; snapDay = d; if (await kv('snap:'+d)) return; }
+    await kv('snap:'+d+(reason?' '+new Date().toTimeString().slice(0,5)+' '+reason:''), JSON.stringify(data));
+    const keys = (await kvKeys()).filter(k=>String(k).startsWith('snap:')).sort().reverse();
+    const daily = keys.filter(k=>k.length===15), extra = keys.filter(k=>k.length>15);
+    for (const k of [...daily.slice(30), ...extra.slice(15)]) await kv(k, undefined, true);
+    if (!reason) backupToFolder();
+  } catch(e){}
+}
+async function renderSnaps(){
+  let keys = []; try { keys = (await kvKeys()).filter(k=>String(k).startsWith('snap:')).sort().reverse(); } catch(e){}
+  $('#snapList').innerHTML = keys.length ? keys.map(k=>{ const n = k.slice(5); return `<li><span>${n.slice(8,10)}.${n.slice(5,7)}.${n.slice(0,4)}${esc(n.slice(10))}</span><span class="row"><button class="btn ghost sm" data-sdl="${esc(k)}">Herunterladen</button><button class="btn ghost sm" data-sres="${esc(k)}">Wiederherstellen</button></span></li>`; }).join('')
+    : '<li class="hint">Noch keine Sicherung – entsteht bei der ersten Änderung des Tages.</li>';
+}
+$('#snapList').onclick = async ev=>{
+  const b = ev.target.closest('button'); if (!b) return;
+  const k = b.dataset.sdl || b.dataset.sres, raw = await kv(k); if (!raw) return;
+  if (b.dataset.sdl){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([raw],{type:'application/json'})); a.download = `projekt-uebersicht_sicherung_${k.slice(5,15)}.json`; a.click(); return; }
+  if (!confirm(`Stand vom ${k.slice(5).replace(/^(\d+)-(\d+)-(\d+)/,'$3.$2.$1')} wiederherstellen? Der aktuelle Stand wird vorher selbst gesichert.`)) return;
+  await snapshot('vor Wiederherstellen');
+  data = normalize(JSON.parse(raw)); save(); render(); $('#dlgSettings').close();
+  toast('Sicherung wiederhergestellt.', [], 4000);
+};
+async function backupToFolder(){
+  try {
+    const dir = await kv('bdir'); if (!dir || await dir.queryPermission({mode:'readwrite'})!=='granted') return;
+    const name = `projekt-uebersicht_${todayIso()}.json`;
+    try { await dir.getFileHandle(name); return; } catch(e){}
+    const w = await (await dir.getFileHandle(name, {create:true})).createWritable(); await w.write(JSON.stringify(data, null, 2)); await w.close();
+    const files = []; for await (const [n] of dir.entries()) if (/^projekt-uebersicht_\d{4}-\d{2}-\d{2}\.json$/.test(n)) files.push(n);
+    for (const n of files.sort().reverse().slice(30)) await dir.removeEntry(n);
+  } catch(e){}
+}
+async function renderBDir(){
+  let dir = null; try { dir = await kv('bdir'); } catch(e){}
+  if (!dir){ $('#bDirInfo').textContent = 'Kein Ordner gewählt – Sicherung nur im Browser.'; return; }
+  let p = 'prompt'; try { p = await dir.queryPermission({mode:'readwrite'}); } catch(e){}
+  $('#bDirInfo').textContent = `Ordner „${dir.name}“ ${p==='granted' ? '– aktiv' : '– Erlaubnis wird beim nächsten „Verbinden“ abgefragt'}`;
+}
+$('#bDir').onclick = async ()=>{
+  if (!('showDirectoryPicker' in window)){ alert('Geht nur in Chrome oder Edge.'); return; }
+  try { const dir = await showDirectoryPicker({ id:'pu-backup', mode:'readwrite' }); await kv('bdir', dir); snapDay = ''; await backupToFolder(); renderBDir(); toast(`Sicherungen gehen ab jetzt zusätzlich nach „${esc(dir.name)}“.`, [], 4000); }
+  catch(e){ if (e.name!=='AbortError') alert('Fehler: '+e.message); }
+};
+
+/* ---------- IPSI-Brücke (Lesezeichen) ---------- */
+function bookmarklet(){
+  const app = location.origin + location.pathname;
+  const code = `(function(){var u=location.href,s=String(getSelection()).trim(),t=document.title,h=document.querySelector('h1'),x=s||(t+' '+(h?h.innerText:'')+' '+document.body.innerText.slice(0,6000)),r=/\\b(?:[a-z0-9\\u00e4\\u00f6\\u00fc-]+\\.)+(?:de|at|ch|com|net|org|eu|info|biz|shop|online|berlin|nrw|koeln|hamburg|bayern|ruhr|wien|swiss)\\b/gi,m,d='';while((m=r.exec(x))){if(!/securewebsystems|wwwe|google|gstatic|cloudflare/i.test(m[0])){d=m[0];break}}window.open(${JSON.stringify(app)}+'#add?url='+encodeURIComponent(u)+'&d='+encodeURIComponent(d)+'&t='+encodeURIComponent(t+' '+(h?h.innerText:'')),'projektuebersicht')})()`;
+  return 'javascript:' + encodeURIComponent(code);
+}
+let pendingAdd = null;
+function handleHash(){
+  if (!location.hash.startsWith('#add?')) return;
+  const p = new URLSearchParams(location.hash.slice(5));
+  history.replaceState(null, '', location.pathname + location.search);
+  const t = (p.get('t')||'').toLowerCase();
+  const type = typesAll().filter(x=>x.length>2 && x.toLowerCase()!=='projekt').sort((a,b)=>b.length-a.length).find(x=>t.includes(x.toLowerCase())) || '';
+  pendingAdd = { domain: p.get('d')||'', url: p.get('url')||'', type };
+  tryPending();
+}
+function tryPending(){
+  if (!pendingAdd || !$('#gate').hidden || $('#dlgEntry').open) return;
+  const pre = pendingAdd; pendingAdd = null;
+  setTab('projects'); view.year = now.getFullYear(); view.month = now.getMonth()+1; render();
+  const dup = pre.url && data.entries.find(e=>e.url===pre.url);
+  if (dup){ toast(`Dieses IPSI-Projekt ist schon erfasst (${esc(dup.domain||dup.type)}, ${monthShort(dup.month)}).`, [{label:'Öffnen', fn:()=>openEntry(dup)}, {label:'Trotzdem neu', fn:()=>openEntry(null, curKey(), pre)}], 0); return; }
+  openEntry(null, curKey(), pre);
+}
+window.addEventListener('hashchange', handleHash);
+try { window.name = 'projektuebersicht'; } catch(e){}
+
+/* ---------- Vergessenes „Gehen“ ---------- */
+function missingEnds(){
+  const t = todayIso(), from = iso(new Date(Date.now()-21*864e5));
+  return Object.keys(data.hours).filter(d=>d<t && d>=from && data.hours[d].start && !data.hours[d].end && !data.hours[d].manual).sort();
+}
+function gotoDay(d, field='end'){
+  hView = d.slice(0,7); setTab('hours');
+  setTimeout(()=>{ const el = document.querySelector(`#viewHours [data-d="${d}"][data-f="${field}"]`); if (el){ el.scrollIntoView({block:'center'}); el.focus(); } }, 60);
+}
+let missWarned = false;
+function warnMissing(){
+  if (missWarned) return; const miss = missingEnds(); if (!miss.length) return; missWarned = true;
+  const d = miss[miss.length-1];
+  toast(`Am ${WD[new Date(d+'T12:00:00').getDay()]} ${dt(d)} fehlt das „Gehen“ (Beginn ${data.hours[d].start})${miss.length>1?` – insgesamt ${miss.length} Tage`:''}.`, [{label:'Eintragen', fn:()=>gotoDay(d)}], 0);
+}
 
 /* ---------- Theme ---------- */
 const ICON_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
@@ -1319,7 +1575,8 @@ function conflict(fileData){
   ], 0);
 }
 function applyFile(d){
-  data = normalize(d); fileSavedAt = data.savedAt || 0; cacheLocal(); setStatus('ok'); render();
+  if (data.entries.length && (data.savedAt||0) !== (d.savedAt||0)) snapshot('vor Laden aus Datei');
+  data = normalize(d); fileSavedAt = data.savedAt || 0; cacheLocal(); setStatus('ok'); render(); setTimeout(()=>{ tryPending(); warnMissing(); }, 300);
 }
 async function connectAndLoad(){
   const d = await readFileData();
@@ -1336,7 +1593,10 @@ async function connectAndLoad(){
 }
 async function requestAndLoad(){
   try {
-    if (await fileHandle.requestPermission({mode:'readwrite'}) === 'granted'){ hideGate(); await connectAndLoad(); }
+    if (await fileHandle.requestPermission({mode:'readwrite'}) === 'granted'){
+      try { const dir = await kv('bdir'); if (dir && await dir.queryPermission({mode:'readwrite'})!=='granted') await dir.requestPermission({mode:'readwrite'}); } catch(e){}
+      hideGate(); await connectAndLoad();
+    }
   } catch(e){ setStatus('error', e.message); }
 }
 async function initFile(){
@@ -1383,7 +1643,7 @@ function showGate(kind){
   $('#gate').hidden = false;
   setTimeout(()=> $('#gateBtns .btn')?.focus(), 30);
 }
-function hideGate(){ $('#gate').hidden = true; }
+function hideGate(){ $('#gate').hidden = true; setTimeout(()=>{ tryPending(); warnMissing(); }, 400); }
 $('#gateBtns').addEventListener('click', ev=>{
   const id = ev.target.closest('button')?.id;
   if (id==='gConnect') requestAndLoad();
@@ -1545,7 +1805,7 @@ function renderToday(){
   if (a!=null && b==null) wi += parseH(clock);
   const wp = ws ? wi/ws*100 : 0;
   $('#todayCard').innerHTML = `<div class="clock"><small>${WD[n.getDay()]} ${dt(d)} · heute</small>${clock}</div>
-    <div><div class="status">${status}</div><div class="sub">${sub}</div>
+    <div><div class="status">${status}</div><div class="sub">${sub}</div>${(()=>{ const m = missingEnds(); return m.length ? `<div class="miss">Fehlendes „Gehen“: ${m.map(d=>`<button data-goto="${d}">${WD[new Date(d+'T12:00:00').getDay()]} ${dt(d)}</button>`).join(', ')}</div>` : ''; })()}
       <div class="wk hint">Woche KW ${kw(mon)}: <b style="color:var(--ink)">${hm(wi)} / ${hm(ws)} h</b>
         <div class="bar"><i style="width:${Math.min(100,wp)}%"></i></div></div></div>
     <div>${btn}</div>`;
@@ -1619,6 +1879,7 @@ $('#viewHours').addEventListener('change', ev=>{
 });
 function nowHM(){ const n = new Date(); return pad(n.getHours())+':'+pad(n.getMinutes()); }
 $('#todayCard').addEventListener('click', ev=>{
+  const gt = ev.target.closest('[data-goto]'); if (gt){ gotoDay(gt.dataset.goto); return; }
   const id = ev.target.closest('button')?.id, d = todayIso();
   if (id==='hIn'){
     const r = hRec(d);
@@ -1739,7 +2000,8 @@ document.querySelectorAll('.vtab').forEach(b=> b.onclick = ()=> setTab(b.dataset
 render();
 let startTab = 'projects'; try { startTab = localStorage.getItem('projekt-uebersicht-tab') || 'projects'; } catch(e){}
 setTab(['projects','hours','stats'].includes(startTab) ? startTab : 'projects');
-initFile();
+initFile().then(()=>{ handleHash(); if ($('#gate').hidden) warnMissing(); });
+$('#dlgEntry').addEventListener('close', ()=> setTimeout(tryPending, 50));
 
 /* ---------- App (PWA) ---------- */
 let installEvt = null;
