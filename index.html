@@ -239,7 +239,7 @@ body:not(.tab-projects) .proj-only{display:none!important}
 .htable td{padding:4px 8px;border-bottom:1px solid var(--line2);vertical-align:middle}
 .htable tr.we td{background:var(--soft);color:var(--muted)}
 .htable tr.curwk td:first-child{box-shadow:inset 3px 0 0 var(--gruen)}
-.htable tr.today td{background:var(--accent-soft)}
+.htable tr.is-today td{background:var(--accent-soft)}
 .htable tr.off td:not(:first-child):not(:nth-child(2)){opacity:.55}
 .htable input,.htable select{border:1px solid var(--line);border-radius:5px;padding:3px 6px;background:var(--input);font-size:14px}
 .htable tr.we input,.htable tr.we select{border-color:transparent;background:transparent}
@@ -388,10 +388,133 @@ details.legacybox summary{cursor:pointer;font-weight:700;color:var(--muted)}
 :root[data-theme=dark] .cal button.f-feiertag{background:#0a4f7d;border-color:#6f9cba;color:#d9e6ee}
 :root[data-theme=dark] .cal button.f-sonder{background:#36263f;border-color:#77548a;color:#e2c9ee}
 :root[data-theme=dark] .cal button.f-krank{background:#42241f;border-color:#8a4a3f;color:#f2c6bd}
-.cal button.today{outline:2px solid var(--gruen);outline-offset:1px}
+.cal button.is-today{outline:2px solid var(--gruen);outline-offset:1px}
 
 @media (max-width:1250px){.hero{grid-template-columns:1fr 1fr}.hero .hlcard{grid-column:1/-1}.split{grid-template-columns:1fr}.mstrip{grid-template-columns:repeat(2,1fr)}.kpis,.sumgrid{grid-template-columns:repeat(3,1fr)}.charts{grid-template-columns:1fr}}
 @media (max-width:760px){.hero{grid-template-columns:1fr}.yearbar{flex-direction:column}.kpis,.sumgrid{grid-template-columns:repeat(2,1fr)}header{padding:10px 14px}main{padding:16px 14px 40px}.qadd{grid-template-columns:1fr 1fr}.today{grid-template-columns:1fr}.time-card{grid-template-columns:1fr}}
+
+/* ================= v5: Design ================= */
+:root{ --bg:#f2f5f7; --line:#e1e6ea; --r:8px; --band:#003c64; }
+:root[data-theme=dark]{ --bg:#00182a; --card:#00233b; --soft:#002a46; --line:#0f3f61; --line2:#0a3150; }
+body{letter-spacing:.005em}
+/* Kopfzeile: Navigation mit grüner Schräge */
+header{padding:0 24px;min-height:64px;gap:14px;background:var(--card)}
+.brand{gap:12px}
+.brand i{width:12px;height:26px;transform:skewX(-16deg)}
+.brand h1{font-size:21px;letter-spacing:-.02em;text-transform:lowercase}
+.vtabs{border:none;border-radius:0;align-self:stretch;gap:2px;margin-left:10px}
+.vtab,.vtab+.vtab{border:none;position:relative;display:flex;align-items:center;padding:0 14px;color:var(--muted);font-size:15px}
+.vtab:hover{color:var(--ink)}
+.vtab.active{background:none;color:var(--ink)}
+.vtab.active::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:4px;background:var(--gruen);transform:skewX(-24deg)}
+.btn{border-radius:6px}
+/* Überschriften mit Schräge */
+.panel-h h2,.panel-h h3,.card-h h2,.sec-h{display:flex;align-items:center;gap:9px}
+.panel-h h2::before,.panel-h h3::before,.card-h h2::before{content:"";width:6px;height:16px;background:var(--gruen);transform:skewX(-16deg);flex:none}
+.panel-h h2{font-size:20px;text-transform:lowercase;letter-spacing:-.01em}
+.panel,.card,.kpi{border-radius:10px}
+.panel{border-color:var(--line)}
+:root[data-theme=dark] .panel,:root[data-theme=dark] .card,:root[data-theme=dark] .kpi{box-shadow:none}
+
+/* Jahres-Timeline */
+.tl{display:flex;gap:16px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px 10px;margin-bottom:18px;box-shadow:var(--shadow)}
+:root[data-theme=dark] .tl{box-shadow:none}
+.tl-year{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding-right:16px;border-right:1px solid var(--line)}
+.tl-year strong{font:900 28px/1 var(--f-display);letter-spacing:-.02em}
+.tl-qs{flex:1;display:grid;grid-template-columns:repeat(4,1fr)}
+.tl-q{padding:0 12px;border-left:1px dashed var(--line);min-width:0}
+.tl-q:first-child{border-left:none;padding-left:0}
+.tl-qh{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:2px}
+.tl-qh b{color:var(--ink);letter-spacing:0}
+.tl-ms{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tl-m{border:none;background:none;padding:2px 2px 6px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.tl-m:hover{background:var(--hover)}
+.tl-n{font-size:11.5px;font-weight:700;color:var(--muted);height:15px;line-height:15px}
+.tl-bar{width:24px;height:48px;background:var(--track);border-radius:5px;position:relative;overflow:hidden;display:block}
+.tl-bar i{position:absolute;left:0;right:0;bottom:0;background:var(--bar);border-radius:5px 5px 0 0}
+.tl-bar i.ok{background:var(--bar-ok);border-radius:5px}
+.tl-m.fut .tl-bar{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.tl-l{font-size:13px;font-weight:700;color:var(--muted)}
+.tl-m.sel{background:var(--accent-soft)}
+.tl-m.sel .tl-l,.tl-m.sel .tl-n{color:var(--ink)}
+.tl-m.sel::after{content:"";position:absolute;bottom:-1px;left:30%;right:30%;height:3px;background:var(--gruen);transform:skewX(-24deg)}
+.tl-m.cur .tl-l::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gruen);margin-left:4px;vertical-align:2px}
+
+/* Monats-Band: blaue Fläche, grüne Akzente, plakative Typo */
+.band{position:relative;overflow:hidden;background:var(--band);color:#fff;border-radius:12px;padding:26px 28px;display:grid;grid-template-columns:minmax(170px,.75fr) 1.25fr 1.15fr minmax(220px,.9fr);gap:0;margin-bottom:18px;align-items:stretch}
+:root[data-theme=dark] .band{box-shadow:inset 0 0 0 1px #0a4f7d}
+.band > *{position:relative;z-index:1;min-width:0}
+.band .ghostnum{position:absolute;z-index:0;right:24%;top:-58px;font:900 300px/1 var(--f-display);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.07);pointer-events:none;user-select:none}
+.eyebrow{display:block;font:700 11.5px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;opacity:.72}
+.b-title{display:flex;flex-direction:column;justify-content:space-between;padding-right:20px}
+.b-title h2{font:900 52px/.92 var(--f-display);letter-spacing:-.035em;margin-top:8px;white-space:nowrap}
+.b-title h2 span{display:block;font-size:20px;font-weight:700;letter-spacing:0;opacity:.55;margin-top:8px}
+.b-col{padding:0 24px;border-left:1px solid rgba(255,255,255,.13)}
+.band .num{font:900 60px/1 var(--f-display);letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin-top:8px;white-space:nowrap}
+.band .num small{font-size:20px;font-weight:700;letter-spacing:0;opacity:.7;margin-left:6px}
+.band .num.g{color:var(--gruen)}
+.band .sub{font-size:14px;opacity:.78;margin-top:6px}
+.trk{position:relative;height:10px;background:rgba(255,255,255,.14);border-radius:5px;margin:16px 0 12px}
+.trk i{position:absolute;left:0;top:0;bottom:0;background:var(--gruen);border-radius:5px}
+.trk b{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;background:#fff;border-radius:2px;cursor:default}
+.bfacts{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:rgba(255,255,255,.85)}
+.bfacts b{color:#fff}
+.bfacts input{width:84px;border:1px solid rgba(255,255,255,.3);border-radius:5px;padding:1px 6px;background:rgba(255,255,255,.08);color:#fff;font-weight:700;text-align:right}
+.band .pos{color:var(--gruen)} .band .neg{color:#ff9c8f} .band .warn{color:#f2c063}
+.band .mixmini{margin-top:14px;gap:6px}
+.band .mixrow{color:rgba(255,255,255,.9);grid-template-columns:minmax(0,110px) 1fr 24px}
+.band .mixrow .tbar{background:rgba(255,255,255,.14);height:7px}
+.band .mixrow .tbar i{background:var(--gruen)}
+.band .mixrow.off{opacity:.5} .band .mixrow.off .tbar i{background:#fff}
+.band .hint{color:rgba(255,255,255,.65)}
+.qbox{background:var(--gruen);color:#003c64;border-radius:10px;padding:18px 20px;margin-left:8px;display:flex;flex-direction:column}
+.qbox .eyebrow{opacity:.8}
+.qbox .num{font-size:46px}
+.qbox .num small{opacity:.75}
+.qsub{font-size:13.5px;font-weight:700;opacity:.75;margin-top:4px}
+.qfacts{list-style:none;margin:auto 0 0;padding:12px 0 0}
+.qfacts li{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:4px 0;border-top:1px solid rgba(0,60,100,.18)}
+.qfacts b{font-variant-numeric:tabular-nums}
+
+/* Liste */
+.entry{padding:10px 18px;gap:4px 14px}
+.entry:hover{background:var(--hover)}
+.stbtn{width:24px;height:24px}
+.badge{background:transparent;border:1.5px solid var(--line);border-radius:5px;font-size:11.5px;letter-spacing:.02em;padding:1px 8px}
+.qadd{padding:14px 18px;background:var(--soft)}
+.qadd input[name=d]{border-width:2px}
+.toolbar{background:transparent}
+.sep{background:transparent;padding:10px 18px 6px;border-bottom:1px solid var(--line2)}
+.sep::before{content:"";display:inline-block;width:5px;height:11px;background:var(--gruen);transform:skewX(-16deg);margin-right:8px;vertical-align:-1px}
+.seg{border-radius:6px}
+.slist li{padding:10px 18px}
+
+/* KPI-Karten */
+.kpi{padding:14px 18px}
+.kpi label{display:flex;align-items:center;gap:7px}
+.kpi label::before{content:"";width:5px;height:12px;background:var(--gruen);transform:skewX(-16deg);flex:none}
+.kpi.hl label::before{background:#003c64}
+.kpi .v{font-size:30px;letter-spacing:-.02em}
+
+/* Stunden: „Heute“ als Band */
+.today{background:var(--band);color:#fff;border:none;border-radius:12px;padding:22px 26px;position:relative;overflow:hidden}
+:root[data-theme=dark] .today{box-shadow:inset 0 0 0 1px #0a4f7d}
+.today .clock{font-size:64px;color:var(--gruen);letter-spacing:-.035em}
+.today .clock small{color:rgba(255,255,255,.7)}
+.today .status{font-size:18px}
+.today .sub{color:rgba(255,255,255,.82)}
+.today .sub .pos{color:var(--gruen)} .today .sub .neg{color:#ff9c8f}
+.today .wk,.today .wk.hint{color:rgba(255,255,255,.7)}
+.today .wk b{color:#fff!important}
+.today .wk .bar{background:rgba(255,255,255,.14)}
+.today .wk .bar i{background:var(--gruen)}
+.today .btn.ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.today .btn.ghost:hover{background:#fff;color:#003c64}
+.today .miss{color:#f2c063}
+.hbar strong,#sLabel{font-size:24px;letter-spacing:-.02em;text-transform:lowercase}
+
+@media (max-width:1250px){.band{grid-template-columns:1fr 1fr;gap:22px 0}.b-title{grid-column:1/-1;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:16px}.b-col:nth-of-type(2){border-left:none;padding-left:0}.qbox{grid-column:1/-1;margin-left:0}.tl-qs{grid-template-columns:repeat(2,1fr);row-gap:10px}.tl-q:nth-child(3){border-left:none;padding-left:0}}
+@media (max-width:760px){.band{grid-template-columns:1fr}.b-col{border-left:none;padding:0}.tl{flex-direction:column}.tl-year{flex-direction:row;border-right:none;padding-right:0}.band .num{font-size:48px}.b-title h2{font-size:40px}}
 </style>
 </head>
 <body class="tab-projects">
@@ -410,11 +533,11 @@ details.legacybox summary{cursor:pointer;font-weight:700;color:var(--muted)}
 <main>
 <!-- ================= PROJEKTE ================= -->
 <div id="viewProjects">
-  <div class="yearbar">
-    <div class="yearnav"><strong id="yLabel"></strong><div><button class="btn icon ghost sm" id="yPrev" aria-label="Vorjahr">‹</button><button class="btn icon ghost sm" id="yNext" aria-label="Folgejahr">›</button></div></div>
-    <nav class="mstrip" id="mstrip" aria-label="Monate"></nav>
+  <div class="tl">
+    <div class="tl-year"><strong id="yLabel"></strong><div><button class="btn icon ghost sm" id="yPrev" aria-label="Vorjahr">‹</button> <button class="btn icon ghost sm" id="yNext" aria-label="Folgejahr">›</button></div></div>
+    <nav class="tl-qs" id="mstrip" aria-label="Monate"></nav>
   </div>
-  <section class="hero" id="hero"></section>
+  <section class="band" id="hero"></section>
   <div class="split">
     <section class="panel">
       <div class="panel-h">
@@ -861,21 +984,22 @@ function renderStrip(){
   for (let q=1;q<=4;q++){
     const k1 = monthKey(view.year,(q-1)*3+1);
     let qlabel;
-    if (isLegacy(k1)){ const s = quarterStats(view.year,q); qlabel = s.target ? `${fmt0(s.pct)} % Pkt.` : ''; }
-    else { let ist=0,soll=0; for (let i=0;i<3;i++){ const h = monthHours(monthKey(view.year,(q-1)*3+1+i)); ist+=h.ist; soll+=h.soll; } qlabel = soll ? `${fmt0(ist/soll*100)} % Zeit` : ''; }
+    if (isLegacy(k1)){ const st = quarterStats(view.year,q); qlabel = st.target ? `${fmt0(st.pct)} % P` : ''; }
+    else { let ist=0,soll=0; for (let i=0;i<3;i++){ const h = monthHours(monthKey(view.year,(q-1)*3+1+i)); ist+=h.ist; soll+=h.soll; } qlabel = soll && ist ? `${fmt0(ist/soll*100)} %` : ''; }
     let cells = '';
     for (let i=0;i<3;i++){
       const m = (q-1)*3+1+i, key = monthKey(view.year,m);
       const n = data.entries.filter(e=>e.month===key && e.status==='done' && !isExcluded(e.type)).length;
-      let pct, sub;
-      if (isLegacy(key)){ const s = monthStats(key); pct = s.pct; sub = s.target ? `${fmt0(pct)} % Pkt.` : '—'; }
-      else { const h = monthHours(key); pct = h.pct; sub = h.soll ? (key>curKey() ? `${Math.round(h.soll)} h Soll` : `${fmt0(pct)} %`) : '—'; }
-      cells += `<button class="mcell ${m===view.month?'sel':''} ${key===curKey()?'cur':''}" data-m="${m}" title="${MONTHS[m-1]} ${view.year}">
-        <span class="mn">${MONTHS[m-1].slice(0,3)}<small>${n?n+' P':''}</small></span>
-        <span class="mbar ${pct>=100?'ok':''}"><i style="width:${Math.min(100,pct||0)}%"></i></span>
-        <span class="mv">${sub}</span></button>`;
+      let pct, tip;
+      if (isLegacy(key)){ const st = monthStats(key); pct = st.pct; tip = st.target ? `${fmt0(pct)} % Punkte` : 'kein Soll'; }
+      else { const h = monthHours(key); pct = h.pct; tip = h.soll ? `${fmt0(pct)} % · ${hm(h.ist)} / ${hm(h.soll)} h` : 'kein Soll'; }
+      const fut = key > curKey();
+      cells += `<button class="tl-m ${m===view.month?'sel':''} ${key===curKey()?'cur':''} ${fut?'fut':''}" data-m="${m}" data-tip="${MONTHS[m-1]}: ${esc(tip)}${n?` · ${n} Projekte`:''}" aria-label="${MONTHS[m-1]} ${view.year}">
+        <span class="tl-n">${n||''}</span>
+        <span class="tl-bar"><i class="${pct>=100?'ok':''}" style="height:${Math.min(100,pct||0)}%"></i></span>
+        <span class="tl-l">${MONTHS[m-1].slice(0,3)}</span></button>`;
     }
-    html += `<div class="qgrp"><div class="qhead">Q${q}<b>${qlabel}</b></div><div class="qcells">${cells}</div></div>`;
+    html += `<div class="tl-q"><div class="tl-qh">Q${q}<b>${qlabel}</b></div><div class="tl-ms">${cells}</div></div>`;
   }
   $('#mstrip').innerHTML = html;
 }
@@ -883,59 +1007,53 @@ function renderStrip(){
 function renderHero(){
   const key = selKey(), m = view.month, q = Math.ceil(m/3);
   const qKeys = [0,1,2].map(i=>monthKey(view.year,(q-1)*3+1+i));
-  const list = data.entries.filter(e=>e.month===key);
-  const ps = projStats(list);
-  let a, b, c;
+  const ps = projStats(data.entries.filter(e=>e.month===key));
+  const isCur = key===curKey(), past = key < curKey(), future = key > curKey();
+  const title = `<div class="b-title"><span class="eyebrow">${isCur?'Dieser Monat':past?'Rückblick':'Vorschau'}${isLegacy(key)?' · Punkte':''}</span>
+    <h2 style="font-size:${MONTHS[m-1].length>=8?38:MONTHS[m-1].length===7?44:52}px">${MONTHS[m-1].toLowerCase()}<span>${view.year}</span></h2></div>`;
+  const ghost = `<div class="ghostnum" aria-hidden="true">${pad(m)}</div>`;
+  let time, qbox;
 
   if (isLegacy(key)){
-    const s = monthStats(key), qs = quarterStats(view.year, q);
-    a = `<section class="card"><div class="card-h"><h2>Punkte ${MONTHS[m-1]}</h2><span class="tag">altes System</span></div>
-      <div class="time-card">${gauge(s.pct, null, 'Erfüllung')}
-        <div><div class="big">${fmt(s.ist)}<small>von ${s.target?fmt(s.target):'?'}</small></div>
-        <ul class="facts">
-          <li>Soll (Punkte) <input data-target="${key}" value="${s.target?fmt(s.target):''}" placeholder="Soll?" class="${s.target?'':'unset'}" inputmode="decimal"></li>
-          <li>Differenz <b class="${s.diff>=0?'pos':'neg'}">${s.diff>=0?'+':''}${fmt(s.diff)}</b></li>
-          <li>Arbeitstage <b>${String(s.days).replace('.',',')} · ${fmt(s.perDay)}/Tag</b></li>
-          ${s.pending?`<li>Nachträge offen <b class="warn">+${fmt(s.pending)}</b></li>`:''}
-        </ul></div></div></section>`;
-    c = `<section class="card hlcard"><div class="card-h"><h2>Q${q} ${view.year} · Auszahlung</h2></div>
-      <div class="big">${eur(qs.payout)}</div>
-      <ul class="facts"><li>Quartal erfüllt <b>${fmt0(qs.pct)} %</b></li><li>Monatsprämien <b>${eur(qs.monthBonus)}</b></li><li>Quartalsprämie <b>${eur(qs.qBonus)}</b></li><li>Prämie ${MONTHS[m-1]} <b>${eur(s.bonus)}</b></li></ul></section>`;
+    const st = monthStats(key), qs = quarterStats(view.year, q);
+    time = `<div class="b-col"><span class="eyebrow">Punkte erreicht</span>
+      <div class="num g">${fmt0(st.pct)}<small>%</small></div>
+      <div class="sub">${fmt(st.ist)} von ${st.target?fmt(st.target):'?'} Punkten</div>
+      <div class="trk"><i style="width:${Math.min(100,st.pct)}%"></i></div>
+      <div class="bfacts"><span>Soll <input data-target="${key}" value="${st.target?fmt(st.target):''}" placeholder="Soll?" inputmode="decimal" aria-label="Soll Punkte"></span>
+        <span>Differenz <b class="${st.diff>=0?'pos':'neg'}">${st.diff>=0?'+':''}${fmt(st.diff)}</b></span>
+        ${st.pending?`<span>Nachträge <b class="warn">+${fmt(st.pending)}</b></span>`:''}</div></div>`;
+    qbox = `<div class="qbox"><span class="eyebrow">Q${q} · Auszahlung</span><div class="num">${eur(qs.payout)}</div>
+      <ul class="qfacts"><li>Quartal erfüllt<b>${fmt0(qs.pct)} %</b></li><li>Monatsprämien<b>${eur(qs.monthBonus)}</b></li><li>Quartalsprämie<b>${eur(qs.qBonus)}</b></li></ul></div>`;
   } else {
-    const h = monthHours(key), past = key < curKey(), future = key > curKey();
+    const h = monthHours(key);
     let facts;
-    if (!h.soll) facts = `<li>Kein Soll – „Erfassung ab“ in den Stunden-Einstellungen prüfen</li>`;
-    else if (past) facts = `<li>Ergebnis <b class="${h.ist>=h.soll?'pos':'neg'}">${hm(h.ist-h.soll,true)} h</b></li><li>Soll <b>${hm(h.soll)} h</b></li>`;
-    else if (future) facts = `<li>Soll <b>${hm(h.soll)} h</b></li><li>Arbeitstage <b>${fmt0(h.remDays)}</b></li>`;
-    else facts = `<li>Noch bis 100 % <b>${hm(h.rest)} h</b></li>
-      <li>Verbleibende Tage <b>${fmt0(h.remDays)}${h.remDays?` · ${hm(h.needPerDay)}/Tag`:''}</b></li>
-      <li>Stand zum Soll bis heute <b class="${h.pace>=0?'pos':'neg'}">${hm(h.pace,true)} h</b></li>`;
-    a = `<section class="card"><div class="card-h"><h2>Arbeitszeit ${MONTHS[m-1]}</h2>${!past&&!future&&h.soll?'<span class="hint">Strich = Soll bis heute</span>':''}</div>
-      <div class="time-card">${gauge(h.pct, (!past&&!future&&h.soll)?h.sollToDate/h.soll:null, 'erfüllt')}
-        <div><div class="big">${hm(h.ist)}<small>/ ${hm(h.soll)} h</small></div><ul class="facts">${facts}</ul></div></div></section>`;
-
+    if (!h.soll) facts = `<span>Kein Soll – „Erfassung ab“ in den Stunden-Einstellungen prüfen</span>`;
+    else if (past) facts = `<span>Ergebnis <b class="${h.ist>=h.soll?'pos':'neg'}">${hm(h.ist-h.soll,true)} h</b></span>`;
+    else if (future) facts = `<span><b>${fmt0(h.remDays)}</b> Arbeitstage</span><span>Soll <b>${hm(h.soll)} h</b></span>`;
+    else facts = `<span>noch <b>${hm(h.rest)} h</b></span><span><b>${fmt0(h.remDays)}</b> Tage · <b>${hm(h.needPerDay)}</b>/Tag</span><span>Stand <b class="${h.pace>=0?'pos':'neg'}">${hm(h.pace,true)} h</b></span>`;
+    const marker = isCur && h.soll ? Math.min(100, h.sollToDate/h.soll*100) : null;
+    time = `<div class="b-col"><span class="eyebrow">Arbeitszeit erfüllt</span>
+      <div class="num g">${fmt0(h.pct)}<small>%</small></div>
+      <div class="sub">${hm(h.ist)} von ${hm(h.soll)} h</div>
+      <div class="trk"><i style="width:${Math.min(100,h.pct)}%"></i>${marker!=null?`<b style="left:${marker}%" data-tip="Soll bis heute: ${hm(h.sollToDate)} h"></b>`:''}</div>
+      <div class="bfacts">${facts}</div></div>`;
     let qi=0, qs=0, qb=0, qbOn=false;
     qKeys.forEach(k=>{ const hh = monthHours(k); qi+=hh.ist; qs+=hh.soll; const bb = bonus2(projStats(data.entries.filter(e=>e.month===k))); if (bb!=null){ qb+=bb; qbOn=true; } });
     const qps = projStats(data.entries.filter(e=>qKeys.includes(e.month)));
     const bal = hTotalBalance();
-    const mb = bonus2(ps);
-    c = `<section class="card hlcard"><div class="card-h"><h2>Q${q} ${view.year}</h2>${qbOn?'<span class="draft">PRÄMIE ENTWURF</span>':''}</div>
-      <div class="big">${qbOn ? eur(qb) : (qs ? fmt0(qi/qs*100)+' %' : '–')}</div>
-      <div class="hint">${qbOn ? 'Prämie im Quartal (vorläufiges Modell)' : 'Arbeitszeit im Quartal erfüllt'}</div>
-      <ul class="facts">
-        ${qbOn?`<li>Arbeitszeit Quartal <b>${qs?fmt0(qi/qs*100)+' %':'–'}</b></li><li>Prämie ${MONTHS[m-1]} <b>${eur(mb||0)}</b></li>`:''}
-        <li>Projekte im Quartal <b>${qps.done}</b></li>
-        <li>Überstunden gesamt <b>${hm(bal,true)} h</b></li>
-        ${!qbOn?'<li>Prämie <b>Modell offen</b></li>':''}
-      </ul></section>`;
+    qbox = `<div class="qbox"><span class="eyebrow">Q${q} ${view.year}${qbOn?' · Prämie Entwurf':''}</span>
+      <div class="num">${qbOn ? eur(qb) : (qs ? fmt0(qi/qs*100)+'<small>%</small>' : '–')}</div>
+      <div class="qsub">${qbOn ? 'Prämie im Quartal, vorläufig' : 'Arbeitszeit im Quartal'}</div>
+      <ul class="qfacts">${qbOn?`<li>Arbeitszeit<b>${qs?fmt0(qi/qs*100)+' %':'–'}</b></li>`:''}<li>Projekte<b>${qps.done}</b></li><li>Überstunden<b>${hm(bal,true)} h</b></li></ul></div>`;
   }
 
-  b = `<section class="card"><div class="card-h"><h2>Projekte ${MONTHS[m-1]}</h2>${ps.effort?`<span class="hint">${hm(ps.effort)} h Aufwand</span>`:''}</div>
-    <div class="big">${ps.done}<small>erledigt${ps.open?` · ${ps.open} laufend`:''}</small></div>
-    <div class="hint">${ps.kinds} ${ps.kinds===1?'Typ':'verschiedene Typen'}${ps.cancelled?` · ${ps.cancelled} abgebrochen`:''}</div>
-    <div class="mixmini">${mixRows(ps.byTypeAll, 5)}</div></section>`;
+  const proj = `<div class="b-col"><span class="eyebrow">Projekte erledigt</span>
+    <div class="num">${ps.done}${ps.open?`<small>+${ps.open} offen</small>`:''}</div>
+    <div class="sub">${ps.kinds} ${ps.kinds===1?'Typ':'Typen'}${ps.effort?` · ${hm(ps.effort)} h Aufwand`:''}${ps.cancelled?` · ${ps.cancelled} abgebrochen`:''}</div>
+    <div class="mixmini">${mixRows(ps.byTypeAll, 4)}</div></div>`;
 
-  $('#hero').innerHTML = a + b + c;
+  $('#hero').innerHTML = ghost + title + time + proj + qbox;
 }
 
 function renderList(){
@@ -1294,7 +1412,7 @@ function renderDays(){
   let h = ['Mo','Di','Mi','Do','Fr','Sa','So'].map(n=>`<div class="h">${n}</div>`).join('') + '<div></div>'.repeat(lead);
   for (let i=1;i<=last;i++){
     const d = `${daysKey}-${pad(i)}`, we = isWeekend(d), t = freeTypeOf(d) || (!we && isHoliday(d) && !data.hours[d]?.type ? 'feiertag' : null);
-    h += `<button type="button" data-cd="${d}" class="${we?'we':''} ${t?'f-'+t:''} ${d===todayIso()?'today':''}">${i}${t?`<small>${FREE_SHORT[t]}</small>`:''}</button>`;
+    h += `<button type="button" data-cd="${d}" class="${we?'we':''} ${t?'f-'+t:''} ${d===todayIso()?'is-today':''}">${i}${t?`<small>${FREE_SHORT[t]}</small>`:''}</button>`;
   }
   $('#dayCal').innerHTML = h;
 }
@@ -1778,8 +1896,10 @@ function renderToday(){
   const a = toMin(r.start), b = toMin(r.end);
   let clock, status, sub = '', btn = '';
   const offType = t==='urlaub'||t==='krank'||t==='feiertag';
-  if (offType && !r.start){
-    clock = '–'; status = `Heute: ${HTYPES[t]}`; sub = 'Kein Soll für heute.';
+  if (offType && !r.start && !r.manual){
+    const label = isWeekend(d) && !r.type ? 'Wochenende' : (!r.type && isHoliday(d) ? 'Feiertag' : HTYPES[t]);
+    clock = 'frei'; status = `Heute: ${label}`; sub = 'Kein Soll für heute – genieß es.';
+    btn = `<button class="btn ghost" id="hIn">Trotzdem kommen</button>`;
   } else if (a!=null && b==null){
     const gross = Math.max(0, nowMin - a), p = rulePause((gross - num(r.pause))/60, num(r.pause));
     const worked = Math.max(0, (gross - p)/60);
@@ -1825,9 +1945,9 @@ function renderHours(){
     const off = t==='urlaub'||t==='krank'||t==='feiertag';
     const hasTimes = toMin(r.start)!=null && toMin(r.end)!=null;
     if (day.c){ sIst+=day.ist; sSoll+=day.soll; sDiff+=day.diff; }
-    rows += `<tr class="${we?'we':''} ${d===todayIso()?'today':''} ${off?'off':''} ${d>=cwMon&&d<=cwSun?'curwk':''}">
+    rows += `<tr class="${we?'we':''} ${d===todayIso()?'is-today':''} ${off?'off':''} ${d>=cwMon&&d<=cwSun?'curwk':''}">
       <td class="d">${WD[wd]} ${pad(i)}.${pad(m)}.</td>
-      <td><select data-d="${d}" data-f="type" aria-label="Art">${Object.entries(HTYPES).map(([k,v])=>`<option value="${k}" ${k===t?'selected':''}>${v}${k==='feiertag'&&!r.type&&isHoliday(d)?' (gesetzl.)':''}</option>`).join('')}</select></td>
+      <td><select data-d="${d}" data-f="type" aria-label="Art">${Object.entries(HTYPES).map(([k,v])=>`<option value="${k}" ${k===t?'selected':''}>${k==='feiertag'&&!r.type&&isWeekend(d)?'Wochenende':v}${k==='feiertag'&&!r.type&&!isWeekend(d)&&isHoliday(d)?' (gesetzl.)':''}</option>`).join('')}</select></td>
       <td><input type="time" data-d="${d}" data-f="start" value="${esc(r.start||'')}" ${off?'disabled':''} aria-label="Beginn"></td>
       <td><input type="time" data-d="${d}" data-f="end" value="${esc(r.end||'')}" ${off?'disabled':''} aria-label="Ende"></td>
       <td style="white-space:nowrap"><input class="pause" inputmode="numeric" data-d="${d}" data-f="pause" value="${r.pause??''}" ${off?'disabled':''} aria-label="Pause">${!off && hasTimes && effPause(r)>num(r.pause) ? ` <span class="hint" style="color:var(--warn)" title="Mindestpause angewendet">→ ${effPause(r)}</span>`:''}</td>
@@ -1884,7 +2004,8 @@ $('#todayCard').addEventListener('click', ev=>{
   if (id==='hIn'){
     const r = hRec(d);
     if (r.end){ if (!confirm('Heute ist schon ein Ende eingetragen. Neuen Beginn setzen und Ende löschen?')) return; hSetField(d,'end',''); }
-    hSetField(d,'start',nowHM()); hView = d.slice(0,7); renderHours();
+    if (['feiertag','urlaub','krank'].includes(hType(d))) hSetField(d,'type','work');
+    hSetField(d,'start',nowHM()); hView = d.slice(0,7); render(); renderHours();
   } else if (id==='hOut'){
     hSetField(d,'end',nowHM());
     if (hRec(d).pause==null && num(data.hset.pause)) hSetField(d,'pause',String(data.hset.pause));
