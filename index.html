@@ -324,6 +324,19 @@ body:not(.tab-projects) .proj-only{display:none!important}
 .miss{margin-top:6px;font-size:13.5px;font-weight:700;color:var(--warn)}
 .miss button{border:none;background:none;color:inherit;text-decoration:underline;font-weight:700;padding:0}
 
+.field textarea.note-ta{min-height:64px;max-height:50vh;resize:vertical;font:500 15px/1.5 var(--f-ui);overflow-y:auto}
+.nbtn{border:1px solid var(--line);background:none;border-radius:10px;padding:0 6px;height:20px;display:inline-flex;align-items:center;gap:3px;color:var(--muted);font-size:12px;font-weight:700}
+.nbtn:hover,.nbtn[aria-expanded=true]{border-color:var(--ink);color:var(--ink)}
+.notebox{grid-column:3/5;margin:2px 0 4px;padding:8px 12px 8px 14px;background:var(--soft);border-left:3px solid var(--gruen);border-radius:0 8px 8px 0;font-size:14px;color:var(--ink2);overflow-wrap:anywhere}
+.notebox p{margin:2px 0;min-height:.6em}
+.notebox ul{margin:3px 0;padding-left:18px}
+.notebox li{margin:1px 0}
+.notebox li::marker{color:var(--gruen)}
+:root:not([data-theme=dark]) .notebox li::marker{color:#9aa70a}
+.notebox .nfoot{margin-top:6px}
+.notebox .nfoot button{border:none;background:none;padding:0;color:var(--muted);font-size:12.5px;font-weight:700;text-decoration:underline}
+.edomain .note{cursor:pointer}
+
 /* ---------- Gate (Speicherdatei verbinden) ---------- */
 #gate{position:fixed;inset:0;z-index:50;background:var(--backdrop);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
 .gate-card{background:var(--card);border:1px solid var(--line);border-radius:10px;max-width:480px;width:100%;padding:26px 28px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -620,7 +633,7 @@ header{padding:0 24px;min-height:64px;gap:14px;background:var(--card)}
   <div class="field" id="dueWrap"><label for="eDue">Wiedervorlage am (dann taucht es unter „Laufend“ als fällig auf)</label><input type="date" id="eDue"></div>
   <div class="field"><label for="eDomain">Domain / Bezeichnung</label><input id="eDomain" placeholder="beispiel.de"></div>
   <div class="field"><label for="eUrl">IPSI-/Projekt-Link</label><input id="eUrl" placeholder="https://ipsi…/project/detailed/…"></div>
-  <div class="field"><label for="eNote">Notiz</label><input id="eNote"></div>
+  <div class="field"><label for="eNote">Notiz <span style="font-weight:500">· „- “ am Zeilenanfang = Liste, Enter setzt sie fort</span></label><textarea id="eNote" class="note-ta" rows="2" placeholder="Notizen, z. B.&#10;- Ansprechpartner …&#10;- Zugangsdaten liegen bei …"></textarea></div>
   <div id="ckBlock">
     <div class="ms-head"><strong>Checkliste</strong><button type="button" class="btn ghost sm" id="ckTpl">Vorlage des Typs laden</button></div>
     <div id="ckRows"></div>
@@ -834,7 +847,21 @@ function tplFor(type){
   return k ? t[k].map(x=>({t:x, d:false})) : [];
 }
 function parseLinkInput(v){ const m = String(v||'').match(/https?:\/\/\S+/); return m ? { text: v.replace(m[0],'').trim(), url: m[0] } : { text: String(v||'').trim(), url:'' }; }
-let expanded = new Set();
+let expanded = new Set(), expandedNotes = new Set();
+const BULLET = /^\s*[-*•]\s+/;
+function noteFirst(n){ const l = String(n||'').split('\n').map(x=>x.trim()).find(Boolean) || ''; return l.replace(BULLET,''); }
+const noteIsLong = n => String(n||'').trim().includes('\n') || String(n||'').length > 70;
+function linkify(t){ return t.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>'); }
+function noteHTML(n){
+  const out = []; let list = null;
+  String(n||'').split('\n').forEach(line=>{
+    if (BULLET.test(line)){ if (!list){ list = []; } list.push(`<li>${linkify(esc(line.replace(BULLET,'')))}</li>`); return; }
+    if (list){ out.push(`<ul>${list.join('')}</ul>`); list = null; }
+    out.push(line.trim() ? `<p>${linkify(esc(line))}</p>` : '<p></p>');
+  });
+  if (list) out.push(`<ul>${list.join('')}</ul>`);
+  return out.join('');
+}
 const isExcluded = t => (data.settings.exclude||[]).map(x=>x.toLowerCase()).includes(String(t||'').toLowerCase());
 const typeName = e => e.type || 'Ohne Typ';
 const pendingSum = e => (e.milestones||[]).reduce((s,m)=> s + (m.boss ? num(m.extra) : 0), 0);
@@ -954,6 +981,7 @@ const ICO = {
   play:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14l11-7z"/></svg>',
   ext:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   link:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
+  note:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
   arrow:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 };
 
@@ -1100,14 +1128,15 @@ function entryHTML(e, legacy){
   return `<li class="entry ${legacy && ms.some(m=>m.boss)?'hasboss':''} ${done?'done':''} ${canc?'cancelled':''} ${wait?'waiting':''}">
     <button class="stbtn" data-toggle="${e.id}" title="${done||canc?'Wieder auf laufend setzen':'Erledigt'}" aria-label="${done||canc?'Wieder auf laufend setzen':'Als erledigt abhaken'}">${canc?ICO.x:''}${done?ICO.check:''}</button>
     <span class="badge" title="${esc(e.type||'')}">${esc(e.type||'–')}</span>
-    <span class="edomain">${key?`<button class="dom" data-hist="${esc(key)}" title="Kundenhistorie anzeigen">${esc(e.domain)}</button>`:`<span>${esc(e.domain||'(ohne Bezeichnung)')}</span>`}${site?`<a class="ext" href="${esc(site)}" target="_blank" rel="noopener" title="Website öffnen" aria-label="Website öffnen">${ICO.ext}</a>`:''}${ip?`<a class="ipsi" href="${esc(ip)}" target="_blank" rel="noopener" title="In IPSI öffnen">IPSI${ipsiId(ip)?' '+ipsiId(ip):''}</a>`:''}${other?`<a class="ext" href="${esc(other)}" target="_blank" rel="noopener" title="${esc(other)}">${ICO.link}</a>`:''}${wait?`<span class="wait ${isDue(e)?'due':''}">${isDue(e)?'fällig':'wartet'}${e.due?' · '+dt(e.due):''}</span>`:''}${e.note?`<span class="note" title="${esc(e.note)}">${esc(e.note)}</span>`:''}</span>
+    <span class="edomain">${key?`<button class="dom" data-hist="${esc(key)}" title="Kundenhistorie anzeigen">${esc(e.domain)}</button>`:`<span>${esc(e.domain||'(ohne Bezeichnung)')}</span>`}${site?`<a class="ext" href="${esc(site)}" target="_blank" rel="noopener" title="Website öffnen" aria-label="Website öffnen">${ICO.ext}</a>`:''}${ip?`<a class="ipsi" href="${esc(ip)}" target="_blank" rel="noopener" title="In IPSI öffnen">IPSI${ipsiId(ip)?' '+ipsiId(ip):''}</a>`:''}${other?`<a class="ext" href="${esc(other)}" target="_blank" rel="noopener" title="${esc(other)}">${ICO.link}</a>`:''}${wait?`<span class="wait ${isDue(e)?'due':''}">${isDue(e)?'fällig':'wartet'}${e.due?' · '+dt(e.due):''}</span>`:''}${e.note?`<span class="note" data-note="${e.id}" title="Notiz anzeigen">${esc(noteFirst(e.note))}</span>`:''}</span>
     <span class="eright"><span class="eact">
       <button data-edit="${e.id}" title="Bearbeiten" aria-label="Bearbeiten">${ICO.edit}</button>
       ${isOpen(e)?`<button data-wait="${e.id}" title="${wait?'Nicht mehr warten (laufend)':'Wartet auf Kunde'}" aria-label="${wait?'Nicht mehr warten':'Wartet auf Kunde'}">${wait?ICO.play:ICO.clock}</button>`:''}
       <button data-copy="${e.id}" title="In Folgemonat kopieren" aria-label="In Folgemonat kopieren">${ICO.next}</button>
       <button data-cancel="${e.id}" title="${canc?'Fortsetzen':'Abbrechen'}" aria-label="${canc?'Fortsetzen':'Abbrechen'}">${canc?ICO.undo:ICO.ban}</button>
       <button class="del" data-del="${e.id}" title="Löschen" aria-label="Löschen">${ICO.trash}</button>
-    </span>${ck.length?`<button class="ck ${nck===ck.length?'all':''}" data-checks="${e.id}" title="Checkliste" aria-expanded="${expanded.has(e.id)}">${nck}/${ck.length}</button>`:''}<span class="esum">${right}</span></span>
+    </span>${e.note && noteIsLong(e.note)?`<button class="nbtn" data-note="${e.id}" title="Notiz ${expandedNotes.has(e.id)?'zuklappen':'anzeigen'}" aria-expanded="${expandedNotes.has(e.id)}">${ICO.note}${String(e.note).split('\n').filter(x=>x.trim()).length>1?String(e.note).split('\n').filter(x=>x.trim()).length:''}</button>`:''}${ck.length?`<button class="ck ${nck===ck.length?'all':''}" data-checks="${e.id}" title="Checkliste" aria-expanded="${expanded.has(e.id)}">${nck}/${ck.length}</button>`:''}<span class="esum">${right}</span></span>
+    ${expandedNotes.has(e.id) && e.note ? `<div class="notebox">${noteHTML(e.note)}<div class="nfoot"><button data-edit="${e.id}">Notiz bearbeiten</button></div></div>` : ''}
     ${expanded.has(e.id) && ck.length ? `<ul class="cklist">${ck.map((c,i)=>`<li><label><input type="checkbox" data-ck="${e.id}|${i}" ${c.d?'checked':''}><span class="${c.d?'d':''}">${esc(c.t)}</span></label></li>`).join('')}</ul>` : ''}
     ${legacy && ms.length ? `<div class="chips">${ms.map(m=>`<span class="chip ${m.counted===false?'off':''} ${m.boss?'boss':''}">${esc(m.name)}: ${fmt(num(m.value))}${m.boss?`<span class="pend">+${m.extra?fmt(num(m.extra)):'?'}</span>`:''}</span>`).join('')}</div>` : ''}
   </li>`;
@@ -1120,7 +1149,7 @@ function renderSide(){
   $('#runPanel').innerHTML = `<div class="panel-h"><h3>Laufend<span class="cnt">${run.length}</span></h3><span class="hint">${nDue?`<b class="warn">${nDue} fällig</b> · `:''}alle Monate</span></div>
     ${run.length ? `<ul class="slist">${run.map(e=>`<li>
       <button class="t" data-edit="${e.id}" title="Bearbeiten">${esc(e.domain||'(ohne Bezeichnung)')}</button>
-      <span class="m">${esc(e.type||'–')} · ${isWait(e) ? `<span class="${isDue(e)?'old':''}">${isDue(e)?'fällig':'wartet'}${e.due?' '+dt(e.due):''}</span>` : `<span class="${e.month<ck?'old':''}">${monthShort(e.month)}</span>`}${e.note?' · '+esc(e.note):''}</span>
+      <span class="m">${esc(e.type||'–')} · ${isWait(e) ? `<span class="${isDue(e)?'old':''}">${isDue(e)?'fällig':'wartet'}${e.due?' '+dt(e.due):''}</span>` : `<span class="${e.month<ck?'old':''}">${monthShort(e.month)}</span>`}${e.note?' · '+esc(noteFirst(e.note)):''}</span>
       <span class="a">${e.month<ck?`<button class="btn icon ghost sm" data-move="${e.id}" title="In ${MONTHS[now.getMonth()]} verschieben" aria-label="In aktuellen Monat verschieben">${ICO.arrow}</button>`:''}<button class="btn icon primary sm" data-toggle="${e.id}" title="Erledigt" aria-label="Als erledigt abhaken">${ICO.check}</button></span>
     </li>`).join('')}</ul>` : '<div class="empty">Nichts offen.</div>'}`;
 
@@ -1197,7 +1226,7 @@ function openHistory(key){
   $('#histList').innerHTML = list.map(e=>{
     const st = e.status||'open';
     return `<li><span class="m">${monthShort(e.month)}</span><span class="badge">${esc(e.type||'–')}</span><span class="st ${st}">${STATUS[st]}${isWait(e)&&e.due?' '+dt(e.due):''}</span>
-      <span class="hint" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(e.note)}">${esc(e.note||'')}${(e.checks||[]).length?` · Checkliste ${(e.checks||[]).filter(c=>c.d).length}/${e.checks.length}`:''}</span>
+      <span class="hint" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(e.note)}">${esc(noteFirst(e.note))}${(e.checks||[]).length?` · Checkliste ${(e.checks||[]).filter(c=>c.d).length}/${e.checks.length}`:''}</span>
       <span class="tnum">${isLegacy(e.month) ? fmt(entrySum(e))+' P' : (e.effort ? hm(num(e.effort))+' h' : '')}${isIpsi(e.url)?` <a class="ipsi" href="${esc(e.url)}" target="_blank" rel="noopener">IPSI</a>`:''}</span>
       <button class="btn ghost sm" data-hedit="${e.id}">Öffnen</button></li>`;
   }).join('');
@@ -1210,6 +1239,7 @@ $('#histNew').onclick = ()=>{ $('#dlgHist').close(); openEntry(null, curKey(), {
 function sideOrListClick(ev){
   const b = ev.target.closest('button'); if (!b) return;
   const d = b.dataset;
+  if (d.note){ expandedNotes.has(d.note) ? expandedNotes.delete(d.note) : expandedNotes.add(d.note); renderList(); return; }
   if (d.hist!==undefined) openHistory(d.hist);
   else if (d.checks){ expanded.has(d.checks) ? expanded.delete(d.checks) : expanded.add(d.checks); renderList(); }
   else if (d.wait) setWait(d.wait);
@@ -1224,7 +1254,11 @@ function sideOrListClick(ev){
   else if (b.id==='addLegacy') openEntry(null, selKey());
   else if (d.t!==undefined){ filt.type = filt.type===d.t ? '' : d.t; renderList(); }
 }
-$('#entries').addEventListener('click', sideOrListClick);
+$('#entries').addEventListener('click', ev=>{
+  const n = ev.target.closest('span[data-note]');
+  if (n){ const id = n.dataset.note; expandedNotes.has(id) ? expandedNotes.delete(id) : expandedNotes.add(id); renderList(); return; }
+  sideOrListClick(ev);
+});
 $('#entries').addEventListener('change', ev=>{
   const v = ev.target.dataset.ck; if (!v) return;
   const [id, i] = v.split('|'), e = findE(id); if (!e) return;
@@ -1299,6 +1333,19 @@ $('#eType').addEventListener('change', ()=>{ if (!editing && !readChecks().lengt
 $('#eStatus').addEventListener('change', syncDue);
 $('#eUrl').addEventListener('change', ev=>{ const { text, url } = parseLinkInput(ev.target.value); if (url){ ev.target.value = url; if (text && !$('#eDomain').value) $('#eDomain').value = text; } });
 $('#eDomain').addEventListener('change', ev=>{ const { text, url } = parseLinkInput(ev.target.value); if (url){ ev.target.value = text; if (!$('#eUrl').value) $('#eUrl').value = url; } });
+function growNote(){ const t = $('#eNote'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, innerHeight*0.5) + 'px'; }
+$('#eNote').addEventListener('input', growNote);
+$('#eNote').addEventListener('keydown', ev=>{
+  if (ev.key!=='Enter' || ev.shiftKey || ev.isComposing) return;
+  const t = ev.target, pos = t.selectionStart, v = t.value;
+  const ls = v.lastIndexOf('\n', pos-1) + 1, line = v.slice(ls, pos);
+  const m = line.match(/^(\s*)([-*•])\s+(.*)$/);
+  if (!m) return;
+  ev.preventDefault();
+  if (!m[3].trim()){ t.setRangeText('', ls, pos, 'end'); }          // leerer Punkt = Liste beenden
+  else t.setRangeText('\n' + m[1] + m[2] + ' ', pos, t.selectionEnd, 'end');
+  growNote();
+});
 function openEntry(e, month, pre={}){
   if (!e && month===undefined) return;
   editing = e ? e.id : null; editingOrig = e || null;
@@ -1307,7 +1354,7 @@ function openEntry(e, month, pre={}){
   $('#eType').value = e?.type || pre.type || '';
   $('#eDomain').value = e?.domain || pre.domain || '';
   $('#eUrl').value = e?.url || pre.url || '';
-  $('#eNote').value = e?.note || pre.note || '';
+  $('#eNote').value = e?.note || pre.note || ''; requestAnimationFrame(growNote);
   $('#eStatus').value = e?.status || 'open';
   $('#eDue').value = e?.due || '';
   $('#ckRows').innerHTML = ''; $('#ckNew').value = '';
