@@ -303,7 +303,11 @@ body:not(.tab-projects) .proj-only{display:none!important}
 .cklist label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
 .cklist input{accent-color:#9aa70a;width:16px;height:16px}
 .cklist .d{color:var(--muted);text-decoration:line-through}
-.ck-row{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-bottom:4px}
+.ck-row{display:grid;grid-template-columns:auto auto 1fr auto;gap:8px;align-items:center;margin-bottom:4px;border-radius:6px}
+.ckH{cursor:grab;color:var(--muted);user-select:none;display:flex;align-items:center;padding:4px 2px;border-radius:4px}
+.ckH:hover{color:var(--ink);background:var(--hover)}
+.ck-row.dragging{opacity:.45}
+.ck-row.dragging .ckT{border-style:dashed}
 .ck-row input[type=text]{border:1px solid var(--line);border-radius:var(--r);padding:5px 8px;background:var(--input);width:100%}
 .ck-row input[type=checkbox]{width:17px;height:17px;accent-color:#9aa70a}
 #ckNew{border:1px dashed var(--line);border-radius:var(--r);padding:5px 8px;background:var(--input);width:100%}
@@ -635,7 +639,7 @@ header{padding:0 24px;min-height:64px;gap:14px;background:var(--card)}
   <div class="field"><label for="eUrl">IPSI-/Projekt-Link</label><input id="eUrl" placeholder="https://ipsi…/project/detailed/…"></div>
   <div class="field"><label for="eNote">Notiz <span style="font-weight:500">· „- “ am Zeilenanfang = Liste, Enter setzt sie fort</span></label><textarea id="eNote" class="note-ta" rows="2" placeholder="Notizen, z. B.&#10;- Ansprechpartner …&#10;- Zugangsdaten liegen bei …"></textarea></div>
   <div id="ckBlock">
-    <div class="ms-head"><strong>Checkliste</strong><button type="button" class="btn ghost sm" id="ckTpl">Vorlage des Typs laden</button></div>
+    <div class="ms-head"><strong>Checkliste <span class="hint" style="font-weight:500">· Reihenfolge per Ziehen am Griff ändern</span></strong><button type="button" class="btn ghost sm" id="ckTpl">Vorlage des Typs laden</button></div>
     <div id="ckRows"></div>
     <input id="ckNew" placeholder="Punkt hinzufügen + Enter">
   </div>
@@ -1319,11 +1323,35 @@ function syncMsBlock(){ $('#msBlock').style.display = isLegacy($('#eMonth').valu
 function syncDue(){ $('#dueWrap').style.display = $('#eStatus').value==='wait' ? '' : 'none'; if ($('#eStatus').value==='wait' && !$('#eDue').value) $('#eDue').value = addWorkdays(3); }
 function addCkRow(c){
   const row = document.createElement('div'); row.className = 'ck-row';
-  row.innerHTML = `<input type="checkbox" class="ckD" ${c.d?'checked':''} aria-label="erledigt"><input type="text" class="ckT" value="${esc(c.t)}"><button type="button" class="btn icon ghost sm ckDel" title="Entfernen" aria-label="Entfernen">×</button>`;
+  row.innerHTML = `<span class="ckH" title="Ziehen zum Sortieren (oder Alt + ↑/↓ im Textfeld)"><svg width="12" height="16" viewBox="0 0 12 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="8" r="1.6"/><circle cx="9" cy="8" r="1.6"/><circle cx="3" cy="13" r="1.6"/><circle cx="9" cy="13" r="1.6"/></svg></span><input type="checkbox" class="ckD" ${c.d?'checked':''} aria-label="erledigt"><input type="text" class="ckT" value="${esc(c.t)}"><button type="button" class="btn icon ghost sm ckDel" title="Entfernen" aria-label="Entfernen">×</button>`;
   $('#ckRows').appendChild(row);
 }
 const readChecks = () => [...document.querySelectorAll('#ckRows .ck-row')].map(r=>({ t: r.querySelector('.ckT').value.trim(), d: r.querySelector('.ckD').checked })).filter(c=>c.t);
 $('#ckRows').addEventListener('click', ev=>{ if (ev.target.classList.contains('ckDel')) ev.target.closest('.ck-row').remove(); });
+/* Checkliste umsortieren: Griff ziehen oder Alt + Pfeiltasten */
+let dragRow = null;
+$('#ckRows').addEventListener('pointerdown', ev=>{ const h = ev.target.closest('.ckH'); if (h) h.parentElement.draggable = true; });
+$('#ckRows').addEventListener('pointerup', ev=>{ if (!dragRow){ const r = ev.target.closest('.ck-row'); if (r) r.draggable = false; } });
+$('#ckRows').addEventListener('dragstart', ev=>{
+  dragRow = ev.target.closest('.ck-row'); if (!dragRow) return;
+  dragRow.classList.add('dragging'); ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', '');
+});
+$('#ckRows').addEventListener('dragover', ev=>{
+  if (!dragRow) return; ev.preventDefault();
+  const over = ev.target.closest('.ck-row'); if (!over || over===dragRow) return;
+  const r = over.getBoundingClientRect();
+  over.parentNode.insertBefore(dragRow, ev.clientY < r.top + r.height/2 ? over : over.nextSibling);
+});
+$('#ckRows').addEventListener('drop', ev=> ev.preventDefault());
+$('#ckRows').addEventListener('dragend', ()=>{ if (dragRow){ dragRow.classList.remove('dragging'); dragRow.draggable = false; dragRow = null; } });
+$('#ckRows').addEventListener('keydown', ev=>{
+  if (!ev.altKey || (ev.key!=='ArrowUp' && ev.key!=='ArrowDown')) return;
+  const row = ev.target.closest('.ck-row'); if (!row) return;
+  ev.preventDefault();
+  if (ev.key==='ArrowUp' && row.previousElementSibling) row.parentNode.insertBefore(row, row.previousElementSibling);
+  if (ev.key==='ArrowDown' && row.nextElementSibling) row.parentNode.insertBefore(row.nextElementSibling, row);
+  ev.target.focus();
+});
 $('#ckNew').addEventListener('keydown', ev=>{ if (ev.key==='Enter'){ ev.preventDefault(); const v = ev.target.value.trim(); if (v){ addCkRow({t:v,d:false}); ev.target.value=''; } } });
 $('#ckTpl').onclick = ()=>{
   const tpl = tplFor($('#eType').value); if (!tpl.length){ toast(`Für „${esc($('#eType').value||'–')}“ gibt es keine Vorlage (Einstellungen).`, [], 4000); return; }
