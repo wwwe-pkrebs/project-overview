@@ -83,7 +83,7 @@ header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px
 kbd{font:700 11px var(--f-ui);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--muted)}
 
 main{padding:20px 24px 56px;max-width:1600px;margin:0 auto}
-body:not(.tab-projects) #viewProjects, body:not(.tab-hours) #viewHours, body:not(.tab-stats) #viewStats{display:none}
+body:not(.tab-projects) #viewProjects, body:not(.tab-hours) #viewHours, body:not(.tab-stats) #viewStats, body:not(.tab-mig) #viewMig{display:none}
 body:not(.tab-projects) .proj-only{display:none!important}
 
 /* ---------- Jahres-Streifen ---------- */
@@ -341,6 +341,72 @@ body:not(.tab-projects) .proj-only{display:none!important}
 .notebox .nfoot button{border:none;background:none;padding:0;color:var(--muted);font-size:12.5px;font-weight:700;text-decoration:underline}
 .edomain .note{cursor:pointer}
 
+/* ---------- Mail & Domain ---------- */
+.tcnt{background:var(--warn);color:#fff;border-radius:9px;font-size:11px;font-weight:700;padding:0 6px;margin-left:6px;line-height:17px}
+.mig{display:grid;grid-template-columns:380px minmax(0,1fr);gap:16px;align-items:start}
+.mig-side{position:sticky;top:80px;max-height:calc(100vh - 100px);display:flex;flex-direction:column}
+.mig-add{grid-template-columns:minmax(0,1fr) auto}
+.mig-add select{grid-column:1/-1}
+.mig-side .toolbar{flex-direction:column;align-items:stretch}
+.mig-side .seg{flex-wrap:wrap}
+.mig-side .seg button{flex:1}
+.mcards{list-style:none;margin:0;padding:6px;overflow-y:auto;flex:1}
+.mcard{width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.mcard:hover{background:var(--hover)}
+.mcard.sel{background:var(--accent-soft);border-color:var(--gruen)}
+.mc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mc-top b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-bar{height:5px;background:var(--track);border-radius:3px;overflow:hidden;display:block}
+.mc-bar i{display:block;height:100%;background:var(--bar-ok);border-radius:3px}
+.mc-meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.mc-meta .wait{margin-left:0}
+.mcard.done .mc-top b{color:var(--muted);text-decoration:line-through}
+.mig-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.mig-head h2{font:900 26px/1.1 var(--f-display);letter-spacing:-.02em;display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}
+.mig-head h2::before{content:"";width:7px;height:22px;background:var(--gruen);transform:skewX(-16deg);flex:none}
+.mig-head select{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:var(--input);font-weight:700}
+.mig-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.mig-body > section{padding:16px 20px;border-bottom:1px solid var(--line);min-width:0}
+.mig-body > section + section{border-left:1px solid var(--line)}
+.mig-body > section.full{grid-column:1/-1;border-left:none}
+.mig-body h3{font:700 13px var(--f-ui);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mf label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.mf input{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 9px;background:var(--input)}
+.qlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.qlinks a{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:5px;padding:2px 8px;color:var(--ink2)}
+.qlinks a:hover{border-color:var(--ink);text-decoration:none;color:var(--ink)}
+.kbox{border-radius:8px;padding:12px 14px;margin-bottom:12px}
+.kbox.alert{background:var(--warn-bg);border:1px solid var(--warn)}
+.kbox.alert b.t{color:var(--warn)}
+.kbox.wait{background:var(--soft);border:1px dashed var(--muted)}
+.kbox.ok{background:var(--accent-soft)}
+.kbox .row{margin-top:8px}
+.klog{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px;max-height:170px;overflow-y:auto}
+.klog li{padding:4px 0;border-top:1px solid var(--line2);display:flex;gap:10px}
+.klog li span{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.kadd{display:flex;gap:6px;margin-top:8px}
+.kadd input{flex:1;border:1px solid var(--line);border-radius:6px;padding:5px 9px;background:var(--input)}
+.mitems{display:flex;flex-direction:column;gap:5px}
+.mi{display:grid;grid-template-columns:auto 118px minmax(140px,1.3fr) minmax(150px,1fr) minmax(120px,1fr) auto;gap:6px;align-items:center;padding:4px 6px;border-radius:7px}
+.mi:hover{background:var(--hover)}
+.mi input[type=text],.mi select{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:var(--input);min-width:0;font-size:14px}
+.mi input[type=checkbox]{width:18px;height:18px;accent-color:#9aa70a}
+.mi.done input[data-mi=name]{text-decoration:line-through;color:var(--muted)}
+.mi.problem{background:var(--warn-bg)}
+.mi.problem select[data-mi=issue]{border-color:var(--warn);color:var(--warn);font-weight:700}
+.mi-head{display:grid;grid-template-columns:auto 118px minmax(140px,1.3fr) minmax(150px,1fr) minmax(120px,1fr) auto;gap:6px;padding:0 6px 2px;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.mi-head span:first-child{width:18px}
+.miadd{display:flex;gap:8px;margin-top:10px;align-items:flex-start}
+.miadd textarea{flex:1;min-height:40px;border:1px dashed var(--line);border-radius:6px;padding:7px 9px;background:var(--input);resize:vertical;font:500 14px/1.45 var(--f-ui)}
+.mig .note-ta{width:100%;min-height:80px;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--input);resize:vertical;font:500 14.5px/1.5 var(--f-ui)}
+.mchk{display:flex;flex-direction:column;gap:3px}
+.mchk label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.mchk input{width:16px;height:16px;accent-color:#9aa70a}
+.mchk .d{color:var(--muted);text-decoration:line-through}
+.privacy{font-size:12.5px;color:var(--muted);margin-top:8px}
+@media (max-width:1250px){.mig{grid-template-columns:1fr}.mig-side{position:static;max-height:none}.mcards{max-height:320px}.mig-body{grid-template-columns:1fr}.mig-body > section + section{border-left:none}.mi,.mi-head{grid-template-columns:auto 100px 1fr 1fr auto}.mi input[data-mi=note]{grid-column:2/-2}.mi-head span:nth-child(5){display:none}}
+
 /* ---------- Gate (Speicherdatei verbinden) ---------- */
 #gate{position:fixed;inset:0;z-index:50;background:var(--backdrop);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
 .gate-card{background:var(--card);border:1px solid var(--line);border-radius:10px;max-width:480px;width:100%;padding:26px 28px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -538,7 +604,7 @@ header{padding:0 24px;min-height:64px;gap:14px;background:var(--card)}
 
 <header>
   <div class="brand"><i></i><h1>Projekt-Übersicht</h1></div>
-  <div class="vtabs" role="tablist"><button class="vtab active" data-tab="projects">Projekte</button><button class="vtab" data-tab="hours">Stunden</button><button class="vtab" data-tab="stats">Auswertung</button></div>
+  <div class="vtabs" role="tablist"><button class="vtab active" data-tab="projects">Projekte</button><button class="vtab" data-tab="hours">Stunden</button><button class="vtab" data-tab="mig">Mail &amp; Domain<span class="tcnt" id="migBadge" hidden></span></button><button class="vtab" data-tab="stats">Auswertung</button></div>
   <div class="spacer"></div>
   <button class="btn ghost" id="btnInstall" hidden title="Als eigenes Fenster installieren – startet ohne Browser-Tab">Als App installieren</button>
   <button class="btn ghost" id="btnFile" title="Speicherdatei"><span class="dot" id="fileDot"></span><span id="fileLabel">Speicherdatei</span></button>
@@ -610,6 +676,26 @@ header{padding:0 24px;min-height:64px;gap:14px;background:var(--card)}
     <div class="stbl-wrap"><table class="stbl" id="sTable"></table></div>
   </section>
 </div>
+
+<!-- ================= MAIL & DOMAIN ================= -->
+<div id="viewMig">
+  <div class="mig">
+    <aside class="panel mig-side">
+      <div class="panel-h"><h2>mail &amp; domain</h2><span class="hint" id="migCount"></span></div>
+      <form class="qadd mig-add" id="migAdd" autocomplete="off">
+        <select name="t" aria-label="Typ"></select>
+        <input name="d" placeholder="Neue Domain + Enter (IPSI-Link geht mit)" aria-label="Domain">
+        <button class="btn primary">Anlegen</button>
+      </form>
+      <div class="toolbar">
+        <div class="seg" id="migF"><button data-f="open" class="on">Offen</button><button data-f="contact">Kontaktieren</button><button data-f="wait">Wartet</button><button data-f="done">Erledigt</button><button data-f="all">Alle</button></div>
+        <input type="search" id="migQ" placeholder="Suchen …">
+      </div>
+      <ul class="mcards" id="migCards"></ul>
+    </aside>
+    <section id="migDetail"></section>
+  </div>
+</div>
 </main>
 
 <div id="tip" hidden></div>
@@ -663,6 +749,18 @@ header{padding:0 24px;min-height:64px;gap:14px;background:var(--card)}
   <div class="dlg-foot"><button class="btn primary" id="histNew">+ Neues Projekt für diese Domain</button><button class="btn ghost" id="histClose">Schließen</button></div>
 </div></dialog>
 
+<!-- Mail an Kunden -->
+<dialog id="dlgMail" class="wide"><div class="dlg">
+  <h3>Mail an den Kunden</h3>
+  <div class="grid2">
+    <div class="field"><label for="mTo">An</label><input id="mTo" placeholder="kunde@beispiel.de"></div>
+    <div class="field"><label for="mSub">Betreff</label><input id="mSub"></div>
+  </div>
+  <div class="field"><label for="mBody">Text – vor dem Senden kurz prüfen</label><textarea id="mBody" style="min-height:330px;font:500 15px/1.55 var(--f-ui)"></textarea></div>
+  <div class="dlg-foot"><span class="hint">Vorlagen änderst du in den Einstellungen.</span>
+    <div class="row"><button class="btn ghost" id="mClose">Schließen</button><button class="btn ghost" id="mCopy">Text kopieren</button><button class="btn ghost" id="mOpen">Im Mailprogramm öffnen</button><button class="btn primary" id="mDone">Als kontaktiert markieren</button></div></div>
+</div></dialog>
+
 <!-- Freie Tage -->
 <dialog id="dlgDays"><div class="dlg">
   <h3 id="daysTitle">Feier-/Urlaubstage</h3>
@@ -700,6 +798,17 @@ header{padding:0 24px;min-height:64px;gap:14px;background:var(--card)}
 
   <h4>Checklisten-Vorlagen je Typ</h4>
   <div class="field"><label for="sTpl">Eine Zeile pro Typ: „Typ: Punkt; Punkt; …“ – wird beim Anlegen eines Projekts dieses Typs übernommen</label><textarea id="sTpl" style="min-height:130px"></textarea></div>
+
+  <h4>Mail &amp; Domain</h4>
+  <div class="grid2">
+    <div class="field"><label for="sMigTypes">Typen im Reiter „Mail &amp; Domain“</label><input id="sMigTypes"></div>
+    <div class="field"><label for="sSig">Signatur für Kunden-Mails</label><input id="sSig"></div>
+  </div>
+  <div class="grid2">
+    <div class="field"><label for="sTplMS">Mail-Vorlage Mailsicherung (1. Zeile = Betreff)</label><textarea id="sTplMS" style="min-height:200px"></textarea></div>
+    <div class="field"><label for="sTplDT">Mail-Vorlage Domaintransfer (1. Zeile = Betreff)</label><textarea id="sTplDT" style="min-height:200px"></textarea></div>
+  </div>
+  <p class="hint" style="margin-top:0">Platzhalter: {name} Ansprechpartner · {domain} · {liste} fehlende Angaben · {provider} alter Anbieter · {signatur}</p>
 
   <h4>IPSI-Brücke</h4>
   <p class="hint" style="margin-top:0">Den Knopf unten in die Lesezeichenleiste ziehen. Auf einer IPSI-Projektseite anklicken: Die Übersicht öffnet „Neues Projekt“ mit Link, Domain und – wenn erkennbar – Typ. Tipp: Vorher die Domain auf der Seite markieren, dann wird genau die übernommen. Funktioniert mit der GitHub-Adresse, nicht mit der lokalen Datei.</p>
@@ -810,6 +919,9 @@ function normalize(d){
   r.settings = Object.assign(defaults().settings, d.settings);
   r.settings.bonus2 = Object.assign(defaults().settings.bonus2, d.settings?.bonus2);
   if (!r.settings.templates) r.settings.templates = defaults().settings.templates;
+  if (!r.settings.migTypes) r.settings.migTypes = ['Mailsicherung','Domaintransfer'];
+  if (r.settings.mailSig == null) r.settings.mailSig = 'Ihr wwwe-Team';
+  if (!r.settings.mailTpl) r.settings.mailTpl = MAIL_TPL_DEFAULT();
   r.hset = Object.assign(defaults().hset, d.hset);
   r.hours = d.hours || {};
   r.months = d.months || {};
@@ -986,6 +1098,7 @@ const ICO = {
   ext:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   link:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
   note:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+  mail:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
   arrow:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 };
 
@@ -1008,6 +1121,8 @@ function render(){
   $('#typeList').innerHTML = typesAll().map(t=>`<option value="${esc(t)}">`).join('');
   if (document.body.classList.contains('tab-hours')) renderHours();
   if (document.body.classList.contains('tab-stats')) renderStats();
+  if (document.body.classList.contains('tab-mig')) renderMig();
+  renderMigBadge();
 }
 
 function renderStrip(){
@@ -1132,14 +1247,14 @@ function entryHTML(e, legacy){
   return `<li class="entry ${legacy && ms.some(m=>m.boss)?'hasboss':''} ${done?'done':''} ${canc?'cancelled':''} ${wait?'waiting':''}">
     <button class="stbtn" data-toggle="${e.id}" title="${done||canc?'Wieder auf laufend setzen':'Erledigt'}" aria-label="${done||canc?'Wieder auf laufend setzen':'Als erledigt abhaken'}">${canc?ICO.x:''}${done?ICO.check:''}</button>
     <span class="badge" title="${esc(e.type||'')}">${esc(e.type||'–')}</span>
-    <span class="edomain">${key?`<button class="dom" data-hist="${esc(key)}" title="Kundenhistorie anzeigen">${esc(e.domain)}</button>`:`<span>${esc(e.domain||'(ohne Bezeichnung)')}</span>`}${site?`<a class="ext" href="${esc(site)}" target="_blank" rel="noopener" title="Website öffnen" aria-label="Website öffnen">${ICO.ext}</a>`:''}${ip?`<a class="ipsi" href="${esc(ip)}" target="_blank" rel="noopener" title="In IPSI öffnen">IPSI${ipsiId(ip)?' '+ipsiId(ip):''}</a>`:''}${other?`<a class="ext" href="${esc(other)}" target="_blank" rel="noopener" title="${esc(other)}">${ICO.link}</a>`:''}${wait?`<span class="wait ${isDue(e)?'due':''}">${isDue(e)?'fällig':'wartet'}${e.due?' · '+dt(e.due):''}</span>`:''}${e.note?`<span class="note" data-note="${e.id}" title="Notiz anzeigen">${esc(noteFirst(e.note))}</span>`:''}</span>
+    <span class="edomain">${key?`<button class="dom" data-hist="${esc(key)}" title="Kundenhistorie anzeigen">${esc(e.domain)}</button>`:`<span>${esc(e.domain||'(ohne Bezeichnung)')}</span>`}${site?`<a class="ext" href="${esc(site)}" target="_blank" rel="noopener" title="Website öffnen" aria-label="Website öffnen">${ICO.ext}</a>`:''}${ip?`<a class="ipsi" href="${esc(ip)}" target="_blank" rel="noopener" title="In IPSI öffnen">IPSI${ipsiId(ip)?' '+ipsiId(ip):''}</a>`:''}${other?`<a class="ext" href="${esc(other)}" target="_blank" rel="noopener" title="${esc(other)}">${ICO.link}</a>`:''}${needsContact(e)?`<span class="wait due">Kunde kontaktieren</span>`:''}${wait?`<span class="wait ${isDue(e)?'due':''}">${isDue(e)?'fällig':'wartet'}${e.due?' · '+dt(e.due):''}</span>`:''}${e.note?`<span class="note" data-note="${e.id}" title="Notiz anzeigen">${esc(noteFirst(e.note))}</span>`:''}</span>
     <span class="eright"><span class="eact">
       <button data-edit="${e.id}" title="Bearbeiten" aria-label="Bearbeiten">${ICO.edit}</button>
       ${isOpen(e)?`<button data-wait="${e.id}" title="${wait?'Nicht mehr warten (laufend)':'Wartet auf Kunde'}" aria-label="${wait?'Nicht mehr warten':'Wartet auf Kunde'}">${wait?ICO.play:ICO.clock}</button>`:''}
       <button data-copy="${e.id}" title="In Folgemonat kopieren" aria-label="In Folgemonat kopieren">${ICO.next}</button>
       <button data-cancel="${e.id}" title="${canc?'Fortsetzen':'Abbrechen'}" aria-label="${canc?'Fortsetzen':'Abbrechen'}">${canc?ICO.undo:ICO.ban}</button>
       <button class="del" data-del="${e.id}" title="Löschen" aria-label="Löschen">${ICO.trash}</button>
-    </span>${e.note && noteIsLong(e.note)?`<button class="nbtn" data-note="${e.id}" title="Notiz ${expandedNotes.has(e.id)?'zuklappen':'anzeigen'}" aria-expanded="${expandedNotes.has(e.id)}">${ICO.note}${String(e.note).split('\n').filter(x=>x.trim()).length>1?String(e.note).split('\n').filter(x=>x.trim()).length:''}</button>`:''}${ck.length?`<button class="ck ${nck===ck.length?'all':''}" data-checks="${e.id}" title="Checkliste" aria-expanded="${expanded.has(e.id)}">${nck}/${ck.length}</button>`:''}<span class="esum">${right}</span></span>
+    </span>${e.mig && e.mig.items.length?`<button class="ck ${migDone(e)===e.mig.items.length?'all':''}" data-migopen="${e.id}" title="Im Reiter Mail &amp; Domain öffnen">${ICO.mail} ${migDone(e)}/${e.mig.items.length}</button>`:''}${e.note && noteIsLong(e.note)?`<button class="nbtn" data-note="${e.id}" title="Notiz ${expandedNotes.has(e.id)?'zuklappen':'anzeigen'}" aria-expanded="${expandedNotes.has(e.id)}">${ICO.note}${String(e.note).split('\n').filter(x=>x.trim()).length>1?String(e.note).split('\n').filter(x=>x.trim()).length:''}</button>`:''}${ck.length?`<button class="ck ${nck===ck.length?'all':''}" data-checks="${e.id}" title="Checkliste" aria-expanded="${expanded.has(e.id)}">${nck}/${ck.length}</button>`:''}<span class="esum">${right}</span></span>
     ${expandedNotes.has(e.id) && e.note ? `<div class="notebox">${noteHTML(e.note)}<div class="nfoot"><button data-edit="${e.id}">Notiz bearbeiten</button></div></div>` : ''}
     ${expanded.has(e.id) && ck.length ? `<ul class="cklist">${ck.map((c,i)=>`<li><label><input type="checkbox" data-ck="${e.id}|${i}" ${c.d?'checked':''}><span class="${c.d?'d':''}">${esc(c.t)}</span></label></li>`).join('')}</ul>` : ''}
     ${legacy && ms.length ? `<div class="chips">${ms.map(m=>`<span class="chip ${m.counted===false?'off':''} ${m.boss?'boss':''}">${esc(m.name)}: ${fmt(num(m.value))}${m.boss?`<span class="pend">+${m.extra?fmt(num(m.extra)):'?'}</span>`:''}</span>`).join('')}</div>` : ''}
@@ -1243,6 +1358,7 @@ $('#histNew').onclick = ()=>{ $('#dlgHist').close(); openEntry(null, curKey(), {
 function sideOrListClick(ev){
   const b = ev.target.closest('button'); if (!b) return;
   const d = b.dataset;
+  if (d.migopen){ migSel = d.migopen; setTab('mig'); return; }
   if (d.note){ expandedNotes.has(d.note) ? expandedNotes.delete(d.note) : expandedNotes.add(d.note); renderList(); return; }
   if (d.hist!==undefined) openHistory(d.hist);
   else if (d.checks){ expanded.has(d.checks) ? expanded.delete(d.checks) : expanded.add(d.checks); renderList(); }
@@ -1542,6 +1658,10 @@ $('#btnSettings').onclick = ()=>{
   $('#sDefTarget').value = fmt(s.defaultTarget||0);
   $('#sBonusM').value = tiersTxt(s.bonusMonth);
   $('#sBonusQ').value = tiersTxt(s.bonusQuarter);
+  $('#sMigTypes').value = (s.migTypes||[]).join(', ');
+  $('#sSig').value = s.mailSig || '';
+  $('#sTplMS').value = (s.mailTpl.Mailsicherung.subject||'') + '\n' + (s.mailTpl.Mailsicherung.body||'');
+  $('#sTplDT').value = (s.mailTpl.Domaintransfer.subject||'') + '\n' + (s.mailTpl.Domaintransfer.body||'');
   $('#sTpl').value = Object.entries(s.templates||{}).map(([t,items])=>`${t}: ${items.join('; ')}`).join('\n');
   $('#bmLink').href = bookmarklet();
   renderSnaps(); renderBDir();
@@ -1562,6 +1682,10 @@ $('#sSave').onclick = ()=>{
   s.defaultTarget = num($('#sDefTarget').value);
   s.bonusMonth = parseTiers($('#sBonusM').value);
   s.bonusQuarter = parseTiers($('#sBonusQ').value);
+  s.migTypes = split($('#sMigTypes').value);
+  s.mailSig = $('#sSig').value.trim();
+  const tplSplit = v => { const i = v.indexOf('\n'); return i<0 ? { subject:v.trim(), body:'' } : { subject:v.slice(0,i).trim(), body:v.slice(i+1) }; };
+  s.mailTpl = { Mailsicherung: tplSplit($('#sTplMS').value), Domaintransfer: tplSplit($('#sTplDT').value) };
   s.templates = Object.fromEntries($('#sTpl').value.split('\n').map(l=>{ const i = l.indexOf(':'); return i>0 ? [l.slice(0,i).trim(), l.slice(i+1).split(';').map(x=>x.trim()).filter(Boolean)] : null; }).filter(x=>x && x[0] && x[1].length));
   save(); $('#dlgSettings').close(); render();
 };
@@ -2183,19 +2307,259 @@ document.addEventListener('mouseover', ev=>{
   tip.style.top = Math.max(8, r.top - tip.offsetHeight - 6) + 'px';
 });
 
+/* ---------- Mail & Domain ---------- */
+function MAIL_TPL_DEFAULT(){ return {
+  Mailsicherung:{ subject:'Ihr E-Mail-Umzug für {domain} – uns fehlen noch Angaben',
+    body:'Guten Tag {name},\n\nwir sind gerade dabei, Ihre E-Mail-Postfächer für {domain} zu uns umzuziehen. Damit alles reibungslos klappt, fehlen uns noch folgende Angaben:\n\n{liste}\n\nSie können uns die Angaben gern telefonisch durchgeben oder auf dem gewohnten Weg zukommen lassen. Sobald alles da ist, schließen wir den Umzug ab.\n\nVielen Dank und freundliche Grüße\n{signatur}' },
+  Domaintransfer:{ subject:'Ihr Domain-Umzug für {domain} – uns fehlen noch Angaben',
+    body:'Guten Tag {name},\n\nfür den Umzug Ihrer Domain {domain} zu uns fehlen uns noch folgende Angaben:\n\n{liste}\n\nDen Auth-Code (auch Transfer-Code genannt) erhalten Sie bei Ihrem bisherigen Anbieter{provider} – meist im Kundenbereich oder auf Nachfrage beim Support.\n\nSie können uns die Angaben gern telefonisch durchgeben oder auf dem gewohnten Weg zukommen lassen.\n\nVielen Dank und freundliche Grüße\n{signatur}' } }; }
+const MI_KIND = { mailbox:'Postfach', domain:'Domain', other:'Sonstiges' };
+const MI_ISSUES = { mailbox:['Passwort fehlt','Passwort falsch','Postfach voll','Zugang gesperrt'],
+  domain:['Auth-Code fehlt','Auth-Code falsch/abgelaufen','Transfer-Sperre aktiv','Zustimmung Inhaber fehlt'],
+  other:['Zugangsdaten Provider fehlen','Information fehlt'] };
+let migSel = null, migFilter = 'open', migQ = '';
+const isMigEntry = e => (data.settings.migTypes||[]).some(t=>t.toLowerCase()===String(e.type||'').toLowerCase()) || !!(e.mig && e.mig.items && e.mig.items.length);
+function ensureMig(e){ if (!e.mig) e.mig = { items:[], contact:{ name:'', email:'', phone:'' }, provider:'', date:'', log:[], problemAt:0, lastContact:0 }; return e.mig; }
+const migDone = e => (e.mig?.items||[]).filter(i=>i.done).length;
+const migProblems = e => (e.mig?.items||[]).filter(i=>i.issue && !i.done);
+function needsContact(e){
+  if (!e.mig || e.status==='done' || e.status==='cancelled') return false;
+  const p = migProblems(e); return p.length>0 && (e.mig.lastContact||0) < (e.mig.problemAt||0);
+}
+const kindFor = (type, name) => /@/.test(name||'') ? 'mailbox' : /domain/i.test(type||'') ? 'domain' : (/\./.test(name||'') && !/@/.test(name||'') && /domain/i.test(type||'')) ? 'domain' : 'mailbox';
+const fmtTs = ts => new Date(ts).toLocaleString('de-DE',{ day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+
+function renderMigBadge(){
+  const n = data.entries.filter(e=>isMigEntry(e) && needsContact(e)).length, b = $('#migBadge');
+  if (!b) return; b.hidden = !n; b.textContent = n; b.title = `${n} × Kunde kontaktieren`;
+}
+function migList(){
+  const rank = e => needsContact(e) ? 0 : isDue(e) ? 1 : (e.status||'open')==='open' ? 2 : isWait(e) ? 3 : 4;
+  let list = data.entries.filter(isMigEntry);
+  const f = migFilter;
+  if (f==='open') list = list.filter(isOpen);
+  else if (f==='contact') list = list.filter(needsContact);
+  else if (f==='wait') list = list.filter(isWait);
+  else if (f==='done') list = list.filter(e=>e.status==='done'||e.status==='cancelled');
+  if (migQ) list = list.filter(e=>[e.domain, e.note, e.type, e.mig?.contact?.name, e.mig?.contact?.email, ...(e.mig?.items||[]).map(i=>i.name)].join(' ').toLowerCase().includes(migQ));
+  return list.sort((a,b)=> rank(a)-rank(b) || (b.month.localeCompare(a.month)) || (a.domain||'').localeCompare(b.domain||''));
+}
+function renderMig(){
+  const types = data.settings.migTypes.length ? data.settings.migTypes : ['Mailsicherung','Domaintransfer'];
+  const sel = $('#migAdd select'); const cur = sel.value;
+  sel.innerHTML = types.map(t=>`<option ${t===cur?'selected':''}>${esc(t)}</option>`).join('');
+  document.querySelectorAll('#migF button').forEach(b=>b.classList.toggle('on', b.dataset.f===migFilter));
+  const list = migList();
+  const all = data.entries.filter(isMigEntry);
+  const nC = all.filter(needsContact).length;
+  $('#migCount').innerHTML = `${all.filter(isOpen).length} offen${nC?` · <b class="warn">${nC} kontaktieren</b>`:''}`;
+  if (!migSel || !findE(migSel) || !isMigEntry(findE(migSel))) migSel = list[0]?.id || null;
+  $('#migCards').innerHTML = list.length ? list.map(e=>{
+    const tot = e.mig?.items?.length || 0, dn = migDone(e), pr = migProblems(e).length;
+    const done = e.status==='done' || e.status==='cancelled';
+    return `<li><button class="mcard ${e.id===migSel?'sel':''} ${done?'done':''}" data-msel="${e.id}">
+      <span class="mc-top"><b>${esc(e.domain||'(ohne Domain)')}</b><span class="badge">${esc(e.type||'–')}</span></span>
+      ${tot?`<span class="mc-bar"><i style="width:${dn/tot*100}%"></i></span>`:''}
+      <span class="mc-meta">${tot?`<span>${dn}/${tot} erledigt</span>`:'<span>noch keine Einträge</span>'}
+        ${pr?`<span class="warn">${pr} Problem${pr>1?'e':''}</span>`:''}
+        ${needsContact(e)?'<span class="wait due">Kunde kontaktieren</span>':''}
+        ${isWait(e)?`<span class="wait ${isDue(e)?'due':''}">${isDue(e)?'fällig':'wartet'}${e.due?' · '+dt(e.due):''}</span>`:''}
+        ${e.mig?.date?`<span>Termin ${dt(e.mig.date)}</span>`:''}
+        ${done?`<span>${STATUS[e.status]}</span>`:''}
+        <span>${monthShort(e.month)}</span></span></button></li>`;
+  }).join('') : `<li class="empty">${all.length ? 'Nichts in diesem Filter.' : 'Noch keine Mailsicherungen oder Domaintransfers – oben einfach eine Domain eintippen.'}</li>`;
+  renderMigDetail();
+}
+function renderMigDetail(){
+  const e = migSel && findE(migSel);
+  if (!e){ $('#migDetail').innerHTML = `<div class="panel"><div class="empty" style="padding:60px 20px">Links ein Projekt wählen oder oben neu anlegen.</div></div>`; return; }
+  const m = ensureMig(e), dom = domKey(e.domain), ip = isIpsi(e.url) ? e.url : '';
+  const probs = migProblems(e), nc = needsContact(e), dn = migDone(e), tot = m.items.length;
+  let kbox;
+  if (nc) kbox = `<div class="kbox alert"><b class="t">Kunde muss kontaktiert werden</b> – ${probs.length} offene${probs.length>1?'':'r'} Punkt${probs.length>1?'e':''}:
+      <div class="hint" style="color:var(--ink2);margin-top:4px">${probs.map(i=>`${esc(i.name||MI_KIND[i.kind])}: <b>${esc(i.issue)}</b>`).join(' · ')}</div>
+      <div class="row"><button class="btn primary sm" data-mact="mail">Mail-Vorlage erstellen</button><button class="btn ghost sm" data-mact="contacted">Als kontaktiert markieren</button></div></div>`;
+  else if (isWait(e)) kbox = `<div class="kbox wait"><b>Wartet auf Kunde</b>${m.lastContact?` · kontaktiert ${fmtTs(m.lastContact)}`:''}${e.due?` · Wiedervorlage <b class="${isDue(e)?'warn':''}">${dt(e.due)}</b>`:''}
+      <div class="row"><button class="btn ghost sm" data-mact="resume">Kunde hat geantwortet</button>${probs.length?'<button class="btn ghost sm" data-mact="mail">Erinnerung schreiben</button>':''}</div></div>`;
+  else if (probs.length) kbox = `<div class="kbox wait"><b>${probs.length} offene${probs.length>1?'':'r'} Punkt${probs.length>1?'e':''}</b> – Kunde wurde schon kontaktiert.<div class="row"><button class="btn ghost sm" data-mact="mail">Erneut schreiben</button></div></div>`;
+  else kbox = `<div class="kbox ok"><b>Alles da</b> – keine offenen Probleme.</div>`;
+
+  const issueOpts = i => `<option value="">– kein Problem –</option>${[...(MI_ISSUES[i.kind]||[]), 'Sonstiges'].map(x=>`<option ${x===i.issue?'selected':''}>${esc(x)}</option>`).join('')}${i.issue && ![...(MI_ISSUES[i.kind]||[]),'Sonstiges'].includes(i.issue)?`<option selected>${esc(i.issue)}</option>`:''}`;
+  const items = m.items.map((i,ix)=>`<div class="mi ${i.done?'done':''} ${i.issue&&!i.done?'problem':''}">
+      <input type="checkbox" data-mi="done" data-i="${ix}" ${i.done?'checked':''} aria-label="erledigt">
+      <select data-mi="kind" data-i="${ix}" aria-label="Art">${Object.entries(MI_KIND).map(([k,v])=>`<option value="${k}" ${k===i.kind?'selected':''}>${v}</option>`).join('')}</select>
+      <input type="text" data-mi="name" data-i="${ix}" value="${esc(i.name)}" aria-label="Postfach oder Domain">
+      <select data-mi="issue" data-i="${ix}" aria-label="Problem">${issueOpts(i)}</select>
+      <input type="text" data-mi="note" data-i="${ix}" value="${esc(i.note||'')}" placeholder="Notiz" aria-label="Notiz">
+      <button class="btn icon ghost sm" data-mi="del" data-i="${ix}" title="Entfernen" aria-label="Entfernen">×</button></div>`).join('');
+  const ck = e.checks || [];
+  $('#migDetail').innerHTML = `<div class="panel">
+    <div class="mig-head">
+      <h2>${esc(e.domain||'(ohne Domain)')}</h2>
+      <div class="row">
+        <span class="badge">${esc(e.type||'–')}</span><span class="hint">${monthShort(e.month)}</span>
+        ${ip?`<a class="ipsi" href="${esc(ip)}" target="_blank" rel="noopener">IPSI${ipsiId(ip)?' '+ipsiId(ip):''}</a>`:''}
+        <select data-mf="status" aria-label="Status">${Object.entries({open:'Laufend', wait:'Wartet auf Kunde', done:'Erledigt', cancelled:'Abgebrochen'}).map(([k,v])=>`<option value="${k}" ${k===(e.status||'open')?'selected':''}>${v}</option>`).join('')}</select>
+        <button class="btn ghost sm" data-mact="edit">Bearbeiten</button>
+        <button class="btn ghost sm" data-mact="hist">Kundenhistorie</button>
+      </div>
+    </div>
+    <div class="mig-body">
+      <section>
+        <h3>Kontakt &amp; Eckdaten</h3>
+        <div class="mf">
+          <div><label for="mfN">Ansprechpartner</label><input id="mfN" data-mf="contact.name" value="${esc(m.contact.name)}" placeholder="z. B. Herr Lewinski"></div>
+          <div><label for="mfE">E-Mail</label><input id="mfE" data-mf="contact.email" value="${esc(m.contact.email)}" placeholder="kunde@…"></div>
+          <div><label for="mfP">Telefon</label><input id="mfP" data-mf="contact.phone" value="${esc(m.contact.phone)}"></div>
+          <div><label for="mfV">Alter Anbieter</label><input id="mfV" data-mf="provider" value="${esc(m.provider)}" placeholder="z. B. Strato, IONOS …"></div>
+          <div><label for="mfD">Umstellungstermin (DNS/MX)</label><input id="mfD" type="date" data-mf="date" value="${esc(m.date||'')}"></div>
+          <div><label for="mfA">Aufwand</label><input id="mfA" data-mf="effort" value="${e.effort?hm(num(e.effort)):''}" placeholder="h:mm"></div>
+        </div>
+        ${dom?`<div class="qlinks">${webUrl(dom)?`<a href="${esc(webUrl(dom))}" target="_blank" rel="noopener">Website ↗</a>`:''}
+          <a href="https://mxtoolbox.com/SuperTool.aspx?action=mx%3a${encodeURIComponent(dom)}" target="_blank" rel="noopener">MX prüfen ↗</a>
+          <a href="https://dnschecker.org/all-dns-records-of-domain.php?query=${encodeURIComponent(dom)}" target="_blank" rel="noopener">DNS-Einträge ↗</a>
+          <a href="https://www.whois.com/whois/${encodeURIComponent(dom)}" target="_blank" rel="noopener">WHOIS ↗</a></div>`:''}
+      </section>
+      <section>
+        <h3>Kundenkontakt</h3>
+        ${kbox}
+        <div class="kadd"><input id="kNote" placeholder="Kontakt notieren, z. B. „angerufen, AB besprochen“"><button class="btn ghost sm" data-mact="log">Eintragen</button></div>
+        ${m.log.length?`<ul class="klog">${m.log.map(l=>`<li><span>${fmtTs(l.at)}</span>${esc(l.text)}</li>`).join('')}</ul>`:''}
+      </section>
+      <section class="full">
+        <h3><span>Postfächer &amp; Domains · ${dn}/${tot} erledigt</span>${tot?`<button class="btn ghost sm" data-mact="alldone">Alle ohne Problem abhaken</button>`:''}</h3>
+        ${tot?`<div class="mi-head"><span></span><span>Art</span><span>Postfach / Domain</span><span>Problem</span><span>Notiz</span><span></span></div><div class="mitems">${items}</div>`:'<div class="hint">Noch nichts eingetragen.</div>'}
+        <div class="miadd"><textarea id="miNew" placeholder="Postfächer oder Domains einfügen – eine pro Zeile, oder mit Komma getrennt (z. B. info@kunde.de, buchhaltung@kunde.de)"></textarea><button class="btn primary" data-mact="add">Hinzufügen</button></div>
+        <div class="privacy">Bitte keine Passwörter oder Auth-Codes eintragen – die Datei liegt unverschlüsselt in OneDrive. Nur vermerken, <i>dass</i> etwas fehlt.</div>
+      </section>
+      ${ck.length?`<section><h3>Ablauf (Checkliste)</h3><div class="mchk">${ck.map((c,i)=>`<label><input type="checkbox" data-mck="${i}" ${c.d?'checked':''}><span class="${c.d?'d':''}">${esc(c.t)}</span></label>`).join('')}</div></section>`:''}
+      <section ${ck.length?'':'class="full"'}><h3>Notizen</h3><textarea class="note-ta" data-mf="note" placeholder="- Liste mit „- “ beginnen">${esc(e.note||'')}</textarea></section>
+    </div></div>`;
+  const ta = $('#migDetail textarea.note-ta'); if (ta){ ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight+2, innerHeight*.5)+'px'; }
+}
+function migAddItems(e, text){
+  const m = ensureMig(e);
+  const toks = String(text).split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean)
+    .flatMap(x=> /\s/.test(x) && x.split(/\s+/).every(y=>/[@.]/.test(y)) ? x.split(/\s+/) : [x]);
+  const have = new Set(m.items.map(i=>i.name.toLowerCase()));
+  let n = 0;
+  toks.forEach(t=>{ if (have.has(t.toLowerCase())) return; have.add(t.toLowerCase()); m.items.push({ id:uid(), kind: kindFor(e.type, t), name:t, done:false, issue:'', note:'' }); n++; });
+  return n;
+}
+function migMailText(e){
+  const m = ensureMig(e), s = data.settings;
+  const tpl = /domain/i.test(e.type||'') ? s.mailTpl.Domaintransfer : s.mailTpl.Mailsicherung;
+  const liste = migProblems(e).map(i=>`- ${i.name || MI_KIND[i.kind]}: ${i.issue==='Sonstiges' ? (i.note||'Sonstiges') : i.issue}${i.note && i.issue!=='Sonstiges' ? ` (${i.note})` : ''}`).join('\n') || '- …';
+  const fill = t => String(t||'').replace(/\{name\}/g, m.contact.name || '').replace(/\{domain\}/g, e.domain || '').replace(/\{liste\}/g, liste)
+    .replace(/\{provider\}/g, m.provider ? ` (${m.provider})` : '').replace(/\{signatur\}/g, s.mailSig || '').replace(/Guten Tag ,/g, 'Guten Tag,');
+  return { to: m.contact.email || '', subject: fill(tpl.subject), body: fill(tpl.body) };
+}
+function migContacted(e, text){
+  const m = ensureMig(e);
+  m.log.unshift({ at: Date.now(), text }); m.lastContact = Date.now();
+  if (e.status!=='done' && e.status!=='cancelled'){ e.status = 'wait'; e.due = addWorkdays(3); }
+  save(); render();
+  toast(`Kontakt vermerkt – wartet auf Kunde bis ${dt(e.due||todayIso())}`, [{label:'Datum ändern', fn:()=>{ openEntry(e); setTimeout(()=>$('#eDue').focus(), 50); }}], 5000);
+}
+let mailFor = null;
+function openMail(e){
+  mailFor = e.id; const t = migMailText(e);
+  $('#mTo').value = t.to; $('#mSub').value = t.subject; $('#mBody').value = t.body;
+  $('#dlgMail').showModal();
+}
+$('#mClose').onclick = ()=> $('#dlgMail').close();
+$('#mCopy').onclick = async ()=>{
+  const txt = `Betreff: ${$('#mSub').value}\n\n${$('#mBody').value}`;
+  try { await navigator.clipboard.writeText(txt); toast('Text kopiert.', [], 2500); }
+  catch(e){ $('#mBody').select(); document.execCommand('copy'); toast('Text kopiert.', [], 2500); }
+};
+$('#mOpen').onclick = ()=>{
+  const href = `mailto:${encodeURIComponent($('#mTo').value.trim())}?subject=${encodeURIComponent($('#mSub').value)}&body=${encodeURIComponent($('#mBody').value)}`;
+  location.href = href;
+};
+$('#mDone').onclick = ()=>{ const e = findE(mailFor); $('#dlgMail').close(); if (e) migContacted(e, `Mail „${$('#mSub').value}“`); };
+
+$('#migF').addEventListener('click', ev=>{ const b = ev.target.closest('[data-f]'); if (b){ migFilter = b.dataset.f; renderMig(); } });
+$('#migQ').addEventListener('input', ev=>{ migQ = ev.target.value.trim().toLowerCase(); renderMig(); });
+$('#migCards').addEventListener('click', ev=>{ const b = ev.target.closest('[data-msel]'); if (b){ migSel = b.dataset.msel; renderMig(); } });
+$('#migAdd').addEventListener('submit', ev=>{
+  ev.preventDefault();
+  const f = ev.target, type = f.t.value, { text, url } = parseLinkInput(f.d.value);
+  if (!text){ f.d.focus(); return; }
+  const e = { id:uid(), month:curKey(), type, domain:text, url, note:'', status:'open', effort:0, milestones:[], checks: tplFor(type) };
+  ensureMig(e);
+  if (/domain/i.test(type)) e.mig.items.push({ id:uid(), kind:'domain', name:text, done:false, issue:'', note:'' });
+  data.entries.push(e); migSel = e.id; migFilter = 'open'; f.d.value = '';
+  save(); render();
+  setTimeout(()=> (/domain/i.test(type) ? $('#mfN') : $('#miNew'))?.focus(), 30);
+});
+function refocus(sel){ setTimeout(()=>{ const el = sel && document.querySelector(sel); if (el){ el.focus(); if (el.setSelectionRange && el.type==='text') el.setSelectionRange(el.value.length, el.value.length); } }, 0); }
+$('#migDetail').addEventListener('change', ev=>{
+  const el = ev.target, e = findE(migSel); if (!e) return;
+  const m = ensureMig(e);
+  const nextFocus = ()=>{ const a = document.activeElement; return a && a!==el && a.closest('#migDetail') ? (a.dataset.mi ? `#migDetail [data-mi="${a.dataset.mi}"][data-i="${a.dataset.i}"]` : a.id ? '#'+a.id : a.dataset.mf ? `#migDetail [data-mf="${a.dataset.mf}"]` : null) : null; };
+  if (el.dataset.mi){
+    const i = m.items[+el.dataset.i]; if (!i) return;
+    const k = el.dataset.mi;
+    if (k==='done'){ i.done = el.checked; if (i.done) i.issue = ''; }
+    else if (k==='issue'){ i.issue = el.value; if (i.issue){ i.done = false; m.problemAt = Date.now(); } }
+    else if (k==='kind'){ i.kind = el.value; if (i.issue && ![...(MI_ISSUES[i.kind]||[]),'Sonstiges'].includes(i.issue)) i.issue = ''; }
+    else i[k] = el.value.trim();
+    const nf = nextFocus(); save(); render(); refocus(nf); return;
+  }
+  if (el.dataset.mck!==undefined){ e.checks[+el.dataset.mck].d = el.checked; save(); render(); return; }
+  const f = el.dataset.mf; if (!f) return;
+  if (f==='status'){ e.status = el.value; if (e.status==='wait' && !e.due) e.due = addWorkdays(3); }
+  else if (f==='note') e.note = el.value.trim();
+  else if (f==='effort') e.effort = parseH(el.value);
+  else if (f.startsWith('contact.')) m.contact[f.slice(8)] = el.value.trim();
+  else m[f] = el.value.trim();
+  const nf = nextFocus(); save(); render(); refocus(nf);
+});
+$('#migDetail').addEventListener('click', ev=>{
+  const b = ev.target.closest('button'); if (!b) return;
+  const e = findE(migSel); if (!e) return;
+  const m = ensureMig(e);
+  if (b.dataset.mi==='del'){
+    const ix = +b.dataset.i, [it] = m.items.splice(ix,1); save(); render();
+    toast(`„${esc(it.name)}“ entfernt.`, [{label:'Rückgängig', fn:()=>{ m.items.splice(ix,0,it); save(); render(); }}], 5000); return;
+  }
+  const a = b.dataset.mact; if (!a) return;
+  if (a==='add'){ const n = migAddItems(e, $('#miNew').value); if (!n){ $('#miNew').focus(); return; } save(); render(); refocus('#miNew'); }
+  else if (a==='mail') openMail(e);
+  else if (a==='contacted') migContacted(e, 'Kunde kontaktiert');
+  else if (a==='log'){ const t = $('#kNote').value.trim(); if (!t){ $('#kNote').focus(); return; } m.log.unshift({ at:Date.now(), text:t }); m.lastContact = Date.now(); save(); render(); }
+  else if (a==='resume'){ e.status = 'open'; delete e.due; m.log.unshift({ at:Date.now(), text:'Kunde hat geantwortet' }); save(); render(); }
+  else if (a==='alldone'){ m.items.forEach(i=>{ if (!i.issue) i.done = true; }); save(); render(); if (m.items.every(i=>i.done) && isOpen(e)) toast('Alles erledigt.', [{label:'Projekt abhaken', fn:()=>{ e.status='done'; save(); render(); }}], 6000); }
+  else if (a==='edit') openEntry(e);
+  else if (a==='hist') openHistory(domKey(e.domain));
+});
+$('#migDetail').addEventListener('keydown', ev=>{
+  if (ev.key==='Enter' && ev.target.id==='kNote'){ ev.preventDefault(); $('#migDetail [data-mact="log"]').click(); }
+  if (ev.key==='Enter' && (ev.ctrlKey||ev.metaKey) && ev.target.id==='miNew'){ ev.preventDefault(); $('#migDetail [data-mact="add"]').click(); }
+  if (ev.key==='Enter' && ev.target.dataset.mi && ev.target.type==='text') ev.target.blur();
+  if (ev.target.matches('textarea.note-ta') && ev.key==='Enter' && !ev.shiftKey){
+    const t = ev.target, pos = t.selectionStart, v = t.value, ls = v.lastIndexOf('\n', pos-1)+1, mm = v.slice(ls,pos).match(/^(\s*)([-*•])\s+(.*)$/);
+    if (!mm) return; ev.preventDefault();
+    if (!mm[3].trim()) t.setRangeText('', ls, pos, 'end'); else t.setRangeText('\n'+mm[1]+mm[2]+' ', pos, t.selectionEnd, 'end');
+  }
+});
+$('#migDetail').addEventListener('input', ev=>{ if (ev.target.matches('textarea.note-ta')){ const t = ev.target; t.style.height='auto'; t.style.height = Math.min(t.scrollHeight+2, innerHeight*.5)+'px'; } });
+
 /* ---------- Tabs & Start ---------- */
 function setTab(t){
-  ['projects','hours','stats'].forEach(x=>document.body.classList.toggle('tab-'+x, x===t));
+  ['projects','hours','mig','stats'].forEach(x=>document.body.classList.toggle('tab-'+x, x===t));
   document.querySelectorAll('.vtab').forEach(b=>b.classList.toggle('active', b.dataset.tab===t));
   try { localStorage.setItem('projekt-uebersicht-tab', t); } catch(e){}
   if (t==='hours') renderHours();
   if (t==='stats') renderStats();
+  if (t==='mig') renderMig();
 }
 document.querySelectorAll('.vtab').forEach(b=> b.onclick = ()=> setTab(b.dataset.tab));
 
 render();
 let startTab = 'projects'; try { startTab = localStorage.getItem('projekt-uebersicht-tab') || 'projects'; } catch(e){}
-setTab(['projects','hours','stats'].includes(startTab) ? startTab : 'projects');
+setTab(['projects','hours','mig','stats'].includes(startTab) ? startTab : 'projects');
 initFile().then(()=>{ handleHash(); if ($('#gate').hidden) warnMissing(); });
 $('#dlgEntry').addEventListener('close', ()=> setTimeout(tryPending, 50));
 
