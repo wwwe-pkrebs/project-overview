@@ -387,6 +387,16 @@ body:not(.tab-projects) .proj-only{display:none!important}
 .klog{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px;max-height:170px;overflow-y:auto}
 .klog li{padding:4px 0;border-top:1px solid var(--line2);display:flex;gap:10px}
 .klog li span{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.klog li{align-items:center}
+.klog .kt{flex:1;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.klog .kact{display:flex;gap:2px;opacity:0;transition:opacity .12s}
+.klog li:hover .kact,.klog li:focus-within .kact{opacity:1}
+.klog .kact button{border:1px solid transparent;background:none;border-radius:5px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:0}
+.klog .kact button:hover{border-color:var(--line);color:var(--ink);background:var(--card)}
+.klog .kact button[data-klog=del]:hover{color:var(--neg)}
+.klog li.kedit{flex-wrap:wrap;gap:6px;padding:6px 0}
+.klog li.kedit input{border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--input);font-size:13.5px}
+.klog li.kedit #kEdTx{flex:1 1 100%;order:-1}
 .kadd{display:flex;gap:6px;margin-top:8px}
 .kadd input{flex:1;border:1px solid var(--line);border-radius:6px;padding:5px 9px;background:var(--input)}
 .mitems{display:flex;flex-direction:column;gap:5px}
@@ -2401,7 +2411,9 @@ const MI_KIND = { mailbox:'Postfach', domain:'Domain', other:'Sonstiges' };
 const MI_ISSUES = { mailbox:['Passwort fehlt','Passwort falsch','Postfach voll','Zugang gesperrt'],
   domain:['Auth-Code fehlt','Auth-Code falsch/abgelaufen','Transfer-Sperre aktiv','Zustimmung Inhaber fehlt'],
   other:['Zugangsdaten Provider fehlen','Information fehlt'] };
-let migSel = null, migFilter = 'open', migQ = '';
+let migSel = null, migFilter = 'open', migQ = '', logEdit = -1;
+const toLocalDT = ts => { const d = new Date(ts); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+function syncLastContact(m){ m.log.sort((a,b)=>b.at-a.at); m.lastContact = m.log.length ? m.log[0].at : 0; }
 const isMigEntry = e => (data.settings.migTypes||[]).some(t=>t.toLowerCase()===String(e.type||'').toLowerCase()) || !!(e.mig && e.mig.items && e.mig.items.length);
 function ensureMig(e){ if (!e.mig) e.mig = { items:[], contact:{ name:'', email:'', phone:'' }, provider:'', date:'', log:[], problemAt:0, lastContact:0 }; return e.mig; }
 const migDone = e => (e.mig?.items||[]).filter(i=>i.done).length;
@@ -2458,6 +2470,7 @@ function renderMigDetail(){
   const e = migSel && findE(migSel);
   if (!e){ $('#migDetail').innerHTML = `<div class="panel"><div class="empty" style="padding:60px 20px">Links ein Projekt wählen oder oben neu anlegen.</div></div>`; return; }
   const m = ensureMig(e), dom = domKey(e.domain), ip = isIpsi(e.url) ? e.url : '';
+  m.log.sort((x,y)=>y.at-x.at);
   const probs = migProblems(e), nc = needsContact(e), dn = migDone(e), tot = m.items.length;
   let kbox;
   if (nc) kbox = `<div class="kbox alert"><b class="t">Kunde muss kontaktiert werden</b> – ${probs.length} offene${probs.length>1?'':'r'} Punkt${probs.length>1?'e':''}:
@@ -2511,7 +2524,11 @@ function renderMigDetail(){
         <h3>Kundenkontakt</h3>
         ${kbox}
         <div class="kadd"><input id="kNote" placeholder="Kontakt notieren, z. B. „angerufen, AB besprochen“"><button class="btn ghost sm" data-mact="log">Eintragen</button></div>
-        ${m.log.length?`<ul class="klog">${m.log.map(l=>`<li><span>${fmtTs(l.at)}</span>${esc(l.text)}</li>`).join('')}</ul>`:''}
+        ${m.log.length?`<ul class="klog">${m.log.map((l,ix)=> ix===logEdit ? `<li class="kedit">
+            <input type="datetime-local" id="kEdAt" value="${toLocalDT(l.at)}" aria-label="Zeitpunkt">
+            <input id="kEdTx" value="${esc(l.text)}" aria-label="Text">
+            <button class="btn primary sm" data-klog="save" data-i="${ix}">Speichern</button><button class="btn ghost sm" data-klog="cancel">Abbrechen</button></li>`
+          : `<li><span>${fmtTs(l.at)}</span><b class="kt">${esc(l.text)}</b><span class="kact"><button data-klog="edit" data-i="${ix}" title="Bearbeiten" aria-label="Eintrag bearbeiten">${ICO.edit}</button><button data-klog="del" data-i="${ix}" title="Löschen" aria-label="Eintrag löschen">${ICO.trash}</button></span></li>`).join('')}</ul>`:''}
       </section>
       <section class="full">
         <h3><span>Postfächer &amp; Domains · ${dn}/${tot} erledigt</span>${tot?`<button class="btn ghost sm" data-mact="alldone">Alle ohne Problem abhaken</button>`:''}</h3>
@@ -2568,7 +2585,7 @@ $('#mDone').onclick = ()=>{ const e = findE(mailFor); $('#dlgMail').close(); if 
 
 $('#migF').addEventListener('click', ev=>{ const b = ev.target.closest('[data-f]'); if (b){ migFilter = b.dataset.f; renderMig(); } });
 $('#migQ').addEventListener('input', ev=>{ migQ = ev.target.value.trim().toLowerCase(); renderMig(); });
-$('#migCards').addEventListener('click', ev=>{ const b = ev.target.closest('[data-msel]'); if (b){ migSel = b.dataset.msel; renderMig(); } });
+$('#migCards').addEventListener('click', ev=>{ const b = ev.target.closest('[data-msel]'); if (b){ migSel = b.dataset.msel; logEdit = -1; renderMig(); } });
 $('#migAdd').addEventListener('submit', ev=>{
   ev.preventDefault();
   const f = ev.target, type = f.t.value, { text, url } = parseLinkInput(f.d.value);
@@ -2612,11 +2629,28 @@ $('#migDetail').addEventListener('click', ev=>{
     const ix = +b.dataset.i, [it] = m.items.splice(ix,1); save(); render();
     toast(`„${esc(it.name)}“ entfernt.`, [{label:'Rückgängig', fn:()=>{ m.items.splice(ix,0,it); save(); render(); }}], 5000); return;
   }
+  if (b.dataset.klog){
+    const k = b.dataset.klog, ix = +b.dataset.i;
+    if (k==='edit'){ logEdit = ix; renderMigDetail(); setTimeout(()=>$('#kEdTx')?.focus(), 0); }
+    else if (k==='cancel'){ logEdit = -1; renderMigDetail(); }
+    else if (k==='save'){
+      const l = m.log[ix]; if (!l) return;
+      const t = $('#kEdTx').value.trim(), at = new Date($('#kEdAt').value).getTime();
+      if (!t){ $('#kEdTx').focus(); return; }
+      l.text = t; if (isFinite(at)) l.at = at;
+      logEdit = -1; syncLastContact(m); save(); render();
+    }
+    else if (k==='del'){
+      const [l] = m.log.splice(ix,1); logEdit = -1; syncLastContact(m); save(); render();
+      toast(`Kontakt-Eintrag „${esc(l.text.slice(0,40))}${l.text.length>40?'…':''}“ gelöscht.`, [{label:'Rückgängig', fn:()=>{ m.log.push(l); syncLastContact(m); save(); render(); }}], 6000);
+    }
+    return;
+  }
   const a = b.dataset.mact; if (!a) return;
   if (a==='add'){ const n = migAddItems(e, $('#miNew').value); if (!n){ $('#miNew').focus(); return; } save(); render(); refocus('#miNew'); }
   else if (a==='mail') openMail(e);
   else if (a==='contacted') migContacted(e, 'Kunde kontaktiert');
-  else if (a==='log'){ const t = $('#kNote').value.trim(); if (!t){ $('#kNote').focus(); return; } m.log.unshift({ at:Date.now(), text:t }); m.lastContact = Date.now(); save(); render(); }
+  else if (a==='log'){ const t = $('#kNote').value.trim(); if (!t){ $('#kNote').focus(); return; } m.log.unshift({ at:Date.now(), text:t }); syncLastContact(m); save(); render(); }
   else if (a==='resume'){ e.status = 'open'; delete e.due; m.log.unshift({ at:Date.now(), text:'Kunde hat geantwortet' }); save(); render(); }
   else if (a==='alldone'){ m.items.forEach(i=>{ if (!i.issue) i.done = true; }); save(); render(); if (m.items.every(i=>i.done) && isOpen(e)) toast('Alles erledigt.', [{label:'Projekt abhaken', fn:()=>{ e.status='done'; save(); render(); }}], 6000); }
   else if (a==='edit') openEntry(e);
@@ -2624,6 +2658,7 @@ $('#migDetail').addEventListener('click', ev=>{
   else if (a==='hist') openHistory(domKey(e.domain));
 });
 $('#migDetail').addEventListener('keydown', ev=>{
+  if ((ev.target.id==='kEdTx' || ev.target.id==='kEdAt') && (ev.key==='Enter' || ev.key==='Escape')){ ev.preventDefault(); $(`#migDetail [data-klog="${ev.key==='Enter'?'save':'cancel'}"]`).click(); return; }
   if (ev.key==='Enter' && ev.target.id==='kNote'){ ev.preventDefault(); $('#migDetail [data-mact="log"]').click(); }
   if (ev.key==='Enter' && (ev.ctrlKey||ev.metaKey) && ev.target.id==='miNew'){ ev.preventDefault(); $('#migDetail [data-mact="add"]').click(); }
   if (ev.key==='Enter' && ev.target.dataset.mi && ev.target.type==='text') ev.target.blur();
