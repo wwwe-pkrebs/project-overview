@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#003c64">
 <meta name="robots" content="noindex, nofollow">
+<meta name="pu-app" content="projekt-uebersicht">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@500;700&display=swap" rel="stylesheet">
@@ -722,7 +723,11 @@ header{padding:0 24px;min-height:64px;gap:14px;background:var(--card)}
   </div>
   <div class="field" id="dueWrap"><label for="eDue">Wiedervorlage am (dann taucht es unter „Laufend“ als fällig auf)</label><input type="date" id="eDue"></div>
   <div class="field"><label for="eDomain">Domain / Bezeichnung</label><input id="eDomain" placeholder="beispiel.de"></div>
-  <div class="field"><label for="eUrl">IPSI-/Projekt-Link</label><input id="eUrl" placeholder="https://ipsi…/project/detailed/…"></div>
+  <div class="grid2">
+    <div class="field"><label for="eUrl">IPSI-Link</label><input id="eUrl" placeholder="https://ipsi…/project/detailed/…"></div>
+    <div class="field"><label for="eKd">Kundennummer (SM)</label><input id="eKd" inputmode="numeric" placeholder="z. B. 123456"></div>
+  </div>
+  <div class="field"><label for="eLinks">Weitere Links für „Alle öffnen“ <span style="font-weight:500">· einer pro Zeile, optional mit Namen davor, z. B. „CMS https://…“</span></label><textarea id="eLinks" rows="2" style="min-height:44px;font:500 14px/1.45 var(--f-ui)" placeholder="Webmail https://…"></textarea></div>
   <div class="field"><label for="eNote">Notiz <span style="font-weight:500">· „- “ am Zeilenanfang = Liste, Enter setzt sie fort</span></label><textarea id="eNote" class="note-ta" rows="2" placeholder="Notizen, z. B.&#10;- Ansprechpartner …&#10;- Zugangsdaten liegen bei …"></textarea></div>
   <div id="ckBlock">
     <div class="ms-head"><strong>Checkliste <span class="hint" style="font-weight:500">· Reihenfolge per Ziehen am Griff ändern</span></strong><button type="button" class="btn ghost sm" id="ckTpl">Vorlage des Typs laden</button></div>
@@ -809,6 +814,10 @@ header{padding:0 24px;min-height:64px;gap:14px;background:var(--card)}
     <div class="field"><label for="sTplDT">Mail-Vorlage Domaintransfer (1. Zeile = Betreff)</label><textarea id="sTplDT" style="min-height:200px"></textarea></div>
   </div>
   <p class="hint" style="margin-top:0">Platzhalter: {name} Ansprechpartner · {domain} · {liste} fehlende Angaben · {provider} alter Anbieter · {signatur}</p>
+
+  <h4>Links &amp; Chrome-Erweiterung</h4>
+  <div class="field"><label for="sSm">SM-Link ({kdnr} = Kundennummer)</label><input id="sSm"></div>
+  <p class="hint" style="margin-top:0">„Alle öffnen“ öffnet IPSI, SM und die eigenen Links eines Projekts. Mit der Erweiterung „Projekt-Übersicht – Tab-Gruppen“ landen sie in einer Tab-Gruppe mit dem Namen der Domain, und eine schon offene Gruppe wird nach vorne geholt. <b id="extState"></b></p>
 
   <h4>IPSI-Brücke</h4>
   <p class="hint" style="margin-top:0">Den Knopf unten in die Lesezeichenleiste ziehen. Auf einer IPSI-Projektseite anklicken: Die Übersicht öffnet „Neues Projekt“ mit Link, Domain und – wenn erkennbar – Typ. Tipp: Vorher die Domain auf der Seite markieren, dann wird genau die übernommen. Funktioniert mit der GitHub-Adresse, nicht mit der lokalen Datei.</p>
@@ -921,6 +930,7 @@ function normalize(d){
   if (!r.settings.templates) r.settings.templates = defaults().settings.templates;
   if (!r.settings.migTypes) r.settings.migTypes = ['Mailsicherung','Domaintransfer'];
   if (r.settings.mailSig == null) r.settings.mailSig = 'Ihr wwwe-Team';
+  if (r.settings.smUrl == null) r.settings.smUrl = 'https://sm.euroweb.net/de/contracts/{kdnr}';
   if (!r.settings.mailTpl) r.settings.mailTpl = MAIL_TPL_DEFAULT();
   r.hset = Object.assign(defaults().hset, d.hset);
   r.hours = d.hours || {};
@@ -964,6 +974,55 @@ function tplFor(type){
 }
 function parseLinkInput(v){ const m = String(v||'').match(/https?:\/\/\S+/); return m ? { text: v.replace(m[0],'').trim(), url: m[0] } : { text: String(v||'').trim(), url:'' }; }
 let expanded = new Set(), expandedNotes = new Set();
+const smUrl = e => e.kdnr && data.settings.smUrl ? data.settings.smUrl.replace(/\{kdnr\}/g, encodeURIComponent(String(e.kdnr).trim())) : '';
+function parseLinks(txt){
+  return String(txt||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+    const m = l.match(/https?:\/\/\S+/); if (!m) return null;
+    let label = l.replace(m[0],'').replace(/[|:\-–—\s]+$/,'').replace(/^[|:\-–—\s]+/,'').trim();
+    if (!label){ try { label = new URL(m[0]).hostname.replace(/^www\./,''); } catch(e){ label = 'Link'; } }
+    return { label, url: m[0] };
+  }).filter(Boolean);
+}
+function projectLinks(e){
+  const out = [];
+  if (isIpsi(e.url)) out.push({ label:'IPSI', url:e.url });
+  const sm = smUrl(e); if (sm) out.push({ label:'SM', url:sm });
+  if (e.url && !isIpsi(e.url)) out.push({ label:'Link', url:e.url });
+  (e.links||[]).forEach(l=>{ if (l.url && !out.some(o=>o.url===l.url)) out.push(l); });
+  return out;
+}
+function kdnrFor(domain){
+  const k = domKey(domain); if (!k) return '';
+  const hit = data.entries.filter(e=>e.kdnr && domKeys(e.domain).includes(k)).sort((a,b)=>b.month.localeCompare(a.month))[0];
+  return hit ? hit.kdnr : '';
+}
+/* Kommunikation mit der Chrome-Erweiterung */
+let extReady = document.documentElement.dataset.puExt === '1', extSeq = 0;
+const extWait = {};
+window.addEventListener('message', ev=>{
+  if (ev.source !== window || !ev.data) return;
+  if (ev.data.type === 'PU_EXT_READY'){ extReady = true; return; }
+  if (ev.data.type === 'PU_RESULT' && extWait[ev.data.id]){ extWait[ev.data.id](ev.data.result || {}); delete extWait[ev.data.id]; }
+});
+function openProjectLinks(e){
+  const links = projectLinks(e);
+  if (!links.length){ toast('Für dieses Projekt sind noch keine Links hinterlegt (IPSI, Kundennummer oder eigene).', [{label:'Bearbeiten', fn:()=>openEntry(e)}], 5000); return; }
+  const title = domKey(e.domain) || e.domain || 'Projekt';
+  if (extReady){
+    const id = ++extSeq;
+    extWait[id] = r=>{
+      if (r.mode==='focused') toast(`Gruppe „${esc(title)}“ ist schon offen – nach vorne geholt.`, [], 3000);
+      else if (r.mode==='visible') toast(`Gruppe „${esc(title)}“ ist schon offen. Gespeicherte Gruppen kann Chrome nicht automatisch aufklappen.`, [], 5000);
+      else if (!r.ok) toast('Die Erweiterung hat nicht geantwortet: '+esc(r.error||'unbekannt'), [], 5000);
+    };
+    window.postMessage({ type:'PU_OPEN', id, title, urls: links.map(l=>l.url), color: isMigEntry(e) ? 'green' : 'blue' }, location.origin);
+    setTimeout(()=>{ if (extWait[id]){ delete extWait[id]; extReady = false; toast('Die Erweiterung reagiert nicht.', [{label:'Ohne Erweiterung öffnen', fn:()=>openProjectLinks(e)}], 8000); } }, 2500);
+    return;
+  }
+  let blocked = 0;
+  links.forEach(l=>{ const w = window.open(l.url, '_blank'); if (!w) blocked++; else try { w.opener = null; } catch(err){} });
+  if (blocked) toast(`Chrome hat ${blocked} Tab${blocked>1?'s':''} blockiert. Rechts in der Adressleiste „Pop-ups immer zulassen“ wählen und noch mal klicken.`, [], 8000);
+}
 const BULLET = /^\s*[-*•]\s+/;
 function noteFirst(n){ const l = String(n||'').split('\n').map(x=>x.trim()).find(Boolean) || ''; return l.replace(BULLET,''); }
 const noteIsLong = n => String(n||'').trim().includes('\n') || String(n||'').length > 70;
@@ -1099,6 +1158,7 @@ const ICO = {
   link:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
   note:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
   mail:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  tabs:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="14" height="13" rx="2"/><path d="M3 15V6a2 2 0 0 1 2-2h11"/><path d="M12 13h5M15 11l2 2-2 2"/></svg>',
   arrow:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 };
 
@@ -1247,8 +1307,9 @@ function entryHTML(e, legacy){
   return `<li class="entry ${legacy && ms.some(m=>m.boss)?'hasboss':''} ${done?'done':''} ${canc?'cancelled':''} ${wait?'waiting':''}">
     <button class="stbtn" data-toggle="${e.id}" title="${done||canc?'Wieder auf laufend setzen':'Erledigt'}" aria-label="${done||canc?'Wieder auf laufend setzen':'Als erledigt abhaken'}">${canc?ICO.x:''}${done?ICO.check:''}</button>
     <span class="badge" title="${esc(e.type||'')}">${esc(e.type||'–')}</span>
-    <span class="edomain">${key?`<button class="dom" data-hist="${esc(key)}" title="Kundenhistorie anzeigen">${esc(e.domain)}</button>`:`<span>${esc(e.domain||'(ohne Bezeichnung)')}</span>`}${site?`<a class="ext" href="${esc(site)}" target="_blank" rel="noopener" title="Website öffnen" aria-label="Website öffnen">${ICO.ext}</a>`:''}${ip?`<a class="ipsi" href="${esc(ip)}" target="_blank" rel="noopener" title="In IPSI öffnen">IPSI${ipsiId(ip)?' '+ipsiId(ip):''}</a>`:''}${other?`<a class="ext" href="${esc(other)}" target="_blank" rel="noopener" title="${esc(other)}">${ICO.link}</a>`:''}${needsContact(e)?`<span class="wait due">Kunde kontaktieren</span>`:''}${wait?`<span class="wait ${isDue(e)?'due':''}">${isDue(e)?'fällig':'wartet'}${e.due?' · '+dt(e.due):''}</span>`:''}${e.note?`<span class="note" data-note="${e.id}" title="Notiz anzeigen">${esc(noteFirst(e.note))}</span>`:''}</span>
+    <span class="edomain">${key?`<button class="dom" data-hist="${esc(key)}" title="Kundenhistorie anzeigen">${esc(e.domain)}</button>`:`<span>${esc(e.domain||'(ohne Bezeichnung)')}</span>`}${site?`<a class="ext" href="${esc(site)}" target="_blank" rel="noopener" title="Website öffnen" aria-label="Website öffnen">${ICO.ext}</a>`:''}${ip?`<a class="ipsi" href="${esc(ip)}" target="_blank" rel="noopener" title="In IPSI öffnen">IPSI${ipsiId(ip)?' '+ipsiId(ip):''}</a>`:''}${smUrl(e)?`<a class="ipsi" href="${esc(smUrl(e))}" target="_blank" rel="noopener" title="Vertrag in SM öffnen">SM</a>`:''}${other?`<a class="ext" href="${esc(other)}" target="_blank" rel="noopener" title="${esc(other)}">${ICO.link}</a>`:''}${needsContact(e)?`<span class="wait due">Kunde kontaktieren</span>`:''}${wait?`<span class="wait ${isDue(e)?'due':''}">${isDue(e)?'fällig':'wartet'}${e.due?' · '+dt(e.due):''}</span>`:''}${e.note?`<span class="note" data-note="${e.id}" title="Notiz anzeigen">${esc(noteFirst(e.note))}</span>`:''}</span>
     <span class="eright"><span class="eact">
+      ${projectLinks(e).length?`<button data-openall="${e.id}" title="Alle Links öffnen (${projectLinks(e).map(l=>l.label).join(', ')})" aria-label="Alle Links öffnen">${ICO.tabs}</button>`:''}
       <button data-edit="${e.id}" title="Bearbeiten" aria-label="Bearbeiten">${ICO.edit}</button>
       ${isOpen(e)?`<button data-wait="${e.id}" title="${wait?'Nicht mehr warten (laufend)':'Wartet auf Kunde'}" aria-label="${wait?'Nicht mehr warten':'Wartet auf Kunde'}">${wait?ICO.play:ICO.clock}</button>`:''}
       <button data-copy="${e.id}" title="In Folgemonat kopieren" aria-label="In Folgemonat kopieren">${ICO.next}</button>
@@ -1269,7 +1330,7 @@ function renderSide(){
     ${run.length ? `<ul class="slist">${run.map(e=>`<li>
       <button class="t" data-edit="${e.id}" title="Bearbeiten">${esc(e.domain||'(ohne Bezeichnung)')}</button>
       <span class="m">${esc(e.type||'–')} · ${isWait(e) ? `<span class="${isDue(e)?'old':''}">${isDue(e)?'fällig':'wartet'}${e.due?' '+dt(e.due):''}</span>` : `<span class="${e.month<ck?'old':''}">${monthShort(e.month)}</span>`}${e.note?' · '+esc(noteFirst(e.note)):''}</span>
-      <span class="a">${e.month<ck?`<button class="btn icon ghost sm" data-move="${e.id}" title="In ${MONTHS[now.getMonth()]} verschieben" aria-label="In aktuellen Monat verschieben">${ICO.arrow}</button>`:''}<button class="btn icon primary sm" data-toggle="${e.id}" title="Erledigt" aria-label="Als erledigt abhaken">${ICO.check}</button></span>
+      <span class="a">${projectLinks(e).length?`<button class="btn icon ghost sm" data-openall="${e.id}" title="Alle Links öffnen" aria-label="Alle Links öffnen">${ICO.tabs}</button>`:''}${e.month<ck?`<button class="btn icon ghost sm" data-move="${e.id}" title="In ${MONTHS[now.getMonth()]} verschieben" aria-label="In aktuellen Monat verschieben">${ICO.arrow}</button>`:''}<button class="btn icon primary sm" data-toggle="${e.id}" title="Erledigt" aria-label="Als erledigt abhaken">${ICO.check}</button></span>
     </li>`).join('')}</ul>` : '<div class="empty">Nichts offen.</div>'}`;
 
   const boss = bossItems();
@@ -1368,6 +1429,7 @@ function sideOrListClick(ev){
   else if (d.del) deleteEntry(d.del);
   else if (d.cancel) cancelEntry(d.cancel);
   else if (d.copy) copyNext(d.copy);
+  else if (d.openall){ const e = findE(d.openall); if (e) openProjectLinks(e); }
   else if (d.move){ const e = findE(d.move); e.month = curKey(); save(); render(); }
   else if (d.days) openDays(d.days);
   else if (b.id==='btnBoss'){ renderBoss(); $('#dlgBoss').showModal(); }
@@ -1396,7 +1458,7 @@ $('#addArea').addEventListener('submit', ev=>{
   if (!text && !url){ f.d.focus(); return; }
   if (!text){ f.d.value = ''; openEntry(null, selKey(), { url, type }); return; }
   if (url && data.entries.some(e=>e.url===url)) toast('Hinweis: Dieser Link ist schon bei einem anderen Eintrag hinterlegt.', [], 5000);
-  data.entries.push({ id:uid(), month:selKey(), type, domain:text, url, note:'', status:'open', effort: parseH(f.h.value) || 0, milestones:[], checks: tplFor(type) });
+  data.entries.push({ id:uid(), month:selKey(), type, domain:text, url, kdnr: kdnrFor(text), note:'', status:'open', effort: parseH(f.h.value) || 0, milestones:[], checks: tplFor(type) });
   try { localStorage.setItem('pu-last-type', type); } catch(e){}
   f.d.value = ''; f.h.value = '';
   save(); render();
@@ -1475,6 +1537,7 @@ $('#ckTpl').onclick = ()=>{
 };
 $('#eType').addEventListener('change', ()=>{ if (!editing && !readChecks().length) tplFor($('#eType').value).forEach(addCkRow); });
 $('#eStatus').addEventListener('change', syncDue);
+$('#eDomain').addEventListener('blur', ()=>{ if (!$('#eKd').value.trim()){ const k = kdnrFor($('#eDomain').value); if (k) $('#eKd').value = k; } });
 $('#eUrl').addEventListener('change', ev=>{ const { text, url } = parseLinkInput(ev.target.value); if (url){ ev.target.value = url; if (text && !$('#eDomain').value) $('#eDomain').value = text; } });
 $('#eDomain').addEventListener('change', ev=>{ const { text, url } = parseLinkInput(ev.target.value); if (url){ ev.target.value = text; if (!$('#eUrl').value) $('#eUrl').value = url; } });
 function growNote(){ const t = $('#eNote'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, innerHeight*0.5) + 'px'; }
@@ -1498,6 +1561,8 @@ function openEntry(e, month, pre={}){
   $('#eType').value = e?.type || pre.type || '';
   $('#eDomain').value = e?.domain || pre.domain || '';
   $('#eUrl').value = e?.url || pre.url || '';
+  $('#eKd').value = e?.kdnr || pre.kdnr || (pre.domain ? kdnrFor(pre.domain) : '');
+  $('#eLinks').value = (e?.links||[]).map(l=>`${l.label} ${l.url}`).join('\n');
   $('#eNote').value = e?.note || pre.note || ''; requestAnimationFrame(growNote);
   $('#eStatus').value = e?.status || 'open';
   $('#eDue').value = e?.due || '';
@@ -1556,6 +1621,7 @@ $('#formEntry').onsubmit = ev=>{
   const entry = { ...(editingOrig||{}), id: editing || uid(), month, type: $('#eType').value.trim(),
     domain: $('#eDomain').value.trim(), url: $('#eUrl').value.trim(), note: $('#eNote').value.trim(), status: $('#eStatus').value,
     effort: parseH($('#eEffort').value), milestones: isLegacy(month) ? readMs() : (editingOrig?.milestones || []),
+    kdnr: $('#eKd').value.trim(), links: parseLinks($('#eLinks').value),
     checks: readChecks(), due: $('#eStatus').value==='wait' ? ($('#eDue').value || addWorkdays(3)) : undefined };
   if (!entry.due) delete entry.due;
   if (editing) data.entries = data.entries.map(x=>x.id===editing?entry:x); else data.entries.push(entry);
@@ -1660,6 +1726,8 @@ $('#btnSettings').onclick = ()=>{
   $('#sBonusQ').value = tiersTxt(s.bonusQuarter);
   $('#sMigTypes').value = (s.migTypes||[]).join(', ');
   $('#sSig').value = s.mailSig || '';
+  $('#sSm').value = s.smUrl || '';
+  $('#extState').textContent = extReady ? 'Erweiterung: verbunden.' : 'Erweiterung: nicht gefunden – ohne sie öffnen sich die Links als einzelne Tabs.';
   $('#sTplMS').value = (s.mailTpl.Mailsicherung.subject||'') + '\n' + (s.mailTpl.Mailsicherung.body||'');
   $('#sTplDT').value = (s.mailTpl.Domaintransfer.subject||'') + '\n' + (s.mailTpl.Domaintransfer.body||'');
   $('#sTpl').value = Object.entries(s.templates||{}).map(([t,items])=>`${t}: ${items.join('; ')}`).join('\n');
@@ -1684,6 +1752,7 @@ $('#sSave').onclick = ()=>{
   s.bonusQuarter = parseTiers($('#sBonusQ').value);
   s.migTypes = split($('#sMigTypes').value);
   s.mailSig = $('#sSig').value.trim();
+  s.smUrl = $('#sSm').value.trim();
   const tplSplit = v => { const i = v.indexOf('\n'); return i<0 ? { subject:v.trim(), body:'' } : { subject:v.slice(0,i).trim(), body:v.slice(i+1) }; };
   s.mailTpl = { Mailsicherung: tplSplit($('#sTplMS').value), Domaintransfer: tplSplit($('#sTplDT').value) };
   s.templates = Object.fromEntries($('#sTpl').value.split('\n').map(l=>{ const i = l.indexOf(':'); return i>0 ? [l.slice(0,i).trim(), l.slice(i+1).split(';').map(x=>x.trim()).filter(Boolean)] : null; }).filter(x=>x && x[0] && x[1].length));
@@ -2400,6 +2469,8 @@ function renderMigDetail(){
         <span class="badge">${esc(e.type||'–')}</span><span class="hint">${monthShort(e.month)}</span>
         ${ip?`<a class="ipsi" href="${esc(ip)}" target="_blank" rel="noopener">IPSI${ipsiId(ip)?' '+ipsiId(ip):''}</a>`:''}
         <select data-mf="status" aria-label="Status">${Object.entries({open:'Laufend', wait:'Wartet auf Kunde', done:'Erledigt', cancelled:'Abgebrochen'}).map(([k,v])=>`<option value="${k}" ${k===(e.status||'open')?'selected':''}>${v}</option>`).join('')}</select>
+        ${smUrl(e)?`<a class="ipsi" href="${esc(smUrl(e))}" target="_blank" rel="noopener">SM</a>`:''}
+        <button class="btn primary sm" data-mact="openall" title="IPSI, SM und eigene Links öffnen">Alle öffnen</button>
         <button class="btn ghost sm" data-mact="edit">Bearbeiten</button>
         <button class="btn ghost sm" data-mact="hist">Kundenhistorie</button>
       </div>
@@ -2413,6 +2484,7 @@ function renderMigDetail(){
           <div><label for="mfP">Telefon</label><input id="mfP" data-mf="contact.phone" value="${esc(m.contact.phone)}"></div>
           <div><label for="mfV">Alter Anbieter</label><input id="mfV" data-mf="provider" value="${esc(m.provider)}" placeholder="z. B. Strato, IONOS …"></div>
           <div><label for="mfD">Umstellungstermin (DNS/MX)</label><input id="mfD" type="date" data-mf="date" value="${esc(m.date||'')}"></div>
+          <div><label for="mfK">Kundennummer (SM)</label><input id="mfK" data-mf="kdnr" value="${esc(e.kdnr||'')}" inputmode="numeric"></div>
           <div><label for="mfA">Aufwand</label><input id="mfA" data-mf="effort" value="${e.effort?hm(num(e.effort)):''}" placeholder="h:mm"></div>
         </div>
         ${dom?`<div class="qlinks">${webUrl(dom)?`<a href="${esc(webUrl(dom))}" target="_blank" rel="noopener">Website ↗</a>`:''}
@@ -2486,7 +2558,7 @@ $('#migAdd').addEventListener('submit', ev=>{
   ev.preventDefault();
   const f = ev.target, type = f.t.value, { text, url } = parseLinkInput(f.d.value);
   if (!text){ f.d.focus(); return; }
-  const e = { id:uid(), month:curKey(), type, domain:text, url, note:'', status:'open', effort:0, milestones:[], checks: tplFor(type) };
+  const e = { id:uid(), month:curKey(), type, domain:text, url, kdnr: kdnrFor(text), note:'', status:'open', effort:0, milestones:[], checks: tplFor(type) };
   ensureMig(e);
   if (/domain/i.test(type)) e.mig.items.push({ id:uid(), kind:'domain', name:text, done:false, issue:'', note:'' });
   data.entries.push(e); migSel = e.id; migFilter = 'open'; f.d.value = '';
@@ -2512,6 +2584,7 @@ $('#migDetail').addEventListener('change', ev=>{
   if (f==='status'){ e.status = el.value; if (e.status==='wait' && !e.due) e.due = addWorkdays(3); }
   else if (f==='note') e.note = el.value.trim();
   else if (f==='effort') e.effort = parseH(el.value);
+  else if (f==='kdnr') e.kdnr = el.value.trim();
   else if (f.startsWith('contact.')) m.contact[f.slice(8)] = el.value.trim();
   else m[f] = el.value.trim();
   const nf = nextFocus(); save(); render(); refocus(nf);
@@ -2532,6 +2605,7 @@ $('#migDetail').addEventListener('click', ev=>{
   else if (a==='resume'){ e.status = 'open'; delete e.due; m.log.unshift({ at:Date.now(), text:'Kunde hat geantwortet' }); save(); render(); }
   else if (a==='alldone'){ m.items.forEach(i=>{ if (!i.issue) i.done = true; }); save(); render(); if (m.items.every(i=>i.done) && isOpen(e)) toast('Alles erledigt.', [{label:'Projekt abhaken', fn:()=>{ e.status='done'; save(); render(); }}], 6000); }
   else if (a==='edit') openEntry(e);
+  else if (a==='openall') openProjectLinks(e);
   else if (a==='hist') openHistory(domKey(e.domain));
 });
 $('#migDetail').addEventListener('keydown', ev=>{
