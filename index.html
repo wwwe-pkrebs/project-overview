@@ -81,6 +81,7 @@ header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px
 .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
 .dot.ok{background:#4a8a2f} :root[data-theme=dark] .dot.ok{background:var(--gruen)} .dot.warn{background:var(--warn)} .dot.err{background:var(--neg)}
 #btnTheme{display:flex;align-items:center;padding:5px 8px}
+#extPill{display:flex;align-items:center;gap:7px}
 kbd{font:700 11px var(--f-ui);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--muted)}
 
 main{padding:20px 24px 56px;max-width:1600px;margin:0 auto}
@@ -608,6 +609,7 @@ header{padding:0 24px;min-height:64px;gap:14px;background:var(--card)}
   <div class="vtabs" role="tablist"><button class="vtab active" data-tab="projects">Projekte</button><button class="vtab" data-tab="hours">Stunden</button><button class="vtab" data-tab="mig">Mail &amp; Domain<span class="tcnt" id="migBadge" hidden></span></button><button class="vtab" data-tab="stats">Auswertung</button></div>
   <div class="spacer"></div>
   <button class="btn ghost" id="btnInstall" hidden title="Als eigenes Fenster installieren – startet ohne Browser-Tab">Als App installieren</button>
+  <button class="btn ghost" id="extPill" title="Chrome-Erweiterung für Tab-Gruppen"><span class="dot" id="extDot"></span><span id="extLbl">Tab-Gruppen</span></button>
   <button class="btn ghost" id="btnFile" title="Speicherdatei"><span class="dot" id="fileDot"></span><span id="fileLabel">Speicherdatei</span></button>
   <button class="btn primary proj-only" id="btnAdd" title="Neues Projekt (Taste N)">+ Projekt</button>
   <button class="btn ghost" id="btnSettings">Einstellungen</button>
@@ -817,6 +819,7 @@ header{padding:0 24px;min-height:64px;gap:14px;background:var(--card)}
 
   <h4>Links &amp; Chrome-Erweiterung</h4>
   <div class="field"><label for="sSm">SM-Link ({kdnr} = Kundennummer)</label><input id="sSm"></div>
+  <label class="row" style="font-size:14px;margin-bottom:8px;cursor:pointer"><input type="checkbox" id="sNewWin" style="width:17px;height:17px;accent-color:#9aa70a"> „Alle öffnen“ in einem neuen Chrome-Fenster (braucht die Erweiterung ab Version 1.1)</label>
   <p class="hint" style="margin-top:0">„Alle öffnen“ öffnet IPSI, SM und die eigenen Links eines Projekts. Mit der Erweiterung „Projekt-Übersicht – Tab-Gruppen“ landen sie in einer Tab-Gruppe mit dem Namen der Domain, und eine schon offene Gruppe wird nach vorne geholt. <b id="extState"></b></p>
 
   <h4>IPSI-Brücke</h4>
@@ -997,13 +1000,23 @@ function kdnrFor(domain){
   return hit ? hit.kdnr : '';
 }
 /* Kommunikation mit der Chrome-Erweiterung */
-let extReady = document.documentElement.dataset.puExt === '1', extSeq = 0;
+let extReady = document.documentElement.dataset.puExt === '1', extSeq = 0, extVersion = '';
 const extWait = {};
 window.addEventListener('message', ev=>{
   if (ev.source !== window || !ev.data) return;
-  if (ev.data.type === 'PU_EXT_READY'){ extReady = true; return; }
+  if (ev.data.type === 'PU_EXT_READY'){ extReady = true; extVersion = ev.data.version || extVersion; syncExt(); return; }
   if (ev.data.type === 'PU_RESULT' && extWait[ev.data.id]){ extWait[ev.data.id](ev.data.result || {}); delete extWait[ev.data.id]; }
 });
+function syncExt(){
+  const d = $('#extDot'), l = $('#extLbl'), b = $('#extPill'); if (!d) return;
+  d.className = 'dot ' + (extReady ? 'ok' : '');
+  l.textContent = extReady ? 'Tab-Gruppen' : 'Tab-Gruppen aus';
+  b.title = extReady ? `Erweiterung verbunden${extVersion?' (Version '+extVersion+')':''} – „Alle öffnen“ nutzt Tab-Gruppen${data.settings.openNewWindow!==false?' im neuen Fenster':''}` : 'Erweiterung nicht gefunden – klicken für Hilfe';
+}
+function extHelp(){
+  if (extReady){ toast(`Erweiterung verbunden${extVersion?' (Version '+esc(extVersion)+')':''}. „Alle öffnen“ legt Tab-Gruppen an${data.settings.openNewWindow!==false?' – in einem neuen Fenster':''}.`, [], 5000); return; }
+  toast('Erweiterung nicht gefunden. Prüfen: 1. unter chrome://extensions geladen und eingeschaltet? 2. beim Laden den Ordner gewählt, in dem manifest.json direkt liegt? 3. diese Seite danach mit F5 neu geladen?', [{label:'Erneut prüfen', fn:()=>{ extReady = document.documentElement.dataset.puExt==='1'; syncExt(); extHelp(); }}], 0);
+}
 function openProjectLinks(e){
   const links = projectLinks(e);
   if (!links.length){ toast('Für dieses Projekt sind noch keine Links hinterlegt (IPSI, Kundennummer oder eigene).', [{label:'Bearbeiten', fn:()=>openEntry(e)}], 5000); return; }
@@ -1015,7 +1028,7 @@ function openProjectLinks(e){
       else if (r.mode==='visible') toast(`Gruppe „${esc(title)}“ ist schon offen. Gespeicherte Gruppen kann Chrome nicht automatisch aufklappen.`, [], 5000);
       else if (!r.ok) toast('Die Erweiterung hat nicht geantwortet: '+esc(r.error||'unbekannt'), [], 5000);
     };
-    window.postMessage({ type:'PU_OPEN', id, title, urls: links.map(l=>l.url), color: isMigEntry(e) ? 'green' : 'blue' }, location.origin);
+    window.postMessage({ type:'PU_OPEN', id, title, urls: links.map(l=>l.url), color: isMigEntry(e) ? 'green' : 'blue', newWindow: data.settings.openNewWindow !== false }, location.origin);
     setTimeout(()=>{ if (extWait[id]){ delete extWait[id]; extReady = false; toast('Die Erweiterung reagiert nicht.', [{label:'Ohne Erweiterung öffnen', fn:()=>openProjectLinks(e)}], 8000); } }, 2500);
     return;
   }
@@ -1727,7 +1740,8 @@ $('#btnSettings').onclick = ()=>{
   $('#sMigTypes').value = (s.migTypes||[]).join(', ');
   $('#sSig').value = s.mailSig || '';
   $('#sSm').value = s.smUrl || '';
-  $('#extState').textContent = extReady ? 'Erweiterung: verbunden.' : 'Erweiterung: nicht gefunden – ohne sie öffnen sich die Links als einzelne Tabs.';
+  $('#sNewWin').checked = s.openNewWindow !== false;
+  $('#extState').textContent = extReady ? `Erweiterung: verbunden${extVersion?' (Version '+extVersion+')':''}.` : 'Erweiterung: nicht gefunden – ohne sie öffnen sich die Links als einzelne Tabs.';
   $('#sTplMS').value = (s.mailTpl.Mailsicherung.subject||'') + '\n' + (s.mailTpl.Mailsicherung.body||'');
   $('#sTplDT').value = (s.mailTpl.Domaintransfer.subject||'') + '\n' + (s.mailTpl.Domaintransfer.body||'');
   $('#sTpl').value = Object.entries(s.templates||{}).map(([t,items])=>`${t}: ${items.join('; ')}`).join('\n');
@@ -1753,10 +1767,11 @@ $('#sSave').onclick = ()=>{
   s.migTypes = split($('#sMigTypes').value);
   s.mailSig = $('#sSig').value.trim();
   s.smUrl = $('#sSm').value.trim();
+  s.openNewWindow = $('#sNewWin').checked;
   const tplSplit = v => { const i = v.indexOf('\n'); return i<0 ? { subject:v.trim(), body:'' } : { subject:v.slice(0,i).trim(), body:v.slice(i+1) }; };
   s.mailTpl = { Mailsicherung: tplSplit($('#sTplMS').value), Domaintransfer: tplSplit($('#sTplDT').value) };
   s.templates = Object.fromEntries($('#sTpl').value.split('\n').map(l=>{ const i = l.indexOf(':'); return i>0 ? [l.slice(0,i).trim(), l.slice(i+1).split(';').map(x=>x.trim()).filter(Boolean)] : null; }).filter(x=>x && x[0] && x[1].length));
-  save(); $('#dlgSettings').close(); render();
+  save(); $('#dlgSettings').close(); render(); syncExt();
 };
 $('#sReset').onclick = ()=>{
   if (confirm('Wirklich ALLE Daten löschen? Vorher exportieren!')){ data = normalize({}); save(); $('#dlgSettings').close(); render(); }
@@ -2620,6 +2635,7 @@ $('#migDetail').addEventListener('keydown', ev=>{
 });
 $('#migDetail').addEventListener('input', ev=>{ if (ev.target.matches('textarea.note-ta')){ const t = ev.target; t.style.height='auto'; t.style.height = Math.min(t.scrollHeight+2, innerHeight*.5)+'px'; } });
 
+$('#extPill').onclick = extHelp;
 /* ---------- Tabs & Start ---------- */
 function setTab(t){
   ['projects','hours','mig','stats'].forEach(x=>document.body.classList.toggle('tab-'+x, x===t));
@@ -2631,7 +2647,7 @@ function setTab(t){
 }
 document.querySelectorAll('.vtab').forEach(b=> b.onclick = ()=> setTab(b.dataset.tab));
 
-render();
+render(); syncExt();
 let startTab = 'projects'; try { startTab = localStorage.getItem('projekt-uebersicht-tab') || 'projects'; } catch(e){}
 setTab(['projects','hours','mig','stats'].includes(startTab) ? startTab : 'projects');
 initFile().then(()=>{ handleHash(); if ($('#gate').hidden) warnMissing(); });
