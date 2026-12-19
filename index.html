@@ -423,6 +423,29 @@ body:not(.tab-projects) .proj-only{display:none!important}
 .privacy{font-size:12.5px;color:var(--muted);margin-top:8px}
 @media (max-width:1250px){.mig{grid-template-columns:1fr}.mig-side{position:static;max-height:none}.mcards{max-height:320px}.mig-body{grid-template-columns:1fr}.mig-body > section + section{border-left:none}.mi,.mi-head{grid-template-columns:auto 100px 1fr 1fr auto}.mi input[data-mi=note]{grid-column:2/-2}.mi-head span:nth-child(5){display:none}}
 
+/* ---------- Auswertung v2 ---------- */
+.stbl tr.grp td:first-child{padding:0}
+.stbl .tg{display:flex;align-items:center;gap:8px;width:100%;border:none;background:none;padding:7px 10px;font:inherit;font-weight:700;color:var(--ink);text-align:left;cursor:pointer}
+.stbl .tg::before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:2px}
+.stbl .tg[aria-expanded=true]::before{transform:rotate(45deg)}
+.stbl .tg small{font-weight:500;color:var(--muted)}
+.stbl tr.sub td:first-child{padding-left:30px;color:var(--ink2)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.sgrid .card h2{font-size:13px}
+.wkd{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;align-items:end;height:150px;margin-top:6px}
+.wkd .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;cursor:default}
+.wkd .bw{flex:1;width:100%;max-width:34px;display:flex;align-items:flex-end}
+.wkd .b{width:100%;background:var(--bar);border-radius:4px 4px 0 0}
+.wkd .b.ok{background:var(--bar-ok)}
+.wkd .v{font-size:12px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.wkd .l{font-size:12px;font-weight:700;color:var(--muted)}
+.slist2{list-style:none;margin:0;padding:0;font-size:14px}
+.slist2 li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line2)}
+.slist2 li:first-child{border-top:none}
+.slist2 b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bigline{display:flex;align-items:baseline;gap:8px;margin:2px 0 10px}
+.bigline .big{font-size:30px}
+
 /* ---------- Akkordeon ---------- */
 details.acc{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--card)}
 details.acc > summary{cursor:pointer;list-style:none;padding:11px 14px;font:700 15px var(--f-display);display:flex;align-items:center;gap:10px}
@@ -721,9 +744,10 @@ header{padding:0 24px;min-height:64px;gap:14px;background:var(--card)}
     <section class="card"><div class="card-h"><h2>Abgeschlossene Projekte je Monat</h2><span class="hint">ohne „zählt nicht“-Typen</span></div><div class="chart" id="chProj"></div></section>
   </div>
   <section class="panel">
-    <div class="panel-h"><h3>Monate im Detail</h3><span class="hint">Grau = zählt nicht als Projekt</span></div>
+    <div class="panel-h"><h3>Monate im Detail</h3><span class="hint">Zeilen mit ▸ lassen sich aufklappen · grau = zählt nicht als Projekt</span></div>
     <div class="stbl-wrap"><table class="stbl" id="sTable"></table></div>
   </section>
+  <div class="sgrid" id="sMore"></div>
 </div>
 
 <!-- ================= VERTRETUNG ================= -->
@@ -1030,6 +1054,7 @@ function normalize(d){
   r.hours = d.hours || {};
   r.months = d.months || {};
   r.entries = d.entries || [];
+  r.entries.forEach(e=>{ if (!('createdAt' in e)) e.createdAt = 0; if (e.status==='done' && !('doneAt' in e)) e.doneAt = 0; });   // 0 = unbekannt (vor der Erfassung)
   if (!r.settings.v2init){
     ['Mailsicherung','Domaintransfer','Customer Care'].forEach(t=>{ if (!r.settings.types.includes(t)) r.settings.types.push(t); });
     r.settings.v2init = true;
@@ -1042,7 +1067,16 @@ function load(){
   return normalize({});
 }
 function cacheLocal(){ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){} }
-function save(){ data.savedAt = Date.now(); cacheLocal(); scheduleWrite(); snapshot(); }
+function save(){
+  const t = Date.now();
+  data.entries.forEach(e=>{
+    if (e.createdAt === undefined) e.createdAt = t;
+    if (e.status==='done'){ if (e.doneAt === undefined) e.doneAt = t; }
+    else if ('doneAt' in e) delete e.doneAt;
+  });
+  if (!data.trackSince) data.trackSince = t;
+  data.savedAt = t; cacheLocal(); scheduleWrite(); snapshot();
+}
 
 function monthKey(y,m){ return `${y}-${pad(m)}`; }
 function monthCfg(key){
@@ -2477,18 +2511,94 @@ function renderStats(){
   const types = Object.keys(PY.byTypeAll).sort((a,b)=>PY.byTypeAll[b]-PY.byTypeAll[a] || a.localeCompare(b));
   const th = keys.map((k,i)=>`<th class="${k===cur?'cur':''}">${MONTHS[i].slice(0,3)}</th>`).join('');
   const cell = (v,k,f=x=>x) => `<td class="${!v?'z':''} ${k===cur?'cur':''}">${v?f(v):'–'}</td>`;
+  // Zusatzwerte je Monat
+  const start = hStart();
+  const X = keys.map(k=>{
+    const [yy,mm] = k.split('-').map(Number), last = new Date(yy,mm,0).getDate();
+    let wd=0, vac=0, sick=0;
+    for (let i=1;i<=last;i++){ const d = `${k}-${pad(i)}`, t = data.hours[d]?.type; if (t==='urlaub') vac++; if (t==='halb') vac+=.5; if (t==='krank') sick++; if (d>=start && hIst(d)>0) wd++; }
+    const endD = `${k}-${pad(last)}`;
+    const bal = k<=cur && endD>=start ? hTotalBalance(endD < todayIso() ? endD : todayIso()) : null;
+    return { avg: wd ? H[keys.indexOf(k)].ist/wd : 0, vac, sick, bal };
+  });
+  const tg = (id, label, extra) => `<button class="tg" data-sg="${id}" aria-expanded="${!!statsOpen[id]}">${label}${extra?` <small>${extra}</small>`:''}</button>`;
   let rows = '';
-  rows += `<tr><td>Arbeitszeit (h)</td>${H.map((h,i)=>cell(h.ist,keys[i],hm)).join('')}<td class="tot">${hm(ist)}</td></tr>`;
+  rows += `<tr class="grp"><td>${tg('time','Arbeitszeit (h)', statsOpen.time?'':'mehr')}</td>${H.map((h,i)=>cell(h.ist,keys[i],hm)).join('')}<td class="tot">${hm(ist)}</td></tr>`;
   rows += `<tr><td>Soll (h)</td>${H.map((h,i)=>cell(h.soll,keys[i],hm)).join('')}<td class="tot">${hm(soll)}</td></tr>`;
   rows += `<tr><td>Erfüllung</td>${H.map((h,i)=>`<td class="${!h.soll||keys[i]>cur?'z':(h.pct>=100?'pos':'')} ${keys[i]===cur?'cur':''}">${h.soll&&keys[i]<=cur?fmt0(h.pct)+' %':'–'}</td>`).join('')}<td class="tot">${soll?fmt0(pct)+' %':'–'}</td></tr>`;
+  if (statsOpen.time){
+    const wdAll = X.reduce((a,x,i)=>a+(x.avg?H[i].ist/x.avg:0),0);
+    rows += `<tr class="sub"><td>Ø pro Arbeitstag</td>${X.map((x,i)=>cell(x.avg,keys[i],hm)).join('')}<td class="tot">${wdAll?hm(ist/wdAll):'–'}</td></tr>`;
+    const lastBal = [...X].reverse().find(x=>x.bal!=null);
+    rows += `<tr class="sub"><td>Überstunden (Monatsende)</td>${X.map((x,i)=>`<td class="${x.bal==null?'z':(x.bal>=0?'pos':'neg')} ${keys[i]===cur?'cur':''}">${x.bal==null?'–':hm(x.bal,true)}</td>`).join('')}<td class="tot">${lastBal?hm(lastBal.bal,true):'–'}</td></tr>`;
+    rows += `<tr class="sub"><td>Urlaub (Tage)</td>${X.map((x,i)=>cell(x.vac,keys[i],fmt0)).join('')}<td class="tot">${fmt0(X.reduce((a,x)=>a+x.vac,0))}</td></tr>`;
+    rows += `<tr class="sub"><td>Krank (Tage)</td>${X.map((x,i)=>cell(x.sick,keys[i])).join('')}<td class="tot">${X.reduce((a,x)=>a+x.sick,0)}</td></tr>`;
+  }
   if (bonusOn) rows += `<tr><td>Prämie (Entwurf)</td>${bonuses.map((b,i)=>cell(b,keys[i],eur)).join('')}<td class="tot">${eur(bSum)}</td></tr>`;
-  rows += `<tr class="grp"><td>Projekte erledigt</td>${P.map((p,i)=>cell(p.done,keys[i])).join('')}<td class="tot">${PY.done}</td></tr>`;
-  rows += `<tr><td>Verschiedene Typen</td>${P.map((p,i)=>cell(p.kinds,keys[i])).join('')}<td class="tot">${PY.kinds}</td></tr>`;
-  types.forEach(t=>{
-    const off = isExcluded(t==='Ohne Typ'?'':t);
-    rows += `<tr class="${off?'off':''}"><td>${esc(t)}</td>${P.map((p,i)=>cell(p.byTypeAll[t]||0,keys[i])).join('')}<td class="tot">${PY.byTypeAll[t]}</td></tr>`;
-  });
+  rows += `<tr class="grp"><td>${tg('proj','Projekte erledigt', statsOpen.proj?'':`nach Typ (${types.length})`)}</td>${P.map((p,i)=>cell(p.done,keys[i])).join('')}<td class="tot">${PY.done}</td></tr>`;
+  if (statsOpen.proj){
+    rows += `<tr class="sub"><td>Verschiedene Typen</td>${P.map((p,i)=>cell(p.kinds,keys[i])).join('')}<td class="tot">${PY.kinds}</td></tr>`;
+    types.forEach(t=>{
+      const off = isExcluded(t==='Ohne Typ'?'':t);
+      rows += `<tr class="sub ${off?'off':''}"><td>${esc(t)}</td>${P.map((p,i)=>cell(p.byTypeAll[t]||0,keys[i])).join('')}<td class="tot">${PY.byTypeAll[t]}</td></tr>`;
+    });
+  }
   $('#sTable').innerHTML = `<thead><tr><th></th>${th}<th>Σ</th></tr></thead><tbody>${rows}</tbody>`;
+  renderStatsMore(y, PY);
+}
+let statsOpen = {}; try { statsOpen = JSON.parse(localStorage.getItem('pu-stats-open')||'{}'); } catch(e){}
+$('#sTable').addEventListener('click', ev=>{
+  const b = ev.target.closest('[data-sg]'); if (!b) return;
+  statsOpen[b.dataset.sg] = !statsOpen[b.dataset.sg];
+  try { localStorage.setItem('pu-stats-open', JSON.stringify(statsOpen)); } catch(e){}
+  renderStats();
+});
+function renderStatsMore(y, PY){
+  const yEntries = data.entries.filter(e=>e.month.startsWith(y+'-'));
+  // Ø Stunden je Wochentag
+  const sum = Array(7).fill(0), cnt = Array(7).fill(0), start = hStart(), t = todayIso();
+  Object.keys(data.hours).forEach(d=>{ if (!d.startsWith(y+'-') || d<start || d>t) return; const h = hIst(d); if (h>0){ const w = (new Date(d+'T12:00:00').getDay()+6)%7; sum[w]+=h; cnt[w]++; } });
+  const wdN = ['Mo','Di','Mi','Do','Fr','Sa','So'];
+  const days = [0,1,2,3,4,5,6].filter(i=> i<5 || cnt[i]);
+  const avgs = days.map(i=> cnt[i] ? sum[i]/cnt[i] : 0), top = Math.max(...avgs, ...days.map(i=>num(data.hset.week[i])), 1);
+  const wk = cnt.some(Boolean) ? `<div class="wkd" style="--n:${days.length}">${days.map((i,j)=>{ const soll = num(data.hset.week[i]);
+      return `<div class="col" data-tip="${wdN[i]}: Ø ${hm(avgs[j])} h an ${cnt[i]} Tagen · Soll ${hm(soll)} h"><span class="v">${avgs[j]?hm(avgs[j]):'–'}</span><div class="bw"><div class="b ${soll && avgs[j]>=soll?'ok':''}" style="height:${avgs[j]/top*100}%"></div></div><span class="l">${wdN[i]}</span></div>`; }).join('')}</div>`
+    : '<div class="hint">Noch keine Arbeitszeiten in diesem Jahr.</div>';
+
+  // Projekt-Typen
+  const mix = mixRows(PY.byTypeAll, 8);
+
+  // Mail & Domain
+  const mig = yEntries.filter(isMigEntry);
+  const items = mig.flatMap(e=>e.mig?.items||[]);
+  const probs = {}; items.filter(i=>i.issue && !i.done).forEach(i=>{ probs[i.issue] = (probs[i.issue]||0)+1; });
+  const contacts = mig.reduce((a,e)=>a+(e.mig?.log?.length||0),0);
+  const migHtml = mig.length ? `<div class="bigline"><span class="big">${mig.filter(e=>e.status==='done').length}</span><span class="hint">von ${mig.length} erledigt</span></div>
+    <ul class="slist2"><li>Postfächer &amp; Domains erledigt<b>${items.filter(i=>i.done).length} / ${items.length}</b></li>
+      <li>Kundenkontakte vermerkt<b>${contacts}</b></li>
+      ${Object.entries(probs).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<li><span class="warn">${esc(k)}</span><b>${n}</b></li>`).join('') || '<li>Offene Probleme<b>keine</b></li>'}</ul>`
+    : '<div class="hint">Keine Mailsicherungen oder Domaintransfers in diesem Jahr.</div>';
+
+  // Aufwand & Durchlaufzeit je Typ
+  const eff = {}, dur = {};
+  yEntries.forEach(e=>{
+    const tn = typeName(e);
+    if (num(e.effort)>0){ (eff[tn] ||= []).push(num(e.effort)); }
+    if (e.createdAt>0 && e.doneAt>0 && e.doneAt>=e.createdAt){ (dur[tn] ||= []).push((e.doneAt-e.createdAt)/864e5); }
+  });
+  const avg = a => a.reduce((x,y)=>x+y,0)/a.length;
+  const effRows = Object.entries(eff).sort((a,b)=>b[1].length-a[1].length).slice(0,6).map(([k,a])=>`<li>${esc(k)} <span class="hint">(${a.length}×)</span><b>Ø ${hm(avg(a))} h</b></li>`).join('');
+  const durRows = Object.entries(dur).sort((a,b)=>b[1].length-a[1].length).slice(0,6).map(([k,a])=>`<li>${esc(k)} <span class="hint">(${a.length}×)</span><b>Ø ${fmt0(avg(a))} Tage</b></li>`).join('');
+  const since = data.trackSince ? new Date(data.trackSince).toLocaleDateString('de-DE') : 'heute';
+
+  $('#sMore').innerHTML = `
+    <section class="card"><div class="card-h"><h2>Ø je Wochentag</h2><span class="hint">grün = Soll erreicht</span></div>${wk}</section>
+    <section class="card"><div class="card-h"><h2>Projekt-Typen ${y}</h2><span class="hint">${PY.done} erledigt</span></div><div class="mixmini" style="margin-top:0">${mix}</div></section>
+    <section class="card"><div class="card-h"><h2>Mail &amp; Domain ${y}</h2></div>${migHtml}</section>
+    <section class="card"><div class="card-h"><h2>Aufwand &amp; Durchlaufzeit</h2></div>
+      <ul class="slist2">${effRows || '<li class="hint">Noch kein Aufwand an Projekten eingetragen.</li>'}</ul>
+      <div class="hint" style="margin:12px 0 4px;font-weight:700">Anlegen bis Erledigt</div>
+      <ul class="slist2">${durRows || `<li class="hint">Wird ab ${since} gesammelt – erscheint, sobald neue Projekte erledigt sind.</li>`}</ul></section>`;
 }
 $('#sPrev').onclick = ()=>{ sYear--; renderStats(); };
 $('#sNext').onclick = ()=>{ sYear++; renderStats(); };
@@ -2828,11 +2938,11 @@ function vtSuggest(e){
 function vtMail(){
   const h = data.handover, s = data.settings, tpl = s.mailTpl.Vertretung || MAIL_TPL_DEFAULT().Vertretung;
   const list = vtEntries().filter(e=>!h.skip[e.id]);
-  const blocks = list.map((e,i)=>{
-    const head = `${i+1}) ${e.domain||'(ohne Bezeichnung)'} – ${e.type||'Projekt'}${isWait(e)?` (wartet auf Kunde${e.due?' bis '+dt(e.due):''})`:''}`;
-    const links = projectLinks(e).map(l=>`${l.label}: ${l.url}`);
-    const note = (e.handover || '').split('\n').filter(x=>x.trim()).map(x=>'   '+x.trim());
-    return [head, ...(links.length?['   '+links.join('  ·  ')]:[]), ...note].join('\n');
+  const blocks = list.map(e=>{
+    const head = `${e.domain||'(ohne Bezeichnung)'} – ${e.type||'Projekt'}${isWait(e)?` (wartet auf Kunde${e.due?' bis '+dt(e.due):''})`:''}`;
+    const ipsi = isIpsi(e.url) ? [`IPSI: ${e.url}`] : [];
+    const note = (e.handover || '').split('\n').filter(x=>x.trim()).map(x=>x.trim());
+    return [head, ...ipsi, ...(note.length ? ['[Notiz]', ...note] : [])].join('\n');
   }).join('\n\n');
   const zur = h.to ? longDate(nextWorkday(h.to)) : '…';
   const fill = t => String(t||'').replace(/\{vertretung\}/g, h.name || '…').replace(/\{von\}/g, longDate(h.from)).replace(/\{bis\}/g, longDate(h.to))
