@@ -82,10 +82,14 @@ header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px
 .dot.ok{background:#4a8a2f} :root[data-theme=dark] .dot.ok{background:var(--gruen)} .dot.warn{background:var(--warn)} .dot.err{background:var(--neg)}
 #btnTheme{display:flex;align-items:center;padding:5px 8px}
 #extPill{display:flex;align-items:center;gap:7px}
+@media (max-width:1720px){ header{gap:8px} .vtab,.vtab+.vtab{padding:0 10px} #extLbl{display:none} #extPill{padding:5px 9px} #btnFile{max-width:170px} .brand h1{font-size:19px} }
+.hbtn{display:flex;align-items:center;gap:7px}
+@media (max-width:1720px){ .hbtn span{display:none} .hbtn{padding:5px 8px} }
+@media (max-width:1320px){ #btnFile{max-width:130px} .brand h1{font-size:17px} }
 kbd{font:700 11px var(--f-ui);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--muted)}
 
 main{padding:20px 24px 56px;max-width:1600px;margin:0 auto}
-body:not(.tab-projects) #viewProjects, body:not(.tab-hours) #viewHours, body:not(.tab-stats) #viewStats, body:not(.tab-mig) #viewMig{display:none}
+body:not(.tab-projects) #viewProjects, body:not(.tab-hours) #viewHours, body:not(.tab-stats) #viewStats, body:not(.tab-mig) #viewMig, body:not(.tab-vt) #viewVt{display:none}
 body:not(.tab-projects) .proj-only{display:none!important}
 
 /* ---------- Jahres-Streifen ---------- */
@@ -419,6 +423,37 @@ body:not(.tab-projects) .proj-only{display:none!important}
 .privacy{font-size:12.5px;color:var(--muted);margin-top:8px}
 @media (max-width:1250px){.mig{grid-template-columns:1fr}.mig-side{position:static;max-height:none}.mcards{max-height:320px}.mig-body{grid-template-columns:1fr}.mig-body > section + section{border-left:none}.mi,.mi-head{grid-template-columns:auto 100px 1fr 1fr auto}.mi input[data-mi=note]{grid-column:2/-2}.mi-head span:nth-child(5){display:none}}
 
+/* ---------- Akkordeon ---------- */
+details.acc{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--card)}
+details.acc > summary{cursor:pointer;list-style:none;padding:11px 14px;font:700 15px var(--f-display);display:flex;align-items:center;gap:10px}
+details.acc > summary::-webkit-details-marker{display:none}
+details.acc > summary::before{content:"";width:6px;height:15px;background:var(--gruen);transform:skewX(-16deg);flex:none}
+details.acc > summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+details.acc[open] > summary::after{transform:rotate(-135deg)}
+details.acc > summary:hover{background:var(--hover);border-radius:10px}
+.acc-s{font:500 13px var(--f-ui);color:var(--muted)}
+.acc-b{padding:4px 14px 14px}
+
+/* ---------- Vertretung ---------- */
+.vt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.vt-form{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.vt-form label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.vt-form input{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 9px;background:var(--input)}
+.vtlist{list-style:none;margin:0;padding:0}
+.vtlist > li{padding:12px 18px;border-bottom:1px solid var(--line2)}
+.vtlist > li.off{opacity:.55}
+.vt-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vt-h input[type=checkbox]{width:18px;height:18px;accent-color:#9aa70a}
+.vt-h b{font-size:15px}
+.vt-h .sp{flex:1}
+.vtlist textarea{width:100%;margin-top:8px;min-height:62px;border:1px solid var(--line);border-radius:6px;padding:7px 10px;background:var(--input);resize:vertical;font:500 14px/1.5 var(--f-ui)}
+.vt-prev{position:sticky;top:80px;max-height:calc(100vh - 100px);display:flex;flex-direction:column}
+.vt-mail{padding:14px 18px;overflow-y:auto;flex:1}
+.vt-sub{font-weight:700;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.vt-body{white-space:pre-wrap;font:500 14px/1.55 var(--f-ui);margin:0;color:var(--ink2)}
+.vt-act{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line)}
+@media (max-width:1250px){.vt{grid-template-columns:1fr}.vt-prev{position:static;max-height:none}.vt-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* ---------- Gate (Speicherdatei verbinden) ---------- */
 #gate{position:fixed;inset:0;z-index:50;background:var(--backdrop);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
 .gate-card{background:var(--card);border:1px solid var(--line);border-radius:10px;max-width:480px;width:100%;padding:26px 28px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -616,13 +651,14 @@ header{padding:0 24px;min-height:64px;gap:14px;background:var(--card)}
 
 <header>
   <div class="brand"><i></i><h1>Projekt-Übersicht</h1></div>
-  <div class="vtabs" role="tablist"><button class="vtab active" data-tab="projects">Projekte</button><button class="vtab" data-tab="hours">Stunden</button><button class="vtab" data-tab="mig">Mail &amp; Domain<span class="tcnt" id="migBadge" hidden></span></button><button class="vtab" data-tab="stats">Auswertung</button></div>
+  <div class="vtabs" role="tablist"><button class="vtab active" data-tab="projects">Projekte</button><button class="vtab" data-tab="hours">Stunden</button><button class="vtab" data-tab="mig">Mail &amp; Domain<span class="tcnt" id="migBadge" hidden></span></button><button class="vtab" data-tab="vt">Vertretung</button><button class="vtab" data-tab="stats">Auswertung</button></div>
   <div class="spacer"></div>
   <button class="btn ghost" id="btnInstall" hidden title="Als eigenes Fenster installieren – startet ohne Browser-Tab">Als App installieren</button>
   <button class="btn ghost" id="extPill" title="Chrome-Erweiterung für Tab-Gruppen"><span class="dot" id="extDot"></span><span id="extLbl">Tab-Gruppen</span></button>
   <button class="btn ghost" id="btnFile" title="Speicherdatei"><span class="dot" id="fileDot"></span><span id="fileLabel">Speicherdatei</span></button>
   <button class="btn primary proj-only" id="btnAdd" title="Neues Projekt (Taste N)">+ Projekt</button>
-  <button class="btn ghost" id="btnSettings">Einstellungen</button>
+  <button class="btn ghost hbtn" id="btnTpl" title="Checklisten- und Mail-Vorlagen" aria-label="Vorlagen"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Vorlagen</span></button>
+  <button class="btn ghost hbtn" id="btnSettings" title="Einstellungen" aria-label="Einstellungen"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Einstellungen</span></button>
   <button class="btn ghost" id="btnTheme"></button>
 </header>
 
@@ -688,6 +724,36 @@ header{padding:0 24px;min-height:64px;gap:14px;background:var(--card)}
     <div class="panel-h"><h3>Monate im Detail</h3><span class="hint">Grau = zählt nicht als Projekt</span></div>
     <div class="stbl-wrap"><table class="stbl" id="sTable"></table></div>
   </section>
+</div>
+
+<!-- ================= VERTRETUNG ================= -->
+<div id="viewVt">
+  <div class="vt">
+    <div>
+      <section class="panel">
+        <div class="panel-h"><h2>vertretung</h2><span class="hint" id="vtInfo"></span></div>
+        <div class="vt-form">
+          <div><label for="vtFrom">Urlaub von</label><input type="date" id="vtFrom" data-vt="from"></div>
+          <div><label for="vtTo">bis einschließlich</label><input type="date" id="vtTo" data-vt="to"></div>
+          <div><label for="vtName">Vertretung</label><input id="vtName" data-vt="name" placeholder="Vorname"></div>
+          <div><label for="vtMail">E-Mail der Vertretung</label><input id="vtMail" data-vt="email" placeholder="kollege@…"></div>
+          <div><label for="vtMe">Dein Name (Gruß)</label><input id="vtMe" data-vt="me"></div>
+        </div>
+        <div class="toolbar"><span class="hint" id="vtSel"></span><div class="spacer"></div>
+          <button class="btn ghost sm" id="vtAllSug" title="Bei allen Projekten ohne Übergabe-Notiz den Vorschlag einfügen">Leere mit Vorschlag füllen</button>
+          <button class="btn ghost sm" id="vtNone">Keine</button><button class="btn ghost sm" id="vtAll">Alle</button></div>
+        <ul class="vtlist" id="vtList"></ul>
+      </section>
+    </div>
+    <aside class="panel vt-prev">
+      <div class="panel-h"><h3>Mail-Vorschau</h3><button class="btn ghost sm" id="vtTplBtn">Vorlage bearbeiten</button></div>
+      <div class="vt-mail">
+        <div class="vt-sub" id="vtSub"></div>
+        <pre class="vt-body" id="vtBody"></pre>
+      </div>
+      <div class="vt-act"><button class="btn ghost" id="vtCopy">Text kopieren</button><button class="btn primary" id="vtOpen">Im Mailprogramm öffnen</button></div>
+    </aside>
+  </div>
 </div>
 
 <!-- ================= MAIL & DOMAIN ================= -->
@@ -793,70 +859,83 @@ header{padding:0 24px;min-height:64px;gap:14px;background:var(--card)}
 <!-- Einstellungen -->
 <dialog id="dlgSettings"><div class="dlg">
   <h3>Einstellungen</h3>
-  <div class="grid2">
-    <div class="field"><label for="sSwitch">Neues System ab Monat</label><input type="month" id="sSwitch"></div>
-    <div class="field"><label for="sExclude">Typen, die nicht als Projekt zählen</label><input id="sExclude" placeholder="z. B. Meeting"></div>
-  </div>
-  <div class="field"><label for="sTypes">Projekt-Typen (kommagetrennt, Reihenfolge = Auswahlliste)</label><input id="sTypes"></div>
-
-  <h4>Prämie (Entwurf – Modell steht noch nicht fest)</h4>
-  <div class="field"><label for="sBMode">Berechnung</label>
-    <select id="sBMode">
-      <option value="off">Keine Prämie anzeigen</option>
-      <option value="count">Staffel nach Anzahl abgeschlossener Projekte pro Monat</option>
-      <option value="kinds">Staffel nach Anzahl verschiedener Projekt-Typen pro Monat</option>
-      <option value="rate">Betrag pro abgeschlossenem Projekt je Typ</option>
-    </select></div>
-  <div class="grid2">
-    <div class="field"><label for="sBTiers">Staffel (ab Anzahl : €)</label><textarea id="sBTiers" placeholder="10 : 50&#10;15 : 100"></textarea></div>
-    <div class="field"><label for="sBRates">Betrag je Typ (Typ : €)</label><textarea id="sBRates" placeholder="Mailsicherung : 5&#10;Domaintransfer : 5"></textarea></div>
-  </div>
-  <p class="hint">Ab dem Umstellungsmonat zählt für die Erfüllung nur die Arbeitszeit: 100 % = Monats-Soll aus den Stunden-Einstellungen erreicht.</p>
-
-  <h4>Checklisten-Vorlagen je Typ</h4>
-  <div class="field"><label for="sTpl">Eine Zeile pro Typ: „Typ: Punkt; Punkt; …“ – wird beim Anlegen eines Projekts dieses Typs übernommen</label><textarea id="sTpl" style="min-height:130px"></textarea></div>
-
-  <h4>Mail &amp; Domain</h4>
-  <div class="grid2">
+  <details class="acc" open><summary>Allgemein</summary><div class="acc-b">
+    <div class="grid2">
+      <div class="field"><label for="sSwitch">Neues System ab Monat</label><input type="month" id="sSwitch"></div>
+      <div class="field"><label for="sExclude">Typen, die nicht als Projekt zählen</label><input id="sExclude" placeholder="z. B. Meeting"></div>
+    </div>
+    <div class="field"><label for="sTypes">Projekt-Typen (kommagetrennt, Reihenfolge = Auswahlliste)</label><input id="sTypes"></div>
     <div class="field"><label for="sMigTypes">Typen im Reiter „Mail &amp; Domain“</label><input id="sMigTypes"></div>
-    <div class="field"><label for="sSig">Signatur für Kunden-Mails</label><input id="sSig"></div>
-  </div>
-  <div class="grid2">
-    <div class="field"><label for="sTplMS">Mail-Vorlage Mailsicherung (1. Zeile = Betreff)</label><textarea id="sTplMS" style="min-height:200px"></textarea></div>
-    <div class="field"><label for="sTplDT">Mail-Vorlage Domaintransfer (1. Zeile = Betreff)</label><textarea id="sTplDT" style="min-height:200px"></textarea></div>
-  </div>
-  <p class="hint" style="margin-top:0">Platzhalter: {name} Ansprechpartner · {domain} · {liste} fehlende Angaben · {provider} alter Anbieter · {signatur}</p>
+  </div></details>
 
-  <h4>Links &amp; Chrome-Erweiterung</h4>
-  <div class="field"><label for="sSm">SM-Link ({kdnr} = Kundennummer)</label><input id="sSm"></div>
-  <label class="row" style="font-size:14px;margin-bottom:8px;cursor:pointer"><input type="checkbox" id="sNewWin" style="width:17px;height:17px;accent-color:#9aa70a"> „Alle öffnen“ in einem neuen Chrome-Fenster (braucht die Erweiterung ab Version 1.1)</label>
-  <p class="hint" style="margin-top:0">„Alle öffnen“ öffnet IPSI, SM und die eigenen Links eines Projekts. Mit der Erweiterung „Projekt-Übersicht – Tab-Gruppen“ landen sie in einer Tab-Gruppe mit dem Namen der Domain, und eine schon offene Gruppe wird nach vorne geholt. <b id="extState"></b></p>
+  <details class="acc"><summary>Prämie <span class="acc-s">Entwurf – Modell steht noch nicht fest</span></summary><div class="acc-b">
+    <div class="field"><label for="sBMode">Berechnung</label>
+      <select id="sBMode">
+        <option value="off">Keine Prämie anzeigen</option>
+        <option value="count">Staffel nach Anzahl abgeschlossener Projekte pro Monat</option>
+        <option value="kinds">Staffel nach Anzahl verschiedener Projekt-Typen pro Monat</option>
+        <option value="rate">Betrag pro abgeschlossenem Projekt je Typ</option>
+      </select></div>
+    <div class="grid2">
+      <div class="field"><label for="sBTiers">Staffel (ab Anzahl : €)</label><textarea id="sBTiers" placeholder="10 : 50&#10;15 : 100"></textarea></div>
+      <div class="field"><label for="sBRates">Betrag je Typ (Typ : €)</label><textarea id="sBRates" placeholder="Mailsicherung : 5&#10;Domaintransfer : 5"></textarea></div>
+    </div>
+    <p class="hint" style="margin:0">Ab dem Umstellungsmonat zählt für die Erfüllung nur die Arbeitszeit: 100 % = Monats-Soll aus den Stunden-Einstellungen erreicht.</p>
+  </div></details>
 
-  <h4>IPSI-Brücke</h4>
-  <p class="hint" style="margin-top:0">Den Knopf unten in die Lesezeichenleiste ziehen. Auf einer IPSI-Projektseite anklicken: Die Übersicht öffnet „Neues Projekt“ mit Link, Domain und – wenn erkennbar – Typ. Tipp: Vorher die Domain auf der Seite markieren, dann wird genau die übernommen. Funktioniert mit der GitHub-Adresse, nicht mit der lokalen Datei.</p>
-  <a class="bm" id="bmLink" href="#" onclick="return false">+ In Projekt-Übersicht</a>
+  <details class="acc"><summary>Links &amp; Chrome-Erweiterung <span class="acc-s" id="extStateS"></span></summary><div class="acc-b">
+    <div class="field"><label for="sSm">SM-Link ({kdnr} = Kundennummer)</label><input id="sSm"></div>
+    <label class="row" style="font-size:14px;margin-bottom:8px;cursor:pointer"><input type="checkbox" id="sNewWin" style="width:17px;height:17px;accent-color:#9aa70a"> „Alle öffnen“ in einem neuen Chrome-Fenster (braucht die Erweiterung ab Version 1.1)</label>
+    <p class="hint" style="margin:0">„Alle öffnen“ öffnet IPSI, SM und die eigenen Links eines Projekts. Mit der Erweiterung „Projekt-Übersicht – Tab-Gruppen“ landen sie in einer Tab-Gruppe mit dem Namen der Domain, und eine schon offene Gruppe wird nach vorne geholt. <b id="extState"></b></p>
+  </div></details>
 
-  <h4>Sicherungen</h4>
-  <p class="hint" style="margin-top:0">Einmal täglich wird automatisch ein Stand im Browser gesichert (die letzten 30 Tage), zusätzlich vor jedem Laden eines fremden Stands. Optional landet eine Kopie pro Tag in einem Ordner, z. B. „OneDrive/Projekt-Übersicht/Sicherungen“.</p>
-  <div class="row"><button class="btn ghost" id="bDir">Sicherungsordner wählen</button><span class="hint" id="bDirInfo"></span></div>
-  <ul class="snaps" id="snapList"></ul>
+  <details class="acc"><summary>IPSI-Brücke</summary><div class="acc-b">
+    <p class="hint" style="margin-top:0">Den Knopf unten in die Lesezeichenleiste ziehen. Auf einer IPSI-Projektseite anklicken: Die Übersicht öffnet „Neues Projekt“ mit Link, Domain und – wenn erkennbar – Typ. Tipp: Vorher die Domain auf der Seite markieren, dann wird genau die übernommen.</p>
+    <a class="bm" id="bmLink" href="#" onclick="return false">+ In Projekt-Übersicht</a>
+  </div></details>
 
-  <h4>Daten</h4>
-  <div class="row"><button class="btn ghost" id="btnExport">Export (JSON herunterladen)</button><button class="btn ghost" id="btnImport">Import</button><input type="file" id="fileImport" accept=".json,application/json" hidden></div>
+  <details class="acc"><summary>Sicherungen &amp; Daten</summary><div class="acc-b">
+    <p class="hint" style="margin-top:0">Einmal täglich wird automatisch ein Stand im Browser gesichert (die letzten 30 Tage), zusätzlich vor jedem Laden eines fremden Stands. Optional landet eine Kopie pro Tag in einem Ordner, z. B. „OneDrive/Projekt-Übersicht/Sicherungen“.</p>
+    <div class="row"><button class="btn ghost" id="bDir">Sicherungsordner wählen</button><span class="hint" id="bDirInfo"></span></div>
+    <ul class="snaps" id="snapList"></ul>
+    <div class="row" style="margin-top:12px"><button class="btn ghost" id="btnExport">Export (JSON herunterladen)</button><button class="btn ghost" id="btnImport">Import</button><input type="file" id="fileImport" accept=".json,application/json" hidden></div>
+  </div></details>
 
-  <details class="legacybox"><summary>Altes Punkte-System (Monate vor der Umstellung)</summary>
-    <div class="field" style="margin-top:10px"><label for="sDefMs">Standard-Meilensteine (kommagetrennt)</label><input id="sDefMs"></div>
+  <details class="acc"><summary>Altes Punkte-System <span class="acc-s">Monate vor der Umstellung</span></summary><div class="acc-b">
+    <div class="field"><label for="sDefMs">Standard-Meilensteine (kommagetrennt)</label><input id="sDefMs"></div>
     <div class="field"><label for="sPresets">Schnellauswahl-Knöpfe (kommagetrennt)</label><input id="sPresets"></div>
     <div class="field"><label for="sDefTarget">Standard-Soll pro Monat (Punkte)</label><input id="sDefTarget" inputmode="decimal"></div>
     <div class="grid2">
       <div class="field"><label for="sBonusM">Prämie Monat (ab % : €)</label><textarea id="sBonusM"></textarea></div>
       <div class="field"><label for="sBonusQ">Prämie Quartal (ab % : €)</label><textarea id="sBonusQ"></textarea></div>
     </div>
-  </details>
+  </div></details>
   <div class="dlg-foot">
     <button class="btn danger" id="sReset">Alle Daten löschen</button>
     <div><button class="btn ghost" id="sCancel">Abbrechen</button> <button class="btn primary" id="sSave">Speichern</button></div>
   </div>
+</div></dialog>
+
+<!-- Vorlagen -->
+<dialog id="dlgTpl" class="wide"><div class="dlg">
+  <h3>Vorlagen</h3>
+  <details class="acc" open><summary>Checklisten je Projekt-Typ</summary><div class="acc-b">
+    <div class="field"><label for="sTpl">Eine Zeile pro Typ: „Typ: Punkt; Punkt; …“ – wird beim Anlegen eines Projekts dieses Typs übernommen</label><textarea id="sTpl" style="min-height:140px"></textarea></div>
+  </div></details>
+  <details class="acc"><summary>Kunden-Mails <span class="acc-s">Mail &amp; Domain</span></summary><div class="acc-b">
+    <div class="field"><label for="sSig">Signatur für Kunden-Mails</label><input id="sSig"></div>
+    <div class="grid2">
+      <div class="field"><label for="sTplMS">Mailsicherung (1. Zeile = Betreff)</label><textarea id="sTplMS" style="min-height:230px"></textarea></div>
+      <div class="field"><label for="sTplDT">Domaintransfer (1. Zeile = Betreff)</label><textarea id="sTplDT" style="min-height:230px"></textarea></div>
+    </div>
+    <p class="hint" style="margin:0">Platzhalter: {name} Ansprechpartner · {domain} · {liste} fehlende Angaben · {provider} alter Anbieter · {signatur}</p>
+  </div></details>
+  <details class="acc"><summary>Vertretungs-Mail <span class="acc-s">Urlaub</span></summary><div class="acc-b">
+    <div class="field"><label for="sTplVT">Vorlage (1. Zeile = Betreff)</label><textarea id="sTplVT" style="min-height:230px"></textarea></div>
+    <p class="hint" style="margin:0">Platzhalter: {vertretung} · {von} · {bis} · {zurueck} erster Arbeitstag danach · {anzahl} · {projekte} Liste mit Übergabe-Notizen · {ich} dein Name</p>
+  </div></details>
+  <div class="dlg-foot"><button class="btn ghost" id="tplReset" title="Nur die Mail-Vorlagen auf den Ausgangstext zurücksetzen">Mail-Vorlagen zurücksetzen</button>
+    <div><button class="btn ghost" id="tplCancel">Abbrechen</button> <button class="btn primary" id="tplSave">Speichern</button></div></div>
 </div></dialog>
 
 <!-- Stunden-Einstellungen -->
@@ -945,6 +1024,8 @@ function normalize(d){
   if (r.settings.mailSig == null) r.settings.mailSig = 'Ihr wwwe-Team';
   if (r.settings.smUrl == null) r.settings.smUrl = 'https://sm.euroweb.net/de/contracts/{kdnr}';
   if (!r.settings.mailTpl) r.settings.mailTpl = MAIL_TPL_DEFAULT();
+  if (!r.settings.mailTpl.Vertretung) r.settings.mailTpl.Vertretung = MAIL_TPL_DEFAULT().Vertretung;
+  if (!r.handover) r.handover = { from:'', to:'', name:'', email:'', me:'', skip:{} };
   r.hset = Object.assign(defaults().hset, d.hset);
   r.hours = d.hours || {};
   r.months = d.months || {};
@@ -1020,7 +1101,7 @@ window.addEventListener('message', ev=>{
 function syncExt(){
   const d = $('#extDot'), l = $('#extLbl'), b = $('#extPill'); if (!d) return;
   d.className = 'dot ' + (extReady ? 'ok' : '');
-  l.textContent = extReady ? 'Tab-Gruppen' : 'Tab-Gruppen aus';
+  l.textContent = extReady ? 'Tab-Gruppen' : 'Tab-Gruppen aus'; b.setAttribute('aria-label', extReady ? 'Tab-Gruppen-Erweiterung verbunden' : 'Tab-Gruppen-Erweiterung nicht gefunden');
   b.title = extReady ? `Erweiterung verbunden${extVersion?' (Version '+extVersion+')':''} – „Alle öffnen“ nutzt Tab-Gruppen${data.settings.openNewWindow!==false?' im neuen Fenster':''}` : 'Erweiterung nicht gefunden – klicken für Hilfe';
 }
 function extHelp(){
@@ -1205,6 +1286,7 @@ function render(){
   if (document.body.classList.contains('tab-hours')) renderHours();
   if (document.body.classList.contains('tab-stats')) renderStats();
   if (document.body.classList.contains('tab-mig')) renderMig();
+  if (document.body.classList.contains('tab-vt') && !vtTyping()) renderVt();
   renderMigBadge();
 }
 
@@ -1748,18 +1830,40 @@ $('#btnSettings').onclick = ()=>{
   $('#sBonusM').value = tiersTxt(s.bonusMonth);
   $('#sBonusQ').value = tiersTxt(s.bonusQuarter);
   $('#sMigTypes').value = (s.migTypes||[]).join(', ');
-  $('#sSig').value = s.mailSig || '';
   $('#sSm').value = s.smUrl || '';
   $('#sNewWin').checked = s.openNewWindow !== false;
   $('#extState').textContent = extReady ? `Erweiterung: verbunden${extVersion?' (Version '+extVersion+')':''}.` : 'Erweiterung: nicht gefunden – ohne sie öffnen sich die Links als einzelne Tabs.';
-  $('#sTplMS').value = (s.mailTpl.Mailsicherung.subject||'') + '\n' + (s.mailTpl.Mailsicherung.body||'');
-  $('#sTplDT').value = (s.mailTpl.Domaintransfer.subject||'') + '\n' + (s.mailTpl.Domaintransfer.body||'');
-  $('#sTpl').value = Object.entries(s.templates||{}).map(([t,items])=>`${t}: ${items.join('; ')}`).join('\n');
+  $('#extStateS').textContent = extReady ? '· Erweiterung verbunden' : '· Erweiterung aus';
   $('#bmLink').href = bookmarklet();
   renderSnaps(); renderBDir();
   $('#dlgSettings').showModal();
 };
 $('#sCancel').onclick = ()=> $('#dlgSettings').close();
+/* ---------- Vorlagen ---------- */
+const tplJoin = t => (t.subject||'') + '\n' + (t.body||'');
+const tplSplit = v => { const i = v.indexOf('\n'); return i<0 ? { subject:v.trim(), body:'' } : { subject:v.slice(0,i).trim(), body:v.slice(i+1) }; };
+function fillTplDialog(s){
+  $('#sTpl').value = Object.entries(s.templates||{}).map(([t,items])=>`${t}: ${items.join('; ')}`).join('\n');
+  $('#sSig').value = s.mailSig || '';
+  $('#sTplMS').value = tplJoin(s.mailTpl.Mailsicherung);
+  $('#sTplDT').value = tplJoin(s.mailTpl.Domaintransfer);
+  $('#sTplVT').value = tplJoin(s.mailTpl.Vertretung || MAIL_TPL_DEFAULT().Vertretung);
+}
+$('#btnTpl').onclick = ()=>{ fillTplDialog(data.settings); $('#dlgTpl').showModal(); };
+$('#tplCancel').onclick = ()=> $('#dlgTpl').close();
+$('#tplReset').onclick = ()=>{
+  if (!confirm('Die drei Mail-Vorlagen auf den Ausgangstext zurücksetzen? (Erst mit „Speichern“ übernommen.)')) return;
+  const d = MAIL_TPL_DEFAULT();
+  $('#sTplMS').value = tplJoin(d.Mailsicherung); $('#sTplDT').value = tplJoin(d.Domaintransfer); $('#sTplVT').value = tplJoin(d.Vertretung);
+};
+$('#tplSave').onclick = ()=>{
+  const s = data.settings;
+  s.templates = Object.fromEntries($('#sTpl').value.split('\n').map(l=>{ const i = l.indexOf(':'); return i>0 ? [l.slice(0,i).trim(), l.slice(i+1).split(';').map(x=>x.trim()).filter(Boolean)] : null; }).filter(x=>x && x[0] && x[1].length));
+  s.mailSig = $('#sSig').value.trim();
+  s.mailTpl = { Mailsicherung: tplSplit($('#sTplMS').value), Domaintransfer: tplSplit($('#sTplDT').value), Vertretung: tplSplit($('#sTplVT').value) };
+  save(); $('#dlgTpl').close(); render();
+  toast('Vorlagen gespeichert.', [], 2500);
+};
 $('#sSave').onclick = ()=>{
   const split = v => v.split(',').map(s=>s.trim()).filter(Boolean);
   const s = data.settings;
@@ -1775,12 +1879,8 @@ $('#sSave').onclick = ()=>{
   s.bonusMonth = parseTiers($('#sBonusM').value);
   s.bonusQuarter = parseTiers($('#sBonusQ').value);
   s.migTypes = split($('#sMigTypes').value);
-  s.mailSig = $('#sSig').value.trim();
   s.smUrl = $('#sSm').value.trim();
   s.openNewWindow = $('#sNewWin').checked;
-  const tplSplit = v => { const i = v.indexOf('\n'); return i<0 ? { subject:v.trim(), body:'' } : { subject:v.slice(0,i).trim(), body:v.slice(i+1) }; };
-  s.mailTpl = { Mailsicherung: tplSplit($('#sTplMS').value), Domaintransfer: tplSplit($('#sTplDT').value) };
-  s.templates = Object.fromEntries($('#sTpl').value.split('\n').map(l=>{ const i = l.indexOf(':'); return i>0 ? [l.slice(0,i).trim(), l.slice(i+1).split(';').map(x=>x.trim()).filter(Boolean)] : null; }).filter(x=>x && x[0] && x[1].length));
   save(); $('#dlgSettings').close(); render(); syncExt();
 };
 $('#sReset').onclick = ()=>{
@@ -2406,7 +2506,9 @@ function MAIL_TPL_DEFAULT(){ return {
   Mailsicherung:{ subject:'Ihr E-Mail-Umzug für {domain} – uns fehlen noch Angaben',
     body:'Guten Tag {name},\n\nwir sind gerade dabei, Ihre E-Mail-Postfächer für {domain} zu uns umzuziehen. Damit alles reibungslos klappt, fehlen uns noch folgende Angaben:\n\n{liste}\n\nSie können uns die Angaben gern telefonisch durchgeben oder auf dem gewohnten Weg zukommen lassen. Sobald alles da ist, schließen wir den Umzug ab.\n\nVielen Dank und freundliche Grüße\n{signatur}' },
   Domaintransfer:{ subject:'Ihr Domain-Umzug für {domain} – uns fehlen noch Angaben',
-    body:'Guten Tag {name},\n\nfür den Umzug Ihrer Domain {domain} zu uns fehlen uns noch folgende Angaben:\n\n{liste}\n\nDen Auth-Code (auch Transfer-Code genannt) erhalten Sie bei Ihrem bisherigen Anbieter{provider} – meist im Kundenbereich oder auf Nachfrage beim Support.\n\nSie können uns die Angaben gern telefonisch durchgeben oder auf dem gewohnten Weg zukommen lassen.\n\nVielen Dank und freundliche Grüße\n{signatur}' } }; }
+    body:'Guten Tag {name},\n\nfür den Umzug Ihrer Domain {domain} zu uns fehlen uns noch folgende Angaben:\n\n{liste}\n\nDen Auth-Code (auch Transfer-Code genannt) erhalten Sie bei Ihrem bisherigen Anbieter{provider} – meist im Kundenbereich oder auf Nachfrage beim Support.\n\nSie können uns die Angaben gern telefonisch durchgeben oder auf dem gewohnten Weg zukommen lassen.\n\nVielen Dank und freundliche Grüße\n{signatur}' },
+  Vertretung:{ subject:'Vertretung {von} – {bis}: meine offenen Projekte',
+    body:'Hallo {vertretung},\n\nich bin vom {von} bis einschließlich {bis} im Urlaub und ab {zurueck} wieder da. Danke, dass du mich vertrittst! Hier meine offenen Projekte ({anzahl}) mit dem aktuellen Stand:\n\n{projekte}\n\nWenn etwas unklar ist, schau gern in die Notizen im jeweiligen IPSI-Projekt.\n\nViele Grüße\n{ich}' } }; }
 const MI_KIND = { mailbox:'Postfach', domain:'Domain', other:'Sonstiges' };
 const MI_ISSUES = { mailbox:['Passwort fehlt','Passwort falsch','Postfach voll','Zugang gesperrt'],
   domain:['Auth-Code fehlt','Auth-Code falsch/abgelaufen','Transfer-Sperre aktiv','Zustimmung Inhaber fehlt'],
@@ -2671,20 +2773,154 @@ $('#migDetail').addEventListener('keydown', ev=>{
 $('#migDetail').addEventListener('input', ev=>{ if (ev.target.matches('textarea.note-ta')){ const t = ev.target; t.style.height='auto'; t.style.height = Math.min(t.scrollHeight+2, innerHeight*.5)+'px'; } });
 
 $('#extPill').onclick = extHelp;
+/* Klick auf den abgedunkelten Hintergrund schließt ein Pop-up (wie „Abbrechen“) */
+let downOnBackdrop = null;
+document.addEventListener('mousedown', ev=>{ downOnBackdrop = ev.target.tagName==='DIALOG' ? ev.target : null; });
+document.addEventListener('click', ev=>{
+  const d = ev.target;
+  if (d.tagName==='DIALOG' && d.open && downOnBackdrop===d){
+    const r = d.getBoundingClientRect();
+    const inside = ev.clientX>=r.left && ev.clientX<=r.right && ev.clientY>=r.top && ev.clientY<=r.bottom;
+    if (!inside) d.close();
+  }
+  downOnBackdrop = null;
+});
+/* ---------- Vertretung ---------- */
+const longDate = d => d ? new Date(d+'T12:00:00').toLocaleDateString('de-DE',{ weekday:'short', day:'2-digit', month:'2-digit', year:'numeric' }) : '…';
+function nextWorkday(d){ const x = new Date(d+'T12:00:00'); do { x.setDate(x.getDate()+1); } while (x.getDay()%6===0 || isHoliday(iso(x)) || ['urlaub','krank','feiertag','sonder'].includes(data.hours[iso(x)]?.type)); return iso(x); }
+function detectVacation(){   // nächster zusammenhängender Urlaubsblock ab heute
+  const t = todayIso(), isV = d => ['urlaub','halb'].includes(data.hours[d]?.type);
+  const days = Object.keys(data.hours).filter(d=>d>=t && isV(d)).sort(); if (!days.length) return null;
+  let from = days[0], to = from, x = new Date(from+'T12:00:00');
+  for (let i=0;i<60;i++){
+    x.setDate(x.getDate()+1); const d = iso(x);
+    if (isV(d)) to = d; else if (!(x.getDay()%6===0 || isHoliday(d) || data.hours[d]?.type==='feiertag')) break;
+  }
+  return { from, to };
+}
+const vtTyping = () => document.activeElement && document.activeElement.closest && document.activeElement.closest('#viewVt') && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+const vtEntries = () => data.entries.filter(e=>isOpen(e) && !isExcluded(e.type)).sort((a,b)=>a.month.localeCompare(b.month) || (a.domain||'').localeCompare(b.domain||''));
+function vtSuggest(e){
+  const L = [];
+  if (isWait(e)) L.push(`Wartet auf Kunde${e.due?` – Wiedervorlage ${dt(e.due)}`:''}`);
+  const ck = e.checks||[];
+  if (ck.length){
+    const d = ck.filter(c=>c.d).map(c=>c.t), o = ck.filter(c=>!c.d).map(c=>c.t);
+    if (d.length) L.push(`Erledigt: ${d.join(', ')}`);
+    if (o.length) L.push(`Offen: ${o.join(', ')}`);
+  }
+  const m = e.mig;
+  if (m && m.items.length){
+    const probs = migProblems(e);
+    L.push(`${MI_KIND[m.items[0].kind]==='Domain'?'Domains':'Postfächer/Domains'}: ${migDone(e)} von ${m.items.length} erledigt`);
+    if (probs.length) L.push(`Fehlt noch: ${probs.map(i=>`${i.name} (${i.issue})`).join(', ')}`);
+  }
+  if (m){
+    const c = m.contact||{}, who = [c.name, c.email, c.phone].filter(Boolean).join(', ');
+    if (who) L.push(`Ansprechpartner: ${who}`);
+    if (m.provider) L.push(`Alter Anbieter: ${m.provider}`);
+    if (m.date) L.push(`Umstellungstermin: ${dt(m.date)}`);
+    if (m.lastContact) L.push(`Zuletzt kontaktiert: ${new Date(m.lastContact).toLocaleDateString('de-DE')}${m.log?.[0]?.text?` (${m.log[0].text})`:''}`);
+  }
+  if (e.note) String(e.note).split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=> L.push(x.replace(BULLET,'')));
+  return L.map(x=>'- '+x).join('\n');
+}
+function vtMail(){
+  const h = data.handover, s = data.settings, tpl = s.mailTpl.Vertretung || MAIL_TPL_DEFAULT().Vertretung;
+  const list = vtEntries().filter(e=>!h.skip[e.id]);
+  const blocks = list.map((e,i)=>{
+    const head = `${i+1}) ${e.domain||'(ohne Bezeichnung)'} – ${e.type||'Projekt'}${isWait(e)?` (wartet auf Kunde${e.due?' bis '+dt(e.due):''})`:''}`;
+    const links = projectLinks(e).map(l=>`${l.label}: ${l.url}`);
+    const note = (e.handover || '').split('\n').filter(x=>x.trim()).map(x=>'   '+x.trim());
+    return [head, ...(links.length?['   '+links.join('  ·  ')]:[]), ...note].join('\n');
+  }).join('\n\n');
+  const zur = h.to ? longDate(nextWorkday(h.to)) : '…';
+  const fill = t => String(t||'').replace(/\{vertretung\}/g, h.name || '…').replace(/\{von\}/g, longDate(h.from)).replace(/\{bis\}/g, longDate(h.to))
+    .replace(/\{zurueck\}/g, zur).replace(/\{anzahl\}/g, list.length).replace(/\{projekte\}/g, blocks || '(keine offenen Projekte ausgewählt)').replace(/\{ich\}/g, h.me || '').replace(/Hallo …,/g, 'Hallo,');
+  return { to: h.email || '', subject: fill(tpl.subject), body: fill(tpl.body), n: list.length };
+}
+function renderVtPreview(){
+  const m = vtMail();
+  $('#vtSub').textContent = 'Betreff: ' + m.subject;
+  $('#vtBody').textContent = m.body;
+  const all = vtEntries().length;
+  $('#vtSel').textContent = `${m.n} von ${all} offenen Projekten in der Mail`;
+}
+function renderVt(){
+  const h = data.handover;
+  if (!h.from && !h.to){ const v = detectVacation(); if (v){ h.from = v.from; h.to = v.to; } }
+  $('#vtFrom').value = h.from || ''; $('#vtTo').value = h.to || '';
+  $('#vtName').value = h.name || ''; $('#vtMail').value = h.email || ''; $('#vtMe').value = h.me || '';
+  const v = detectVacation();
+  $('#vtInfo').innerHTML = v ? `Nächster Urlaub laut Stunden: ${dt(v.from)} – ${dt(v.to)}${(v.from!==h.from||v.to!==h.to)?` <button class="btn ghost sm" id="vtTake">übernehmen</button>`:''}` : 'Kein Urlaub im Stunden-Tab eingetragen';
+  const list = vtEntries();
+  $('#vtList').innerHTML = list.length ? list.map(e=>`<li class="${h.skip[e.id]?'off':''}">
+      <div class="vt-h"><input type="checkbox" data-vtinc="${e.id}" ${h.skip[e.id]?'':'checked'} aria-label="In die Mail aufnehmen">
+        <span class="badge">${esc(e.type||'–')}</span><b>${esc(e.domain||'(ohne Bezeichnung)')}</b>
+        ${isWait(e)?`<span class="wait ${isDue(e)?'due':''}">wartet${e.due?' · '+dt(e.due):''}</span>`:''}
+        ${needsContact(e)?'<span class="wait due">Kunde kontaktieren</span>':''}
+        <span class="hint">${monthShort(e.month)}</span><span class="sp"></span>
+        <button class="btn ghost sm" data-vtsug="${e.id}" title="Zusammenfassung aus Status, Checkliste, Mail &amp; Domain und Notiz erzeugen">Vorschlag</button></div>
+      <textarea class="note-ta" data-vtnote="${e.id}" placeholder="Übergabe-Notiz: Was ist der Stand, was muss die Vertretung wissen oder tun? „- “ = Liste">${esc(e.handover||'')}</textarea></li>`).join('')
+    : '<li class="empty">Keine offenen Projekte – entspannter Urlaub!</li>';
+  document.querySelectorAll('#vtList textarea').forEach(t=>{ t.style.height='auto'; t.style.height = Math.min(t.scrollHeight+2, 320)+'px'; });
+  renderVtPreview();
+}
+$('#viewVt').addEventListener('input', ev=>{
+  const t = ev.target, h = data.handover;
+  if (t.dataset.vt){ h[t.dataset.vt] = t.value.trim(); cacheLocal(); renderVtPreview(); return; }
+  if (t.dataset.vtnote){ const e = findE(t.dataset.vtnote); if (e){ e.handover = t.value; } t.style.height='auto'; t.style.height = Math.min(t.scrollHeight+2, 320)+'px'; renderVtPreview(); }
+});
+$('#viewVt').addEventListener('change', ev=>{ if (ev.target.dataset.vt || ev.target.dataset.vtnote) save(); });
+$('#viewVt').addEventListener('keydown', ev=>{
+  const t = ev.target; if (!t.matches('textarea.note-ta') || ev.key!=='Enter' || ev.shiftKey) return;
+  const pos = t.selectionStart, v = t.value, ls = v.lastIndexOf('\n', pos-1)+1, mm = v.slice(ls,pos).match(/^(\s*)([-*•])\s+(.*)$/);
+  if (!mm) return; ev.preventDefault();
+  if (!mm[3].trim()) t.setRangeText('', ls, pos, 'end'); else t.setRangeText('\n'+mm[1]+mm[2]+' ', pos, t.selectionEnd, 'end');
+  t.dispatchEvent(new Event('input', { bubbles:true }));
+});
+$('#viewVt').addEventListener('click', ev=>{
+  const b = ev.target.closest('button, input[type=checkbox]'); if (!b) return;
+  const h = data.handover;
+  if (b.dataset.vtinc){ if (b.checked) delete h.skip[b.dataset.vtinc]; else h.skip[b.dataset.vtinc] = true; save(); renderVt(); }
+  else if (b.dataset.vtsug){
+    const e = findE(b.dataset.vtsug); if (!e) return;
+    const sug = vtSuggest(e);
+    if (e.handover && e.handover.trim() && !confirm('Die Übergabe-Notiz durch den Vorschlag ersetzen?')) return;
+    e.handover = sug || '- '; save(); renderVt();
+    const ta = document.querySelector(`#vtList [data-vtnote="${e.id}"]`); if (ta){ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+  }
+  else if (b.id==='vtAllSug'){ let n = 0; vtEntries().filter(e=>!h.skip[e.id] && !(e.handover||'').trim()).forEach(e=>{ const sg = vtSuggest(e); if (sg){ e.handover = sg; n++; } }); save(); renderVt(); toast(`${n} Übergabe-Notiz${n===1?'':'en'} vorgeschlagen – bitte kurz drüberlesen.`, [], 4000); }
+  else if (b.id==='vtAll'){ h.skip = {}; save(); renderVt(); }
+  else if (b.id==='vtNone'){ vtEntries().forEach(e=> h.skip[e.id] = true); save(); renderVt(); }
+  else if (b.id==='vtTake'){ const v = detectVacation(); if (v){ h.from = v.from; h.to = v.to; save(); renderVt(); } }
+  else if (b.id==='vtTplBtn'){ fillTplDialog(data.settings); $('#dlgTpl').showModal(); document.querySelectorAll('#dlgTpl details.acc').forEach((d,i)=> d.open = i===2); }
+  else if (b.id==='vtCopy'){
+    const m = vtMail(), txt = `Betreff: ${m.subject}\n\n${m.body}`;
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(()=>toast('Mail-Text kopiert.', [], 2500), ()=>{ const r = document.createRange(); r.selectNodeContents($('#vtBody')); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); toast('Mail-Text kopiert.', [], 2500); });
+  }
+  else if (b.id==='vtOpen'){
+    const m = vtMail(), href = `mailto:${encodeURIComponent(m.to)}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+    if (href.length > 1900) toast('Die Mail ist sehr lang – manche Mailprogramme schneiden sie ab. Sicherer: „Text kopieren“ und einfügen.', [{label:'Text kopieren', fn:()=>$('#vtCopy').click()}], 9000);
+    location.href = href;
+  }
+});
+
 /* ---------- Tabs & Start ---------- */
 function setTab(t){
-  ['projects','hours','mig','stats'].forEach(x=>document.body.classList.toggle('tab-'+x, x===t));
+  ['projects','hours','mig','vt','stats'].forEach(x=>document.body.classList.toggle('tab-'+x, x===t));
   document.querySelectorAll('.vtab').forEach(b=>b.classList.toggle('active', b.dataset.tab===t));
   try { localStorage.setItem('projekt-uebersicht-tab', t); } catch(e){}
   if (t==='hours') renderHours();
   if (t==='stats') renderStats();
   if (t==='mig') renderMig();
+  if (t==='vt') renderVt();
 }
 document.querySelectorAll('.vtab').forEach(b=> b.onclick = ()=> setTab(b.dataset.tab));
 
 render(); syncExt();
 let startTab = 'projects'; try { startTab = localStorage.getItem('projekt-uebersicht-tab') || 'projects'; } catch(e){}
-setTab(['projects','hours','mig','stats'].includes(startTab) ? startTab : 'projects');
+setTab(['projects','hours','mig','vt','stats'].includes(startTab) ? startTab : 'projects');
 initFile().then(()=>{ handleHash(); if ($('#gate').hidden) warnMissing(); });
 $('#dlgEntry').addEventListener('close', ()=> setTimeout(tryPending, 50));
 
